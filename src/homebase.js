@@ -169,19 +169,20 @@ export function createHomebase(ctx) {
     if (!bridge) {
       bridge = createBaseBridge({
         scene: ctx.scene, chapter, hideFleet: ctx.hideFleet, sky,
-        aboard: (id) => !chapter.lost(id) && !voyage().along(id),
+        aboard: (id) => !chapter.lost(id) && !voyage().along(id) && !voyage().away(id),
         figures: () => fx()?.figures || [],
         talk, chart, choose,
         arrive, hailFor, podDue, podHail,
         debrief: () => voyage().debrief(),
         debriefed: (key) => voyage().debriefed(key),
         debriefNext: (d) => voyage().debriefNext(d),
+        guest: () => voyage().aboard('bridge'),
       });
     }
     return bridge;
   }
   function getDeck() {
-    if (!deck) deck = createBaseDeck({ scene: ctx.scene, chapter, hideFleet: ctx.hideFleet, sky, aboard: (id) => !chapter.lost(id) && !voyage().along(id), guest: () => voyage().aboard('deck'), fact, setFact });
+    if (!deck) deck = createBaseDeck({ scene: ctx.scene, chapter, hideFleet: ctx.hideFleet, sky, aboard: (id) => !chapter.lost(id) && !voyage().along(id) && !voyage().away(id), guest: () => voyage().aboard('deck'), fact, setFact });
     return deck;
   }
   function getArchive() {

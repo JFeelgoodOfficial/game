@@ -19,6 +19,7 @@
 //   card      { word, note }: under the chapter's name on its card, after
 
 import { SEASON_NAMES as N } from './season-names.js';
+import { SEASON2_NAMES as N2 } from './season2-names.js';
 
 const HUB = N.hub.toUpperCase();
 
@@ -80,6 +81,118 @@ export const HAILS = {
       'Come down to the hall. A bell will toll you in. If it falters, follow it anyway.',
     ],
     card: { word: 'CHAPTER 7', note: 'TAKE THE FREIGHTER DOWN FROM THE BAY' },
+  },
+  // --- Season 2 (GDD 5.7.10): each chapter's intro, on the big screen ---
+  crown: {
+    from: 'HALCYON — AUTOMATED',
+    speaker: { name: 'Halcyon municipal beacon', species: 'no operator', cityId: 'Halcyon' },
+    face: { kind: 'wave', col: 0xbfe8ff },
+    lines: [
+      'THIS IS THE CITY OF HALCYON. WE HAVE SEEN SOMETHING IN THE SKY. IT IS VERY BEAUTIFUL.',
+      'EVERYONE IS OUTSIDE TO LOOK AT IT. THE LIGHT IS DOING SOMETHING TO THE GROUND.',
+      'THIS IS THE CITY OF HALCYON. WE HAVE SEEN SOMETHING IN THE SKY.',
+      'THE MESSAGE IS ELEVEN YEARS OLD. IT HAS BEEN REPEATING EVER SINCE. NOTHING ELSE ON THE WORLD IS TRANSMITTING.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 1', note: 'A ROUTINE SURVEY. TAKE THE FREIGHTER DOWN FROM THE BAY' },
+  },
+  silence: {
+    from: 'THE CHOIR HALL',
+    speaker: { name: 'First Voice Anselm Corr', species: 'eldest of the Choir', cityId: 'The Choir Hall' },
+    face: { kind: 'rig', seed: 0xe1de5, city: 'choir', col: 0xc8d8ff },
+    lines: [
+      'Ship of the light. The fleet from the port is here. It came because you asked it to. We have rung every bell for it.',
+      'Something is coming round the pulsar the other way. The bells are ringing back at it on their own. They have never done that.',
+      'It has his voice. Forgive me. I heard it on the band before you did. It has his voice.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 2', note: 'THE BRIDGE IS YOURS. THE PROW IS FORWARD' },
+  },
+  listener: {
+    from: 'THE CHOIR — FROM THE CELLARS',
+    speaker: { name: 'Cantor Imre Sol', species: 'of the Pulsar Choir', cityId: 'The cellars of the Choir Hall' },
+    face: { kind: 'rig', seed: 0xe1d07, city: 'choir', col: 0xb8c8f0 },
+    lines: [
+      'Ship of the light. We are in the cellars still. The bells we saved are with us.',
+      'The ring past the pulsar, where the beam goes in and does not come out: the old ones say something lives there that has never lost anyone.',
+      'They say it will want to meet him. Only him. Forgive us for saying so. We have nobody else to send.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 3', note: 'TAKE THE FREIGHTER OUT FROM THE BAY. ALONE' },
+  },
+  bands: {
+    from: 'BEHIND THE LINES — A COURTESY',
+    speaker: { name: 'Avenal Threnn', species: `envoy of the ${N2.hardliners}`, cityId: 'A listening post' },
+    face: { kind: 'rig', seed: 0x6e7e1, city: 'remnant', col: 0xc8d0e0 },
+    lines: [
+      'Light ship. Welcome behind our lines. We have been expecting you since before you set your course.',
+      'There is a post below you. Abandoned, your instruments say. Your instruments are polite.',
+      'Do send someone down. I have a lamp I would like to show them.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 4', note: 'TAKE THE FREIGHTER DOWN FROM THE BAY' },
+  },
+  leaving: {
+    from: `${HUB} TRAFFIC — ALL BERTHS`,
+    speaker: { name: 'Port Traffic', species: 'port authority', cityId: `The ${N.hub}` },
+    face: { kind: 'rig', seed: 0x7aff1c, city: 'concourse', col: 0xffc46a },
+    lines: [
+      `ALL BERTHS, ALL BERTHS. THIS IS ${HUB} TRAFFIC. THE PORT IS CLOSING.`,
+      `TWO FLEETS ON THE ROUTE IN. GLASS, AND GREY. NEITHER HAS ANSWERED A HAIL. NEITHER WILL.`,
+      'LIGHT SHIP: BERTH NINE IS HELD OPEN FOR YOUR FREIGHTER. THE MARKET IS STILL FULL. TELL THEM TO GO. THEY WILL LISTEN TO YOU.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 5', note: 'TAKE THE FREIGHTER IN FROM THE BAY' },
+  },
+  longway: {
+    from: 'UNDER THE PORT — A PIPE, KNOCKED ON',
+    speaker: { name: 'The lower decks', species: 'the resistance, by tapping', cityId: `Under the ${N.hub}` },
+    face: { kind: 'wave', col: 0xffb060 },
+    lines: [
+      'TAP. TAP-TAP. THE LIGHT SHIP HAS LEARNED TO READ IT: THE CABLE CREWS\' CODE, COMING UP THROUGH THE HULL OF THE PORT.',
+      `THEY ARE CLEARING THE SEEDS FROM THE MOUTH. A FLEET IS WAITING BEHIND IT TO GO THROUGH.`,
+      'WE CAN SLOW THEM. WE CANNOT STOP THEM. COME BACK. COME BACK QUICKLY.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 6', note: 'THE CHART AT THE HELM, IN BATTLE' },
+  },
+  forged: {
+    from: `THE ${N.rival.toUpperCase()} — THE BORDER`,
+    speaker: { name: 'Envoy Casimir Ode', species: `of the ${N.rival}`, cityId: 'The border' },
+    face: { kind: 'rig', seed: 0x4e33, city: 'futures', col: 0xffe6a8 },
+    lines: [
+      'Light ship. We know who you are. We have read every forecast of this war.',
+      'They say you lose it. We do not join wars that are lost. We are sorry. We mean that.',
+      'Show us something else, and we will look at it. We always look.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 7', note: 'THE PILOT\'S QUARTERS, ON THE CREW DECK' },
+  },
+  breaks: {
+    from: 'THE CHOIR HALL',
+    speaker: { name: 'Cantor Imre Sol', species: 'of the Pulsar Choir', cityId: 'The Choir Hall' },
+    face: { kind: 'rig', seed: 0xe1d07, city: 'choir', col: 0xb8c8f0 },
+    lines: [
+      'Ship of the light. The offensive goes today. We have rung it out, every bell we have left.',
+      `The bells are wrong this morning. Not out of tune: afraid. The ${N2.wormhole} is humming a note it learned from you, and it sounds like a question.`,
+      'Some of yours are coming to the hall. Come too, if you can. Or go and win. We will ring either way.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 8', note: 'CHOOSE WHERE YOU WILL BE, AT THE HELM' },
+  },
+  leave: {
+    from: `THE ${N2.collective.toUpperCase()} — ALL OF THEM`,
+    speaker: { name: `The ${N2.collective}`, species: 'every mind in the glass', cityId: 'The crown world' },
+    face: { kind: 'glyph', col: 0x9fe8ff },
+    lines: [
+      'LIGHT SHIP. WE HAVE STOPPED FIGHTING. WE ARE TIRED, AND WE ARE AFRAID, AND NOT OF YOU.',
+      'COME DOWN TO THE CROWN WORLD. OPEN THE GLASS IF YOU WANT TO. WE WILL TELL YOU WHY.',
+      'WE HAVE WANTED TO TELL SOMEONE FOR A VERY LONG TIME.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 9', note: 'TAKE THE FREIGHTER DOWN FROM THE BAY' },
+  },
+  clocks: {
+    from: `THE ${N2.wormhole.toUpperCase()} — OUTSIDE TIME`,
+    speaker: { name: `Those in the ${N2.wormhole}`, species: 'judging', cityId: 'Outside time' },
+    face: { kind: 'wave', col: 0xdfe8ff },
+    lines: [
+      'YOU CAME IN. YOU WILL NOT GO BACK OUT UNTIL WE HAVE DECIDED.',
+      'THIS IS A TRIAL. NOT OF WHAT YOU HAVE DONE: WE HAVE ALL OF THAT ALREADY, EVERY MOMENT OF IT, AT ONCE.',
+      'THREE TIMES. ONE QUESTION. THE BRIDGE YOU ARE STANDING ON IS THE PRESENT. THE PAST AND THE FUTURE ARE THROUGH THE DOORS WE HAVE MADE.',
+    ],
+    card: { word: 'SEASON 2 · CHAPTER 10', note: 'THE PAST · THE PRESENT · THE FUTURE' },
   },
   swarm: {
     from: 'THE HIGH YARD — AUTOMATED',

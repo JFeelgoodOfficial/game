@@ -44,6 +44,26 @@ import { SWARM } from '../world/swarm-dialogue.js';
 import { createChoirSystem } from '../world/choir-system.js';
 import { CHOIR } from '../world/choir-dialogue.js';
 import { ENGINE_PLACE } from '../world/SEALED-engine-place.js';
+import { createCrownSystem } from '../world/s2-crown.js';
+import { CROWN } from '../world/s2-crown-words.js';
+import { createSilenceSystem } from '../world/s2-silence.js';
+import { SILENCE } from '../world/s2-silence-words.js';
+import { createListenerSystem } from '../world/s2-listener.js';
+import { LISTENER } from '../world/s2-listener-words.js';
+import { createBandsSystem } from '../world/s2-bands.js';
+import { BANDS2 } from '../world/s2-bands-words.js';
+import { createLeavingSystem } from '../world/s2-leaving.js';
+import { LEAVING } from '../world/s2-leaving-words.js';
+import { createLongwaySystem } from '../world/s2-longway.js';
+import { LONGWAY } from '../world/s2-longway-words.js';
+import { createForgedSystem } from '../world/s2-forged.js';
+import { FORGED } from '../world/s2-forged-words.js';
+import { createBreaksSystem } from '../world/s2-breaks.js';
+import { BREAKS } from '../world/s2-breaks-words.js';
+import { createLeaveSystem } from '../world/s2-leave.js';
+import { LEAVE } from '../world/s2-leave-words.js';
+import { createClocksSystem } from '../world/s2-clocks.js';
+import { CLOCKS } from '../world/s2-clocks-words.js';
 
 export const SYSTEMS = [
   // Chapter one (GDD 5.7.7): where the light ship is when that chapter lets it
@@ -128,6 +148,89 @@ export const SYSTEMS = [
     base: [0, 0, 0],
     needs: (chapter, voyage) => voyage.fixed.resolved('refugees'),
     create: ENGINE_PLACE.create,
+  },
+  // --- Season 2 (GDD 5.7.10; plans/season-2-arc.md). One system per chapter,
+  // in order: each is charted once the one before it has been talked over on
+  // the bridge, and the first once Season 1's last has been. ---
+  // Chapter 1: a world turned to glass, on a survey stop.
+  {
+    id: CROWN.id, sealed: false, season: 2,
+    label: CROWN.label, star: { dir: [-0.4, 0.55, -0.73], color: 0xffe6b0 }, nebula: 0.2, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.shore'),
+    create: createCrownSystem,
+  },
+  // Chapter 2: the Pulsar Choir again, at war. The dwarf is the chart's star, as in Season 1.
+  {
+    id: SILENCE.id, sealed: false, season: 2,
+    label: SILENCE.label, star: { dir: [0.5, 0.4, 0.77], color: 0xdfe8ff }, nebula: 0.22, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.crown'),
+    create: createSilenceSystem,
+  },
+  // Chapter 3: the wormhole in the Choir's system, alone.
+  {
+    id: LISTENER.id, sealed: false, season: 2,
+    label: LISTENER.label, star: { dir: [0.5, 0.4, 0.77], color: 0xdfe8ff }, nebula: 0.18, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.silence'),
+    create: createListenerSystem,
+  },
+  // Chapter 4: behind the hardliners' lines, a listening post.
+  {
+    id: BANDS2.id, sealed: false, season: 2,
+    label: BANDS2.label, star: { dir: [-0.7, 0.2, 0.68], color: 0xc8d0e8 }, nebula: 0.15, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.listener'),
+    create: createBandsSystem,
+  },
+  // Chapter 5: the free port again, emptied. Its star, as in Season 1.
+  {
+    id: LEAVING.id, sealed: false, season: 2,
+    label: LEAVING.label, star: { dir: [0.6, 0.3, 0.74], color: 0xffe2b8 }, nebula: 0.3, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.bands'),
+    create: createLeavingSystem,
+  },
+  // Chapter 6: back to the port, the long way, at war.
+  {
+    id: LONGWAY.id, sealed: false, season: 2,
+    label: LONGWAY.label, star: { dir: [0.6, 0.3, 0.74], color: 0xffe2b8 }, nebula: 0.3, fleet: true,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.leaving'),
+    create: createLongwaySystem,
+  },
+  // Chapter 7: aboard, on the crew deck; the light ship at the rival's border.
+  {
+    id: FORGED.id, sealed: false, season: 2,
+    label: FORGED.label, star: { dir: [-0.3, 0.6, -0.74], color: 0xfff0d0 }, nebula: 0.26, fleet: true,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.longway'),
+    create: createForgedSystem,
+  },
+  // Chapter 8: the Choir's system again, the offensive under way.
+  {
+    id: BREAKS.id, sealed: false, season: 2,
+    label: BREAKS.label, star: { dir: [0.5, 0.4, 0.77], color: 0xdfe8ff }, nebula: 0.2, fleet: true,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.forged'),
+    create: createBreaksSystem,
+  },
+  // Chapter 9: the collective's crown world, round the star they took first.
+  {
+    id: LEAVE.id, sealed: false, season: 2,
+    label: LEAVE.label, star: { dir: [-0.5, 0.5, -0.7], color: 0xfff0c8 }, nebula: 0.24, fleet: true,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.breaks'),
+    create: createLeaveSystem,
+  },
+  // Chapter 10: inside the wormhole, outside time. The bridge is the present.
+  {
+    id: CLOCKS.id, sealed: false, season: 2,
+    label: CLOCKS.label, star: null, nebula: 0.4, fleet: false,
+    base: [0, 0, 0],
+    needs: (chapter, voyage) => !!voyage.season.get('debrief.leave'),
+    create: createClocksSystem,
   },
 ];
 

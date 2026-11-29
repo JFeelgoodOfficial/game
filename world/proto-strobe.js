@@ -48,7 +48,7 @@ import { shipClasses } from './warships.js';
 
 const GLINT = 0.0; // how much of a hull's own running lights is drawn (STROBE_GLINT, kept here: it is a switch, not a dial)
 
-const BEAM_GLSL = /* glsl */ `
+export const BEAM_GLSL = /* glsl */ `
   uniform vec3 uPulsar;
   uniform vec3 uBeam;
   uniform float uWidth;
@@ -62,7 +62,7 @@ const BEAM_GLSL = /* glsl */ `
     return uPeak * exp(-(ang * ang) / (uWidth * uWidth)) + uFloor;
   }
 `;
-const HULL_VERT = /* glsl */ `
+export const HULL_VERT = /* glsl */ `
   varying vec3 vW;
   varying vec3 vN;
   varying vec3 vC;
@@ -78,7 +78,7 @@ const HULL_VERT = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * w;
   }
 `;
-const HULL_FRAG = /* glsl */ `
+export const HULL_FRAG = /* glsl */ `
   ${BEAM_GLSL}
   uniform float uOwn;
   varying vec3 vW;
@@ -99,14 +99,14 @@ const HULL_FRAG = /* glsl */ `
 // sight passes to the beam's axis, as an angle at the pulsar, and
 // a falloff across the beam like the one that lights the hulls. Drawn over the whole
 // view, added; when the beam crosses the camera itself the view whitens.
-const SHAFT_VERT = /* glsl */ `
+export const SHAFT_VERT = /* glsl */ `
   varying vec3 vD;
   void main() {
     vD = position;
     gl_Position = projectionMatrix * viewMatrix * vec4(position + cameraPosition, 1.0);
   }
 `;
-const SHAFT_FRAG = /* glsl */ `
+export const SHAFT_FRAG = /* glsl */ `
   uniform vec3 uPulsar;
   uniform vec3 uBeam;
   uniform float uWidth;
