@@ -114,7 +114,11 @@ const WALL_FRAG = /* glsl */ `
 //        choose(tag) -> payload | null | { travel: id, label },  arrive(id),
 //        debrief() -> a chapter's debrief waiting (src/voyage.js) | null, debriefed(key),
 //        hailFor(id) -> { h, title } | null: who calls as the passage to `id` ends (world/hail-dialogue.js),
-//        podDue() -> the lifepod's beacon is to be heard here now, podHail() -> { h, title, done() } }
+//        podDue() -> the lifepod's beacon is to be heard here now, podHail() -> { h, title, done() },
+//        guest() -> a chapter's guest on the bridge (src/voyage.js `aboard('bridge')`) | null:
+//          { active(), consoles(), enter(site), leave(), tick(dt, t, walker),
+//            avatar?() -> captain id: the bridge is walked as that captain (the pilot is not here; GDD 5.7.10),
+//            locked?() -> true: the bridge's own doors are shut, held?(), act?(), heldPrompt?(), camera?(pos, target) } }
 //        (arrive(id) may return a line to show once the passage is over)
 export function createBaseBridge(ctx) {
   const { chapter } = ctx;
@@ -230,7 +234,8 @@ export function createBaseBridge(ctx) {
       }
     }
     for (const m of crew) {
-      m.on = ctx.aboard(m.c.id);
+      // (the captain the bridge is being walked as is not also in her chair, but stands up in it to talk a chapter over)
+      m.on = ctx.aboard(m.c.id) && !(avatarId && avatarId === m.c.id && du < 0);
       m.rig.group.visible = m.on;
       m.npc.x = m.on ? m.x : 1e6;
       m.npc.z = m.on ? m.z : 1e6;
@@ -254,6 +259,7 @@ export function createBaseBridge(ctx) {
     du = 0;
     debSaid = -1;
     debBy = null;
+    muster();
     podArmed = false; // (the captains have the bridge: no beacon on top of them)
     chapterHud.cine(true);
   }
@@ -266,6 +272,7 @@ export function createBaseBridge(ctx) {
     deb = null;
     du = -1;
     debBy = null;
+    muster();
   }
   // a close shot of one captain, from the middle of the deck: into pos / target, bridge-local
   const _head = new THREE.Vector3();
@@ -383,6 +390,58 @@ export function createBaseBridge(ctx) {
   }
 
   const surfaces = [{ kind: 'disc', cx: 0, cz: 0, r: R - 0.5, y: 0 }];
+  // --- a chapter's guest on the bridge (GDD 5.7.10): its consoles, and the captain it is walked as ---
+  let guest = null, guestConsoles = [], avatarId = null, avatarRig = null, avatarPrev = null, walkerLive = null;
+  const locked = () => !!(guest && guest.locked && guest.locked());
+  const guestHeld = () => !!(guest && guest.held && guest.held());
+  function tickAvatar(d, t) {
+    if (!avatarRig) return;
+    const on = !!avatarId && du < 0 && !!walker;
+    avatarRig.group.visible = on;
+    if (!on) return;
+    const g = avatarRig.group.position;
+    if (seated) {
+      g.set(PILOT_SEAT.x, 0, PILOT_SEAT.z);
+      avatarRig.group.rotation.y = Math.PI;
+      poseRig(avatarRig, d, t, 'idle', 0);
+      sitRig(avatarRig, 0);
+      return;
+    }
+    const moved = avatarPrev ? Math.hypot(walker.x - avatarPrev.x, walker.z - avatarPrev.z) / Math.max(d, 1e-3) : 0;
+    g.set(walker.x, 0, walker.z);
+    avatarPrev = avatarPrev || new THREE.Vector3();
+    avatarPrev.copy(walker);
+    if (walkerLive && Number.isFinite(walkerLive.facingYaw)) avatarRig.group.rotation.y = walkerLive.facingYaw;
+    poseRig(avatarRig, d, t, moved > 0.6 ? 'walk' : 'idle', Math.min(1, moved / 6));
+    standRig(avatarRig, 0);
+  }
+  function guestIn() {
+    guest = ctx.guest ? ctx.guest() : null;
+    if (guest && !guest.active()) guest = null;
+    avatarId = guest && guest.avatar ? guest.avatar() : null;
+    if (avatarId && (!avatarRig || avatarRig.id !== avatarId)) {
+      if (avatarRig) group.remove(avatarRig.group);
+      avatarRig = buildCaptain(avatarId);
+      avatarRig.id = avatarId;
+      group.add(avatarRig.group);
+    }
+    if (avatarRig) avatarRig.group.visible = false;
+    avatarPrev = null;
+    if (!guest) return;
+    guest.enter(site);
+    guestConsoles = guest.consoles();
+    site.consoles.unshift(...guestConsoles);
+  }
+  function guestOut() {
+    if (avatarRig) avatarRig.group.visible = false;
+    if (!guest) return;
+    site.consoles.splice(0, guestConsoles.length);
+    guest.leave();
+    guest = null;
+    guestConsoles = [];
+    avatarId = null;
+  }
+
   const site = {
     group,
     planet: { group: { position: ZERO }, sunDir: UP },
@@ -410,9 +469,9 @@ export function createBaseBridge(ctx) {
     npcs,
     consoles: [
       { x: PILOT_SEAT.x, y: 0, z: PILOT_SEAT.z, r: 1.7, prompt: BASE.sit, off: () => u >= 0 || seated, use: () => sit() },
-      { x: AFT.x, y: 0, z: AFT.z, r: 1.7, prompt: BASE.bridgeAft, off: () => u >= 0, use: () => ((site.portal = 'base:archive'), null) },
-      { x: LIFT.x, y: 0, z: LIFT.z, r: 1.7, prompt: BASE.toBay, off: () => u >= 0, use: () => ((site.portal = 'base:bay'), null) },
-      { x: DECK_DOOR.x, y: 0, z: DECK_DOOR.z, r: 1.7, prompt: BASE.toDeck, off: () => u >= 0, use: () => ((site.portal = 'base:deck'), null) },
+      { x: AFT.x, y: 0, z: AFT.z, r: 1.7, prompt: BASE.bridgeAft, off: () => u >= 0 || locked(), use: () => ((site.portal = 'base:archive'), null) },
+      { x: LIFT.x, y: 0, z: LIFT.z, r: 1.7, prompt: BASE.toBay, off: () => u >= 0 || locked(), use: () => ((site.portal = 'base:bay'), null) },
+      { x: DECK_DOOR.x, y: 0, z: DECK_DOOR.z, r: 1.7, prompt: BASE.toDeck, off: () => u >= 0 || locked(), use: () => ((site.portal = 'base:deck'), null) },
     ],
     onChoice(tag) {
       const r = ctx.choose(tag);
@@ -428,10 +487,12 @@ export function createBaseBridge(ctx) {
       return r || null;
     },
     portal: null,
-    held: () => u >= 0 || du >= 0 || seated || !!hail,
+    held: () => u >= 0 || du >= 0 || seated || !!hail || guestHeld(),
+    // walked as a captain (a chapter's guest): the pilot is not shown, she is
+    get hidePilot() { return !!avatarId; },
     // sat at the helm: the pilot is shown in the seat, facing forward
     pilotPose() {
-      if (!seated) return null;
+      if (!seated || avatarId) return null;
       _poseOut.x = PILOT_SEAT.x;
       _poseOut.z = PILOT_SEAT.z;
       _poseOut.yaw = Math.PI;
@@ -447,6 +508,7 @@ export function createBaseBridge(ctx) {
         target.set(0, SCREEN.y - 0.25, SCREEN.z);
         return true;
       }
+      if (du < 0 && guestHeld() && guest.camera && guest.camera(pos, target)) return true;
       if (du >= 0 && debBy && debSaid >= 0) {
         frameCaptain(debBy, pos, target);
         return true;
@@ -484,16 +546,18 @@ export function createBaseBridge(ctx) {
         return;
       }
       if (u >= 0) return site.seek(T);
+      if (guestHeld()) return guest.act ? guest.act() : undefined;
       // sat at the helm: E is the chart
       if (seated) return ctx.chart();
     },
-    heldPrompt: () => (hail ? (hail.stage === 'card' ? 'E — SKIP' : '') : u >= 0 || du >= 0 ? 'E — SKIP' : seated ? BASE.seated : ''),
+    heldPrompt: () => (hail ? (hail.stage === 'card' ? 'E — SKIP' : '') : u >= 0 || du >= 0 ? 'E — SKIP' : guestHeld() ? (guest.heldPrompt ? guest.heldPrompt() : 'E — SKIP') : seated ? BASE.seated : ''),
     // before the composer draws: the caller's face into the screen (src/capitalWalk.js capitalPreRender)
     preRender(renderer) {
       if (inside) screen.preRender(renderer);
     },
-    setWalker(p) {
+    setWalker(p, live) {
       walker = p || null;
+      walkerLive = p ? live || null : null;
     },
     onEnter() {
       if (inside) return;
@@ -516,6 +580,7 @@ export function createBaseBridge(ctx) {
       u = -1;
       pose(T + 1);
       readSky();
+      guestIn();
       muster();
       // back from a chapter that has ended: the captains want a word
       const d = ctx.debrief ? ctx.debrief() : null;
@@ -527,6 +592,7 @@ export function createBaseBridge(ctx) {
       if (!inside) return;
       inside = false;
       group.visible = false;
+      guestOut();
       // (left in the middle of a passage, by the menu or a reset: it is made)
       if (u >= 0) {
         if (!arrived && going) ctx.arrive(going.travel);
@@ -556,6 +622,8 @@ export function createBaseBridge(ctx) {
       time.value = t;
       const d = Math.min(dt, 0.1);
       screen.tick(dt, t);
+      if (guest) guest.tick(dt, t, walker);
+      tickAvatar(d, t);
       if (hail) {
         hail.t += d;
         if (hail.stage === 'on' && hail.t >= HAIL_ON) hailTalk();
@@ -595,6 +663,10 @@ export function createBaseBridge(ctx) {
           arrived = true;
           const note = ctx.arrive(going.travel);
           if (typeof note === 'string') arriveNote = note;
+          // (another system, another chapter: its guest on the bridge, if it has one)
+          guestOut();
+          guestIn();
+          muster();
           readSky();
           chapterHud.say(BASE.arriveSay.replace('{to}', going.label), 6);
         }

@@ -237,6 +237,8 @@ export function createVoyage(ctx) {
     },
     applied: () => applied,
     place, // (a door about to lead out into the world: everything where it belongs first)
+    // a place under the pause wants the war fleets out of its sky (the light ship's own rooms do the same)
+    hideFleet: () => ctx.fleets()?.show(false),
     crewVersion: () => crewV,
     update(dt, t, cam) {
       if (!applied || !mounted) return;
@@ -260,16 +262,18 @@ export function createVoyage(ctx) {
       return true;
     },
     // --- who is out on the trip ---
-    crew: () => crew.filter((id) => !chapter.lost(id)),
-    along: (id) => crew.includes(id) && !chapter.lost(id),
+    crew: () => crew.filter((id) => !chapter.lost(id) && !api.away(id)),
+    along: (id) => crew.includes(id) && !chapter.lost(id) && !api.away(id),
+    // a captain who is not aboard for a while, by a chapter's doing (Season 2: the one who stays behind at the port)
+    away: (id) => season.get('s2.away') === id,
     setCrew(ids) {
-      crew = CAPTAINS.filter((c) => ids.includes(c.id) && !chapter.lost(c.id)).map((c) => c.id);
+      crew = CAPTAINS.filter((c) => ids.includes(c.id) && !chapter.lost(c.id) && !api.away(c.id)).map((c) => c.id);
       crewV++;
       save();
       return crew.slice();
     },
     toggleCrew(id) {
-      if (chapter.lost(id) || !CAPTAINS.some((c) => c.id === id)) return false;
+      if (chapter.lost(id) || api.away(id) || !CAPTAINS.some((c) => c.id === id)) return false;
       crew = crew.includes(id) ? crew.filter((x) => x !== id) : CAPTAINS.filter((c) => c.id === id || crew.includes(c.id)).map((c) => c.id);
       crewV++;
       save();

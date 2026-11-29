@@ -1,4 +1,4 @@
-// Fixed events (GDD 5.7.9): the things in Season 1 that happen anyway.
+// Fixed events (GDD 5.7.9, 5.7.10): the things in each season that happen anyway.
 //
 // The arc's rule is that the big events are certain and the pilot's choices
 // change how they go. So every one of them is the same three things, kept here
@@ -16,7 +16,11 @@
 // The words are world/season-dialogue.js FIXED. The record is the season's
 // (src/season.js `events`).
 
-import { FIXED } from '../world/season-dialogue.js';
+import { FIXED as SEASON1 } from '../world/season-dialogue.js';
+import { FIXED2 } from '../world/season2-dialogue.js';
+
+// Season 1's rows, then Season 2's (GDD 5.7.10): one list, in the order the saga meets them
+const FIXED = [...SEASON1, ...FIXED2];
 
 export const FIXED_IDS = FIXED.map((e) => e.id);
 

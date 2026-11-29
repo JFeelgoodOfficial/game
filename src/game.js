@@ -2942,6 +2942,14 @@ function frame(now) {
             releaseSurface(renderer, aoPass, camera, bloomPass);
             acquireSurface(look, renderer, aoPass, camera, bloomPass);
           }
+        } else if (doorTo === 'base:home') {
+          // A chapter sends the freighter home without its pilot at the stick
+          // (GDD 5.7.10): under the white it is put back in its bay, and the
+          // pilot (or whoever the bridge is walked as) on the bridge, as a
+          // world reset does.
+          endWalk();
+          resetToStart();
+          phase = 'fly';
         } else {
           // ...and every door built since (the chapter past the horizon, the
           // light ship's own rooms, a later chapter's places): asked for by key

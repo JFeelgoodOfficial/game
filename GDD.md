@@ -1599,7 +1599,7 @@ They lead and wait: the one that leads keeps `ICE_LEAD_GAP` ahead at `ICE_LEAD_S
 
 ### 5.7.10 Season 2: The Glass Crown
 
-The season's story is `plans/season-2-arc.md`: ten chapters. No Season 2 chapter is built until Season 1 is, because nearly every one reads the Season 1 record (5.7.9: `fgsf.voyage.season`).
+The season's story is `plans/season-2-arc.md`: ten chapters, all built. Each is a system of its own (`season: 2` in `src/systems.js`), charted in order: the first once Season 1's last has been talked over on the bridge (`debrief.shore`), each later one once the one before it has (`debrief.<id>`). Every one reads the Season 1 record (5.7.9: `fgsf.voyage.season`).
 
 **Fixed events.** Season 2 follows the rule of 5.7.9, "How history works": its big events happen whatever the pilot does (the Choir falls; the Concourse is lost and retaken; someone dies at the Chonga; the pilot goes), and the pilot's decisions change who, how and what is left. Each one is forecast on screen before it happens and remembered afterwards (`src/fixedEvents.js`). Its rows are added to `FIXED` in `world/season-dialogue.js` as its chapters are built.
 
@@ -1621,6 +1621,54 @@ Also kept from Season 1, for chapters that want them: `ch2.decision`, `ch3.decis
 **Rules for every Season 2 chapter.** Those of 5.7.9, and: nothing in the season changes the pilot's model (an encased figure is a figure inside glass, not the pilot's own); each chapter has a named set piece, built first; Star Trek gives the structure only, and nothing is copied from it.
 
 **Visual prototypes.** Two looks carry the season, and each has a standalone test scene, opened from `__debug.proto` in free flight and from nowhere else: no story stage, menu or key leads to either (`src/protoLazy.js` lends a scene the screen by drawing it in place of the game's own, and `close()` puts back the renderer, exposure, bloom, pause and HUD exactly). `__debug.proto.glass` (`world/proto-glass.js`) is glass that holds light: one shader that bends what is behind it (on MEDIUM and above the scene is drawn a second time at half size, without the glass, and each facet reads that picture to one side, red and blue apart on HIGH; on LOW the bent ray is looked up in the sky's own function, and the one shard with a figure in it is blended over the figure), takes light by thickness, catches the star on its rim, and has colour moving slowly at several depths inside it. It is shown on a crown of shards turning round a captured star with the star's light drawn between them, and on one made figure (`buildRig`, never the pilot's model) standing inside a shard. `__debug.proto.strobe` (`world/proto-strobe.js`) is a battle with no light of its own: `world/warships.js` hulls, instanced, black except for what a pulsar's sweeping beam puts on them, with the battle moved on in the dark between sweeps (hulls travel, some are lost, wreckage is left). The pulsar is slowed to `STROBE_RATE` (one sweep every two seconds) and can never flash faster than `STROBE_MAX_RATE` (3 a second); `set({ soft: true })` is a gentler mode that is wider, dimmer and never fully dark. Tunables are the `GLASS_*` and `STROBE_*` blocks and the `GLASS_TIER` and `STROBE_TIER` tables in `src/constants.js`. The four placeholder names are spelled in `world/season2-names.js` and nowhere else; the prototypes say "glass" and "pulsar".
+
+**Every chapter, the same three beats.** The rule of 5.7.8 and 5.7.9, held for all ten:
+
+1. *The intro on the big screen.* The first arrival in the chapter's system ends on a hail (`world/hail-dialogue.js`, keyed by the system id) on the bridge's screen, then the card: the chapter's title, `SEASON 2 · CHAPTER n`, and where to go.
+2. *Cinema shots.* Every story beat is a scene with the bars in and the camera taken: a list of framed shots (`{ at, p, l, p2?, l2? }`, place-local), each eased from its first framing to its second and cut to the next (`world/s2-kit.js` `createS2Place` `play`, and `guestScenes` for the light ship's rooms). E skips to the next decision or the end. Forecasts and transmissions are `cine: { kind: 'comm' }`; talks on foot are `cine: true`.
+3. *A clear ending.* The chapter's last scene ends by sending the pilot where the captains are (`base:bridge`, or `base:home` from a dock: see below), and the first time on the bridge after it, the debrief (5.7.9 "Ending a chapter") plays and its card reads the chapter's title and COMPLETE. Chapter 10's reads `SEASON 2 — THE GLASS CROWN — COMPLETE`.
+
+**The kit (`world/s2-kit.js`).** What every chapter is built from:
+
+| Part | What it is |
+|---|---|
+| `glassKit()` | the prototype's glass shader (`world/proto-glass.js`) on its cheap path only (no second drawing of the scene): `mat`, `shard`, `crown` (shards round a captured star), `encased` (a made figure in a shard; never the pilot's model), one star per place that the rims catch |
+| `strobeField(o)` / `prowSet(P, group, o)` | the prototype's pulsar-lit battle (`world/proto-strobe.js`): hulls black but for the beam, crowns among them; the prow deck, where a crown the sweep has lit, looked at, is fired on with E. Rate clamped to `STROBE_MAX_RATE`. |
+| `tableau(kind, P, how)` | the saga's places made small (patio, cottage, cathedral, dive, choir, bridge, home), in glass or in their own colours |
+| `createS2Place(ctx, o)` | a site for the platform walker, in the world (a dock) or under the pause (a door's): light borrowed and given back, people, consoles, a queue of lines, scenes, tasks that hold the walker (E is theirs), the compass and the panel; and `avatar`: the place is walked as a captain (the pilot hidden, that captain's figure where the walker is) |
+| `createS2System(ctx, def)` | a chapter as a system: stages (append-only), its record (stage plus scalars), doors `<id>:<place>` (a dock's own id leads back out to it), guests aboard, talk, debrief (lines handed to whoever is aboard), `go`, `skip`, `dbg` |
+| `guest(o)` | a chapter's consoles on one of the light ship's rooms (`voyage().aboard(room)`): `'bridge'`, `'deck'` (with `dinner`), `'archive'`; on the bridge also `avatar`, `locked` (its own doors shut), and scenes |
+
+**Small changes to what was there.**
+
+- `world/basebridge.js` takes a guest (`ctx.guest`, from `voyage().aboard('bridge')`), asked again on every entry and at the middle of every passage. With an `avatar` the bridge is walked as that captain: `site.hidePilot`, her figure where the walker is (and in the pilot's seat when sat), out of her own chair except while a debrief is talked over. `pilotPose()` is null then.
+- `src/game.js`: the door `base:home` is a world reset by another name: under the white the freighter is put in its bay and the pilot (or whoever the bridge is walked as) on the bridge. Used when a chapter takes the pilot away from the freighter (chapters 1, 4, 5, 9).
+- `src/voyage.js`: `away(id)` (season fact `s2.away`, a comma list): captains not aboard for a while by a chapter's doing (taken with him in chapter 1; the one who stays in chapter 5). Not in `crew()`, not on the roster's toggles, not on the bridge or the deck. `hideFleet()` for places under the pause.
+- `src/fixedEvents.js` reads `FIXED2` (`world/season2-dialogue.js`) after Season 1's rows.
+- `world/proto-glass.js` and `world/proto-strobe.js` export their shader strings; the prototypes themselves are unchanged.
+
+**The chapters.**
+
+| Ch | System (`id`) | Places | Played | Fixed event (`how`) | Decision / fact |
+|---|---|---|---|---|---|
+| 1 | The Glass Crown (`crown`) | dock `glass`; the bridge (guest) | survey three things through the glass; the crown comes down; back to the freighter on `S2_RUN_T`; taken. Then the bridge as Lux (or whoever leads): three orders, his voice on the screen, the order to fire, black | `taken` (`yes` · `no` · `alone`) | `s2.c1.back`; `s2.taken` true until ch 2 ends; those taken with him `s2.away`. `ch6.signed` says how it knew |
+| 2 | The Silence at the Choir (`silence`) | bridge (guest, as Lux); `silence:prow`; `silence:glass` | the strobe battle; the Choir's rose going out; inside the glass, five memories each KNOWN, then imagining a door (E against the drain); the trigger | `choirfalls` (`ione` · `dockmaster`) | `s2.c2.lux`: `fire` · `board` (`alone` with nobody aboard). The envoy lost: `ch13.ione` `lost`. `s2.shard` |
+| 3 | The Listener (`listener`) | dock `mouth` (alone: nobody follows); `listener:within` | four rooms of his life, each opened only after walking back to the Choir; grief explained | `listener` (`accepted` · `declined`) | `s2.c3.listener` |
+| 4 | Seven Bands (`bands`) | dock `post`; `bands:cell` | four nights: a cutaway to the light ship under the Marshal, the lamp cycling six bands while the panel counts seven, the question; the last night the red stare and the colour the eye makes | `exchange` (`six` · `seven`) | `s2.c4.said` (seven ends it at once) |
+| 5 | Leaving the port (`leaving`) | dock `berth` | three groups told to go before `S2_EVAC_T` (the rings go dark as it runs); who stays below; the rings going out and the mouth seeded | `portfalls` (`stayed` · `none`) | `s2.c5.stays` (a captain or `none`; that captain `s2.away`), `s2.c5.out` |
+| 6 | The Long Way Back (`longway`) | bridge (guest); `longway:helm`; `longway:lower`; `longway:mouth` | three passes on the helm chart (`src/drawPad.js`); the pump rooms as whoever stayed, three engines on `S2_LOWER_T`; a thousand crowns into the wormhole, none arriving; the price | `retaken` (`builders` · `alone`, from `ch8.builders`) | `s2.c6.lived` (0..3), `s2.c6.price`; `s2.away` cleared |
+| 7 | The Forged Forecast (`forged`) | crew deck (guest, at the pilot's desk); `forged:log` | the pilot's log, entry by entry at his desk, each played; the forgery walked in glass beyond his door; the envoy lost; the forger confronted (Lux, or the Marshal) | `alliance` (`told` · `kept`) | `s2.c7.told`. `merger` blind or curious changes the first entry |
+| 8 | The wormhole breaks (`breaks`) | bridge (guest: the forecast and the choice); `breaks:front` or `breaks:hall` | the offensive at the prow, or the choir hall with her; the ring freezing over from the rim, the beam's last sweep | `chonga` (`front` · `hall`; `who`: `marrow` · `eldest`) | `s2.c8.where`. Marrow is lost (`chapter.hz.lose`). `s2.c4.said` seven: how the envoy found the way |
+| 9 | What We Leave (`leave`) | dock `crown`; the deck's table (guest `dinner`); `leave:light` | three locks; every mind released; why; the terms; the last meal; the bay, each goodbye as he passes, the light | `goes` (`kept` · `released`) | `s2.c9.terms` |
+| 10 | Three Clocks (`clocks`) | the bridge, as the present (guest); `clocks:past`; `clocks:future` | one question in each time, three clocks running only where he is; passed when his last answer is not his first, asked again until it is; the chart, growing | none | `s2.c10.past` · `.present` · `.future`, `.first`, `.pass` |
+
+**Decisions.** None of Season 2's decisions can kill the pilot, so each is offered, decided and survived in one step (`S.decide`), as Season 1's chapters 6 to 9 are; a game left between the asking and the answer asks again.
+
+**Tunables.** The `S2_*` block in `src/constants.js`: scene lengths, and `S2_RUN_T`, `S2_BATTLE_HITS`, `S2_BATTLE_SWEEPS`, `S2_IMAGINE_STEP`, `S2_IMAGINE_DRAIN`, `S2_BAND_T`, `S2_STARE_T`, `S2_EVAC_T`, `S2_CUT`, `S2_PASSES`, `S2_LOWER_T`, `S2_FRONT_HITS`.
+
+**Debug.** `__debug.tenretni.voyage().instance(id)`: `state()` (`stage`, its scalars, `decision`, `pending`, `places` and `info` for every place built, and the chapter's own), `go(stage, opt)`, `skip()` (the scene of the place being walked), `dbg(name, ...)` (`crown`: `run(left)`; `silence`: `hit()`, `imagine(k)`).
+
+**Not built.** The arc's cost in chapter 2 (a shard grown from the freighter's pilot seat) is a season fact (`s2.shard`) and is said in the debrief; the freighter's interior does not show it yet.
 
 ### 5.8 The Sky City (Saturnia)
 

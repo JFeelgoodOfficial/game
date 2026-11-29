@@ -878,6 +878,50 @@ export const C = {
   EN_C1: 14.0, EN_C2: 62.0, // seconds
   EN_C3: 1500.0, // units
   EN_C4: 16.0, // u/s^2
+  // --- Season 2 (GDD 5.7.10; world/s2-*.js). Scene lengths are seconds. ---
+  S2_SURVEY_T: 12.0, // Ch 1: each of the three things looked at on the glass
+  S2_CROWN_T: 20.0, // ...the crown coming down
+  S2_RUN_T: 50.0, // ...back to the freighter before it has you (and whoever came along)
+  S2_TAKEN_T: 16.0, // ...taken
+  S2_BRIDGE_T: 12.0, // ...the bridge, walked as whoever has it
+  S2_FIRE_T: 9.0, // ...the order
+  S2_BATTLE_T: 12.0, // Ch 2: the battle, as it is first seen from the prow
+  S2_BATTLE_HITS: 5, // ...crowns broken before the fleet's end comes anyway
+  S2_BATTLE_SWEEPS: 12, // ...or this many sweeps of the beam, whichever first
+  S2_FALL_T: 18.0, // ...the Choir's rose going out
+  S2_INSIDE_T: 13.0, // ...inside the glass
+  S2_IMAGINE_STEP: 0.07, // ...each E, imagining the door (0..1)
+  S2_IMAGINE_DRAIN: 0.12, // ...and how fast the glass takes it away (per second)
+  S2_DOOR_T: 11.0, // ...the door, made
+  S2_RESCUE_T: 21.0, // ...fired on, or crossed to
+  S2_WITHIN_T: 13.0, // Ch 3: inside the wormhole
+  S2_UNDERSTOOD_T: 20.0, // ...explaining grief to those who have never had to
+  S2_CAPTURED_T: 12.0, // Ch 4: taken at the post
+  S2_CUT_T: 13.0, // ...each cutaway to the light ship under the Marshal
+  S2_BAND_T: 1.4, // ...how long the cell is lit by each band of the lamp
+  S2_STARE_T: 7.0, // ...the last night: staring at the red
+  S2_AFTER_T: 4.0, // ...and the colour the eye makes after it
+  S2_EXCHANGE_T: 19.0, // ...the exchange
+  S2_EVAC_T: 150.0, // Ch 5: the port's rings go dark over this long; tell the three groups to go first
+  S2_LEAVE_T: 26.0, // ...the light ship pulls away, and seeds the mouth
+  S2_CUT: 0.08, // Ch 6: how near the drawn pass a crown on the chart must be to break (chart units, -1..1)
+  S2_PASSES: 3, // ...passes to the port
+  S2_BROKE_T: 12.0, // ...through
+  S2_BELOW_T: 11.0, // ...under the port's decks
+  S2_LOWER_T: 70.0, // ...to jam the clearing engines before the clearing is done
+  S2_CLEARED_T: 18.0, // ...the mouth cleared anyway
+  S2_FOLD_T: 24.0, // ...a thousand crowns, folded away
+  S2_LOG_T: 22.0, // Ch 7: each entry of the pilot's log, as it is played
+  S2_LOG_END_T: 18.0, // ...and the last
+  S2_FRONT_HITS: 4, // Ch 8: crowns broken at the head of the offensive before it turns
+  S2_WON_T: 18.0, // ...the front breaks, and far away the ring freezes
+  S2_FREEZE_T: 23.0, // ...the ring freezing, seen from the choir hall
+  S2_RELEASE_T: 20.0, // Ch 9: every mind released
+  S2_CALL_T: 17.0, // ...the wormhole calls
+  S2_DINNER_T: 20.0, // ...the last meal
+  S2_INTO_T: 13.0, // ...into the light
+  S2_TIME_T: 13.0, // Ch 10: arriving in the past, or the future
+  S2_VERDICT_T: 32.0, // ...the verdict, and the chart
 };
 
 // The Long Dusk: when each group comes at the fires if the edge is held

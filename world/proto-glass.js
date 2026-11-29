@@ -43,7 +43,7 @@ const STAR_COL = new THREE.Color(1.0, 0.86, 0.62);
 
 // The sky, as a function of direction: stars, and two soft clouds, so that a
 // bent ray lands on something different from a straight one.
-const ENV = /* glsl */ `
+export const ENV = /* glsl */ `
   float eh(vec3 p) { return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
   vec3 envColor(vec3 d) {
     vec3 col = vec3(0.004, 0.006, 0.014);
@@ -70,7 +70,7 @@ const SKY_FRAG = /* glsl */ `
   varying vec3 vD;
   void main() { gl_FragColor = vec4(envColor(normalize(vD)), 1.0); }
 `;
-const GLASS_VERT = /* glsl */ `
+export const GLASS_VERT = /* glsl */ `
   varying vec3 vW;
   varying vec3 vO;
   void main() {
@@ -80,7 +80,7 @@ const GLASS_VERT = /* glsl */ `
     gl_Position = projectionMatrix * viewMatrix * w;
   }
 `;
-const GLASS_FRAG = /* glsl */ `
+export const GLASS_FRAG = /* glsl */ `
   ${ENV}
   uniform sampler2D uScene;
   uniform vec2 uRes;
@@ -161,14 +161,14 @@ const GLASS_FRAG = /* glsl */ `
   }
 `;
 // The lattice: the star's light, drawn where the glass sends it.
-const BEAM_VERT = /* glsl */ `
+export const BEAM_VERT = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
-const BEAM_FRAG = /* glsl */ `
+export const BEAM_FRAG = /* glsl */ `
   uniform float uTime;
   uniform float uK;
   uniform vec3 uCol;
@@ -179,7 +179,7 @@ const BEAM_FRAG = /* glsl */ `
   }
 `;
 
-function glowTexture() {
+export function glowTexture() {
   const n = 64, data = new Uint8Array(n * n * 4);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
     const r = Math.hypot(x - n / 2 + 0.5, y - n / 2 + 0.5) / (n / 2);
@@ -193,7 +193,7 @@ function glowTexture() {
   return tex;
 }
 // a shard: a long crystal of six faces, pointed at both ends, along +Y
-function shardGeo(len, w, rng) {
+export function shardGeo(len, w, rng) {
   const pts = [new THREE.Vector2(0.001, -len / 2), new THREE.Vector2(w * (0.8 + 0.3 * rng()), -len / 2 + len * (0.1 + 0.08 * rng())), new THREE.Vector2(w * (0.55 + 0.3 * rng()), len / 2 - len * (0.22 + 0.15 * rng())), new THREE.Vector2(0.001, len / 2)];
   return new THREE.LatheGeometry(pts, 6);
 }
