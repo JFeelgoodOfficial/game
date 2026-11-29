@@ -58,7 +58,11 @@ body.ch-race #chHud:not(.on) .line { top: 27vh; }
 #chHud .card .t { color: #f2feff; font-size: clamp(18px, 3.4vw, 40px); letter-spacing: 0.32em; text-shadow: 0 0 18px rgba(130, 247, 255, 0.8), 0 0 2px #000; }
 #chHud .card .c { margin-top: 0.9em; color: #ffd27a; font-size: clamp(13px, 1.9vw, 22px); letter-spacing: 0.6em; text-shadow: 0 0 12px rgba(255, 190, 90, 0.8), 0 0 2px #000; }
 #chHud .card .n { margin-top: 2.2em; color: #bfefff; font-size: clamp(11px, 1.4vw, 15px); letter-spacing: 0.2em; }
-body.ch-cine > *:not(canvas):not(#chHud):not(#flash):not(#cineTalk) { opacity: 0 !important; pointer-events: none !important; }
+body.ch-cine > *:not(canvas):not(#chHud):not(#flash):not(#cineTalk):not(#touchUI) { opacity: 0 !important; pointer-events: none !important; }
+/* ...but on a touch screen the action button stays, over the bars: a scene
+   that asks for E (warm her, shock, skip the meal) has to be answerable */
+body.ch-cine #touchUI { z-index: 62; }
+body.ch-cine #touchUI > *:not(#tcAct) { opacity: 0 !important; pointer-events: none !important; }
 @media (prefers-reduced-motion: reduce) { #chHud .bar { transition: none; } }
 `;
 
