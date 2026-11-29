@@ -63,6 +63,7 @@ body.ch-cine > *:not(canvas):not(#chHud):not(#flash):not(#cineTalk):not(#touchUI
    that asks for E (warm her, shock, skip the meal) has to be answerable */
 body.ch-cine #touchUI { z-index: 62; }
 body.ch-cine #touchUI > *:not(#tcAct) { opacity: 0 !important; pointer-events: none !important; }
+body.ch-cine #tcAct { right: max(18px, env(safe-area-inset-right)); bottom: auto; top: 40%; } /* (clear of the spoken line at the foot) */
 @media (prefers-reduced-motion: reduce) { #chHud .bar { transition: none; } }
 `;
 
