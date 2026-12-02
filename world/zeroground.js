@@ -6,10 +6,13 @@
 // tether with the two captains who did not stay at the lamp, and a lamp that
 // is carried by hand.
 //
-//   the relics   three, each seen in its own band and no other (RELICS):
+//   the relics   three, each answering in its own band and no other (RELICS):
 //                the makers' writing (ultraviolet), the last warm place
-//                (infrared), what is buried (X-ray). Held in its band from
-//                near by, a relic gives up one fragment of the story. Any order.
+//                (infrared), what is buried (X-ray). Carved stone, there to
+//                be seen and dormant; in its band it wakes, and held there
+//                from near by it gives up one fragment of the story. Any order.
+//   the look     a cavern lit by what lives in it (world/zerocavern.js). The
+//                ground is still only the pool: past it is water.
 //   the clock    the lamp overhead. Light eaters wear it down, faster the
 //                longer it burns, and as it goes the pool comes in. With none
 //                left everyone still on it is hauled up; the pilot can go down
@@ -41,6 +44,8 @@ import { BEAM_VERT, BEAM_FRAG } from './submersible.js';
 import { logChime, bandClick, hush } from './entryzero-audio.js';
 import { CAPTAINS } from './chapter-dialogue.js';
 import { BANDS, RELICS, STAY, GROUND } from './entryzero-dialogue.js';
+import { createZeroCavern, HAZE_GLSL } from './zerocavern.js';
+import { CH_TIER } from '../src/constants.js';
 
 const ZERO = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
@@ -70,9 +75,11 @@ const NOISE = /* glsl */ `
   }
 `;
 // The ground: there as far as the vessel's light, and not at all beyond it.
+// Wet dark stone, mossed, with light living in its cracks.
 const GROUND_FRAG = /* glsl */ `
   ${LAMP_GLSL}
   ${NOISE}
+  ${HAZE_GLSL}
   uniform float uPool;
   uniform float uTime;
   varying vec3 vW;
@@ -82,19 +89,26 @@ const GROUND_FRAG = /* glsl */ `
     vec3 p = vec3(vW.xz, 0.0);
     float grain = 0.55 + 0.45 * vnoise(p * 0.4) + 0.3 * (vnoise(p * 2.3) - 0.5);
     float crack = smoothstep(0.0, 0.06, abs(vnoise(p * 0.09 + 5.0) - 0.5));
-    vec3 rock = vec3(0.3, 0.25, 0.2) * grain * (0.45 + 0.55 * crack);
-    // every band, from overhead: white, strongest under the hatch
-    float over = 0.2 + 0.5 * (1.0 - smoothstep(0.0, uPool, r));
-    vec3 col = rock * over;
+    vec3 rock = vec3(0.03, 0.048, 0.055) * grain * (0.45 + 0.55 * crack);
+    float moss = smoothstep(0.48, 0.7, vnoise(p * 0.12 + 2.0) + 0.25 * (vnoise(p * 1.1) - 0.5));
+    rock = mix(rock, vec3(0.012, 0.08, 0.036) * (0.6 + 0.8 * vnoise(p * 3.0)), moss * 0.85);
+    // every band, from overhead: strongest under the hatch
+    float over = 0.3 + 0.6 * (1.0 - smoothstep(0.0, uPool, r));
+    vec3 col = rock * over * vec3(0.75, 1.0, 1.05);
+    // what lives in the cracks, and in specks on the stone
+    col += vec3(0.04, 0.55, 0.5) * (1.0 - crack) * 0.35 * (0.7 + 0.3 * sin(uTime * 0.9 + r * 0.3));
+    col += vec3(0.08, 0.8, 0.7) * step(0.86, vnoise(p * 2.9)) * step(0.55, vnoise(p * 0.31 + 9.0)) * 0.45;
     // ...and the one band of the lamp in the pilot's hand
-    col += rock * uLampTint * lampBeam(vec3(vW.x, 0.0, vW.z)) * uLampOn * uLampLit * 1.6;
+    col += rock * uLampTint * lampBeam(vec3(vW.x, 0.0, vW.z)) * uLampOn * uLampLit * 3.0;
+    col = cavHaze(col, vW);
     // the edge: where the light stops, the ground is fraying
     float edge = smoothstep(uPool - 2.5, uPool, r);
-    col = mix(col, vec3(0.75, 0.95, 1.0) * (0.5 + 0.5 * sin(uTime * 7.0 + atan(vW.z, vW.x) * 31.0)), edge * 0.8);
+    col = mix(col, vec3(0.45, 1.0, 0.95) * (0.5 + 0.5 * sin(uTime * 7.0 + atan(vW.z, vW.x) * 31.0)), edge * 0.8);
     gl_FragColor = vec4(col, 1.0);
   }
 `;
-// A relic: nothing, except in the band its matter answers in.
+// What the lamp alone shows of a relic, over the stone (world/zerocavern.js):
+// the warmth in the hearth's bowl, and the rest of the wheel under the ground.
 const RELIC_FRAG = /* glsl */ `
   ${LAMP_GLSL}
   ${NOISE}
@@ -118,7 +132,7 @@ const RELIC_FRAG = /* glsl */ `
       // the hearth: a ring of stones round somewhere that has not gone cold
       seen = lampSeen(2.0, vW);
       float r = length(vL.xz);
-      col = mix(vec3(1.0, 0.8, 0.45), vec3(0.8, 0.18, 0.04), smoothstep(0.0, 3.2, r)) * (0.5 + 0.5 * vnoise(vec3(vL.xz * 1.3, uTime * 0.4)));
+      col = mix(vec3(1.0, 0.8, 0.45), vec3(0.8, 0.18, 0.04), smoothstep(0.0, 1.4, r)) * smoothstep(1.5, 1.0, r) * (0.5 + 0.5 * vnoise(vec3(vL.xz * 1.3, uTime * 0.4)));
     } else {
       // what is buried: the ground is thin to X-rays, and this is not
       seen = lampLit(4.0, vW);
@@ -126,7 +140,7 @@ const RELIC_FRAG = /* glsl */ `
       float ring = smoothstep(0.35, 0.1, abs(r - 5.4)) + smoothstep(0.3, 0.08, abs(r - 2.2));
       float spokes = smoothstep(0.1, 0.03, abs(fract(a / 6.2832 * 7.0) - 0.5)) * step(r, 5.4) * step(2.2, r);
       float vault = smoothstep(1.3, 1.0, r);
-      col = vec3(0.8, 0.86, 1.0) * min(1.0, ring + spokes + vault) * 1.3;
+      col = vec3(0.8, 0.86, 1.0) * min(1.0, ring + spokes + vault) * 0.55;
     }
     // (once read it stays, faintly, whatever the band)
     float a = max(seen, uFound * 0.22);
@@ -151,7 +165,7 @@ export function createZeroGround(ctx) {
   );
   ground.frustumCulled = false;
   group.add(ground);
-  const shaftMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 0.85, 1.0), transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
+  const shaftMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.45, 0.95, 1.0), transparent: true, opacity: 0.05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false });
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 1, SHIP_Y, 48, 1, true).translate(0, SHIP_Y / 2, 0), shaftMat);
   shaft.frustumCulled = false;
   shaft.renderOrder = 4;
@@ -168,30 +182,36 @@ export function createZeroGround(ctx) {
   tether.frustumCulled = false;
   group.add(tether);
   // the eaters, round the beam up there: more of them the longer it burns
-  const EAT = 14;
+  const EAT = (CH_TIER[ctx.tier] || CH_TIER.medium).eaters;
   const eaterGeo = new THREE.OctahedronGeometry(1, 0).scale(1, 0.5, 1.7);
   const eaters = new THREE.InstancedMesh(eaterGeo, new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.7, 0.8), fog: false }), EAT);
   eaters.frustumCulled = false;
   group.add(eaters);
 
-  // --- the relics ---
+  // --- the cavern round all of it, and the relics standing in it ---
+  const cavern = createZeroCavern({ tier: ctx.tier, time, pool });
+  group.add(cavern.group);
   const relics = RELICS.map((r, i) => {
     const [a, d] = RELIC_AT[r.id];
     const at = new THREE.Vector3(Math.cos(a) * d, 0, Math.sin(a) * d);
     const band = BANDS.findIndex((b) => b.id === r.band);
-    const geo = r.id === 'writing' ? new THREE.BoxGeometry(3.2, 5.6, 0.9).translate(0, 2.8, 0)
-      : r.id === 'hearth' ? new THREE.CircleGeometry(3.4, 28).rotateX(-Math.PI / 2).translate(0, 0.06, 0)
-        : new THREE.CircleGeometry(6.4, 40).rotateX(-Math.PI / 2).translate(0, 0.05, 0);
-    const uniforms = { ...LAMP_U, uKind: { value: i }, uTime: time, uFound: { value: 0 } };
-    const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms, vertexShader: WORLD_VERT, fragmentShader: RELIC_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
-    mesh.position.copy(at);
-    mesh.rotation.y = Math.atan2(-at.x, -at.z); // facing back toward the hatch
-    mesh.frustumCulled = false;
-    mesh.renderOrder = 5;
-    group.add(mesh);
-    // (looked at a little above the ground, where the eye and the lamp are)
-    return { def: r, i, at, look: at.clone().setY(r.id === 'writing' ? 2.8 : 0.3), band, uniforms, hold: 0 };
+    const body = cavern.relic(r.id, at, new THREE.Color(BANDS[band].tint));
+    // (the lamp's own layer: nothing for the writing, which is all in the stone)
+    if (r.id !== 'writing') {
+      const geo = r.id === 'hearth' ? new THREE.CircleGeometry(1.5, 28).rotateX(-Math.PI / 2).translate(0, 0.5, 0)
+        : new THREE.CircleGeometry(6.4, 40).rotateX(-Math.PI / 2).translate(0, 0.16, 0);
+      const uniforms = { ...LAMP_U, uKind: { value: i }, uTime: time, uFound: body.uniforms.uFound };
+      const mesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({ uniforms, vertexShader: WORLD_VERT, fragmentShader: RELIC_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
+      mesh.position.copy(at);
+      mesh.rotation.y = Math.atan2(-at.x, -at.z); // facing back toward the hatch
+      mesh.frustumCulled = false;
+      mesh.renderOrder = 5;
+      group.add(mesh);
+    }
+    // (looked at where its carving is, which is where the eye and the lamp go)
+    return { def: r, i, at, look: at.clone().setY(body.lookY), band, body, hold: 0, wake: 0 };
   });
+  cavern.grow();
 
   // --- the lamp in the pilot's hand ---
   const hand = new THREE.Group();
@@ -237,7 +257,7 @@ export function createZeroGround(ctx) {
     exit: { x: 0, z: 0 },
     leaveHint: GROUND.tether,
     surfaces: [],
-    colliders: [{ x: relics[0].at.x, z: relics[0].at.z, r: 1.9, top: Infinity }],
+    colliders: relics.flatMap((r) => r.body.colliders),
     // ground wherever the light is, and nowhere else
     floorYAt: (x, z) => (x * x + z * z < pool.value * pool.value ? 0 : -Infinity),
     snap: 1.2,
@@ -275,10 +295,10 @@ export function createZeroGround(ctx) {
       scene.fog = null;
       // the one light there is, for the figures in it: the vessel's, from straight overhead
       sun.light.position.set(0.05, 1, 0.08).normalize();
-      sun.light.color.setRGB(0.9, 0.95, 1.0);
+      sun.light.color.setRGB(0.6, 0.95, 1.0);
       sun.light.intensity = 1.6;
-      sun.ambient.color.setRGB(0.5, 0.6, 0.8);
-      sun.ambient.intensity = 0.35;
+      sun.ambient.color.setRGB(0.2, 0.7, 0.75); // (the cavern's own light, on the figures in it)
+      sun.ambient.intensity = 0.45;
       ctx.hideFleet();
       chapter.advance('ez_relics');
       // a fresh lamp overhead, and the one in the hand
@@ -301,7 +321,9 @@ export function createZeroGround(ctx) {
       lampHud.show(true, false, GROUND.keys);
       for (const r of relics) {
         r.hold = 0;
-        r.uniforms.uFound.value = chapter.ez.found(r.i) ? 1 : 0;
+        r.wake = 0;
+        r.body.uniforms.uFound.value = chapter.ez.found(r.i) ? 1 : 0;
+        r.body.setWake(0);
       }
       // whoever did not stay at the lamp, and is still alive, comes down
       let n = 0;
@@ -393,11 +415,15 @@ export function createZeroGround(ctx) {
 
       // --- the relics ---
       for (const r of relics) {
+        // in its band the carving wakes, from however far the lamp reaches; it is read from near by
+        const shown = lampShows(r.band, r.look) > 0;
+        r.wake += ((shown ? 1 : 0) - r.wake) * Math.min(1, d * C.EZ_RELIC_WAKE);
+        r.body.setWake(r.wake);
         if (chapter.ez.found(r.i)) continue;
         const near = Math.hypot(cWalk.pos.x - r.at.x, cWalk.pos.z - r.at.z) < C.EZ_RELIC_NEAR;
-        r.hold = near && lampShows(r.band, r.look) > 0 ? r.hold + d : 0;
+        r.hold = near && shown ? r.hold + d : 0;
         if (r.hold >= C.EZ_LOOK_TIME && chapter.ez.find(r.i)) {
-          r.uniforms.uFound.value = 1;
+          r.body.uniforms.uFound.value = 1;
           logChime();
           chapterHud.say(`${GROUND.found.replace('{name}', r.def.name)}. ${r.def.fragment}`, 10);
         }
@@ -483,6 +509,7 @@ export function createZeroGround(ctx) {
     inside: () => inside,
     places: { hatch: [0, 0, 2] },
     info: () => ({
+      cavern: cavern.counts(), wake: relics.map((r) => +r.wake.toFixed(2)),
       light: +light.toFixed(3), pool: +pool.value.toFixed(1), clock: +clock.toFixed(1), hauling: +hauling.toFixed(1),
       relics: relics.map((r) => ({ id: r.def.id, band: r.def.band, at: r.at.toArray().map((v) => +v.toFixed(1)), found: chapter.ez.found(r.i) })),
       crew: crew.filter((m) => m.on).map((m) => ({ id: m.c.id, at: [+m.rig.group.position.x.toFixed(1), +m.rig.group.position.z.toFixed(1)], dying: m.dying >= 0 })),

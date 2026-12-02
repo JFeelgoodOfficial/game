@@ -650,6 +650,10 @@ export const C = {
   EZ_POOL_EATERS: 120.0, // every this many seconds the eaters double what the lamp is losing
   EZ_HAND_POWER: 0.4, // the lamp carried by hand reaches this much of what the vessel's does
   EZ_RELIC_NEAR: 16.0, // as near as a relic has to be for the lamp to read it
+  EZ_RELIC_WAKE: 3.5, // 1/s: how fast a relic's carving takes the light, and lets it go
+  EZ_RELIC_KEPT: 0.6, // how lit a relic stays once it has been read (of fully awake)
+  EZ_CAV_HAZE: 0.0038, // the cavern's air: how much of a thing it takes per unit of distance (world/zerocavern.js)
+  EZ_CAV_RUIN: 380.0, // how far ahead of the hatch the lit ruin stands, under the opening
   EZ_CREW_SPEED: 6.5, // u/s the captains walk at: a pilot who runs leaves them behind
   // The reveal (world/zeroplanet.js): the first world as it was, shown once.
   EZ_REVEAL_HOLD: 2.0, // seconds every band is held on it, with the story whole, to begin
@@ -1022,10 +1026,10 @@ export const BASE_EXAMPLE_PLANET = true;
 // shards: ice adrift between the ocean globes; school: bodies in each group of
 // creatures; eaters / leeches / feeders: how many of each are after the vessel in a zone.
 export const CH_TIER = {
-  low: { people: 8, rigNear: 0, flood: 3, dream: 3, lanterns: 80, birds: 40, rivals: 3, wake: 50, crowd: 60, motes: 500, shards: 150, school: 12, eaters: 6, leeches: 3, feeders: 3, hzA: 60, hzB: 120, hzC: 600, hzD: 400 },
-  medium: { people: 14, rigNear: 38, flood: 6, dream: 6, lanterns: 220, birds: 110, rivals: 5, wake: 100, crowd: 150, motes: 1400, shards: 400, school: 24, eaters: 10, leeches: 4, feeders: 5, hzA: 120, hzB: 300, hzC: 1200, hzD: 900 },
-  high: { people: 19, rigNear: 60, flood: 6, dream: 6, lanterns: 360, birds: 180, rivals: 5, wake: 130, crowd: 240, motes: 2200, shards: 700, school: 36, eaters: 14, leeches: 5, feeders: 6, hzA: 200, hzB: 500, hzC: 1800, hzD: 1400 },
-  ultra: { people: 19, rigNear: 90, flood: 6, dream: 6, lanterns: 480, birds: 240, rivals: 6, wake: 160, crowd: 320, motes: 3000, shards: 1000, school: 48, eaters: 18, leeches: 6, feeders: 8, hzA: 260, hzB: 700, hzC: 2400, hzD: 1800 },
+  low: { people: 8, rigNear: 0, flood: 3, dream: 3, lanterns: 80, birds: 40, rivals: 3, wake: 50, crowd: 60, motes: 500, shards: 150, school: 12, eaters: 6, leeches: 3, feeders: 3, hzA: 60, hzB: 120, hzC: 600, hzD: 400, cavRocks: 40, cavFlora: 260, cavMotes: 300 },
+  medium: { people: 14, rigNear: 38, flood: 6, dream: 6, lanterns: 220, birds: 110, rivals: 5, wake: 100, crowd: 150, motes: 1400, shards: 400, school: 24, eaters: 10, leeches: 4, feeders: 5, hzA: 120, hzB: 300, hzC: 1200, hzD: 900, cavRocks: 70, cavFlora: 600, cavMotes: 700 },
+  high: { people: 19, rigNear: 60, flood: 6, dream: 6, lanterns: 360, birds: 180, rivals: 5, wake: 130, crowd: 240, motes: 2200, shards: 700, school: 36, eaters: 14, leeches: 5, feeders: 6, hzA: 200, hzB: 500, hzC: 1800, hzD: 1400, cavRocks: 100, cavFlora: 900, cavMotes: 1100 },
+  ultra: { people: 19, rigNear: 90, flood: 6, dream: 6, lanterns: 480, birds: 240, rivals: 6, wake: 160, crowd: 320, motes: 3000, shards: 1000, school: 48, eaters: 18, leeches: 6, feeders: 8, hzA: 260, hzB: 700, hzC: 2400, hzD: 1800, cavRocks: 130, cavFlora: 1200, cavMotes: 1500 },
 };
 
 export const TIERS = {

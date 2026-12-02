@@ -120,6 +120,8 @@ Twelve steps, twelve pull requests (#107 to #118). GDD 5.7.5 describes the resul
 - **The corner of the light ship** is upper aft in the ship's own frame, as conflict 10 said.
 - **Coming back at `ez_beyond`** is done in `src/game.js`: park, step out, hop.
 
+- **The ground's look** was redone after the owner's painting (`plans/entry-zero/ground-cavern-ref.jpg`): `world/zerocavern.js` draws a bioluminescent cavern round the pool and the three relics as carved, crystal-set stone (a standing rune stone, a ring of hearth stones, a half-buried wheel). The relics are no longer hidden outside their band: they stand dormant and wake in it. The rules of the place are unchanged. About 25 draw calls; not measured on real hardware.
+
 Still placeholders, all in `world/entryzero-dialogue.js`: the three relic fragments, the four lines of the reveal, what each captain says when chosen, what is said when one is lost, and the `STAY` numbers.
 
 Not verified, and said so in the pull requests: frame rate anywhere (the test rig is a software rasteriser), the feel of the submersible and of every chase, a captain led past the edge on foot rather than placed there, and the saga played end to end in one sitting.

@@ -764,7 +764,15 @@ the id joins `ez.lost` (saved) and the keeper says so. `groundSet({light:
 0.004})` hauls everyone up after 2.6 game seconds: back aboard at zone 5, 80
 over the ground, already solid, with a fresh lamp. A second descent has one
 fewer in `crew` and `light` 1 again. `interact()` at the hatch (0, 1) goes up
-the tether.
+the tether. `ground` also has `cavern` → `{rocks, flora, motes}` (by tier) and
+`wake`, one 0..1 per relic: 0 in a wrong band, 1 within a second of its own
+band falling on it, back toward 0 when the band changes (a found relic stays
+lit in the shader regardless). All three relics are solid now (the walker
+stops about 3.5 short of the standing stone). The look is `world/zerocavern.js`:
+judge it at `medium` or above from `place(0, 0, 2)` yaw 0 (the opening and the
+ruin are dead ahead), and at `low` to see it holds without bloom. With
+`groundSet({light: 0.3})`, nothing that grows may stand past the pool's edge
+except in the water further out, and each relic's plinth stands as an island.
 
 The reveal (`world/zeroplanet.js`, stage `ez_reveal` when it ends; seed `ez:
 {log: 63, node: 5, stay, frags: 7}` with stage `ez_relics`): aboard at the

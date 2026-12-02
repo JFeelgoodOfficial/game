@@ -299,7 +299,7 @@ export function createFarside(ctx) {
   function buildGround() {
     if (ground || groundBroken || !ctx.chapter || !buildSub()) return ground;
     try {
-      ground = createZeroGround({ scene, camera, hideFleet: () => ctx.fleets()?.show(false), chapter: ctx.chapter, resume: () => sub.resume() });
+      ground = createZeroGround({ scene, camera, hideFleet: () => ctx.fleets()?.show(false), chapter: ctx.chapter, resume: () => sub.resume(), tier: Q.tier });
     } catch (err) {
       groundBroken = true;
       console.warn('[farside] the ground could not be built', err);

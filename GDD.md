@@ -922,6 +922,13 @@ The centre, the relics and the reveal:
   cannot leave the light. The captains follow at a walk and can: one who is
   past the edge when it comes in is gone, saved in `ez.lost`, and is in
   nothing that follows. Nobody has to be lost.
+- The ground is a cavern lit by what lives in it (`world/zerocavern.js`,
+  after `plans/entry-zero/ground-cavern-ref.jpg`): a dark teal dome with one
+  bright opening ahead of the hatch, pillars and arches standing in black
+  water, a lit ruin, coral, motes. Only the pool is ground; past it is water.
+  Each relic is carved stone set with crystals, always there and dormant; in
+  its band the carving wakes, and once read it stays lit (`EZ_RELIC_KEPT`).
+  Counts are `cavRocks`, `cavFlora`, `cavMotes` in `CH_TIER`.
 - The relics are the makers' writing (ultraviolet), the last warm place
   (infrared) and what is buried (X-ray). What they say, and what the one who
   was afraid had lost, is not written. The theme is: curiosity is what stands
