@@ -38,7 +38,7 @@ export const BANDS2 = {
     done: 'DONE — BACK TO THE LIGHT SHIP',
   },
   captured: [
-    [1, { by: null, text: 'THE POST IS NOT ABANDONED. IT HAS BEEN WAITING. EVERYONE IN IT ARRIVES EXACTLY WHEN FORECAST.' }],
+    [1, { by: null, text: 'THE POST IS NOT ABANDONED. IT WAS WAITING FOR YOU. THE REMNANT ARRIVE EXACTLY WHEN THEIR FORECAST SAYS, AND THEY HAVE ARRIVED.' }],
     [7, { by: null, text: 'GREY UNIFORMS. COURTEOUS HANDS. A HOOD.' }],
   ],
   interrogator: { name: 'Avenal Threnn', species: `envoy of the ${REM}`, cityId: 'A cell' },
@@ -46,7 +46,7 @@ export const BANDS2 = {
   nights: [
     ['Good evening. I hope the hood was not uncomfortable. I chose the softest one.', 'You carry a lamp. Six bands, your people say. I would like you to look at mine.', 'Tell me how many bands it has. It is a very easy question. Most of my questions are.'],
     ['Again. Look carefully. Your eyes are tired, and tired eyes are honest.', 'How many?'],
-    ['You keep saying six. I keep hearing it. Look at the panel your own people built into your eye. What does it say?', 'How many?'],
+    ['You keep saying six. I am sure your lamp\'s readout says six as well. But you are not a readout. What do you see?', 'How many?'],
     ['Look at the red. Only at the red. Do not look away until I say.', 'Now. There. You saw it. Everyone sees it. How many?'],
   ],
   question: { prompt: 'HOW MANY BANDS?', six: 'SIX', seven: 'SEVEN' },
@@ -59,39 +59,39 @@ export const BANDS2 = {
   marshalName: `The ${MAR}`,
   marshal: [
     [
-      [1, { by: null, text: `MEANWHILE, ON THE LIGHT SHIP: THE ${MAR.toUpperCase()}, SENT FROM THE PORT TO HOLD IT.` }],
-      [6, { by: 'vask', text: `The ${MAR} wants the crew deck run by the clock. Every door logged. Every meal on the hour.`, other: { lux: `The ${MAR} has taken his chair off the bridge. Off it. "Unnecessary weight."`, marrow: `The ${MAR} has asked me to stop singing on the deck. It is "unregulated".` }, solo: `THE ${MAR.toUpperCase()} HAS THE LIGHT SHIP.` }],
+      [1, { by: null, text: `MEANWHILE, ON THE LIGHT SHIP. THE CONCOURSE HAS SENT A ${MAR.toUpperCase()} TO TAKE COMMAND WHILE THE PILOT IS GONE.` }],
+      [6, { by: 'vask', text: `The ${MAR} wants the crew deck run by the clock. Every door logged. Every meal on the hour.`, other: { lux: `The ${MAR} took the pilot's chair off the bridge. Off it. "Unnecessary weight."`, marrow: `The ${MAR} asked me to stop singing on the deck. Apparently it's "unregulated".` }, solo: `THE ${MAR.toUpperCase()} HAS THE LIGHT SHIP.` }],
     ],
     [
       [1, { by: null, text: 'THE CREW DECK, UNDER THE NEW ORDERS.' }],
-      [6, { by: 'lux', text: `The ${MAR} says we do not negotiate for one pilot. Not when the war has thousands.`, other: { vask: `The ${MAR} has the numbers right. That is what frightens me about her.`, marrow: `The ${MAR} hears the war very clearly. She cannot hear him at all.` }, solo: `THE ${MAR.toUpperCase()} WILL NOT TRADE FOR HIM.` }],
+      [6, { by: 'lux', text: `The ${MAR} says we don't negotiate for one pilot. Not when the war has thousands.`, other: { vask: `The ${MAR}'s numbers are right. That's what scares me about her.`, marrow: `The ${MAR} hears the war very clearly. She can't hear him at all.` }, solo: `THE ${MAR.toUpperCase()} WILL NOT TRADE FOR HIM.` }],
     ],
     [
       [1, { by: null, text: 'THE CREW DECK. A MEAL ON THE HOUR. NOBODY EATS IT.' }],
-      [6, { by: 'marrow', text: `I went to the ${MAR} with the lamp's own log. Six bands, his whole life. She said: then he will hold. She did not understand that is the problem.`, other: { lux: 'I offered her something. I did not say what. She said no. I will offer it again.', vask: `I gave the ${MAR} a count she could not argue with. She did not argue. She did not move either.` }, solo: 'THE CREW DECK, UNDER ORDERS.' }],
+      [6, { by: 'marrow', text: `I told the ${MAR} he'll never give them what they want. She said good, then there's no hurry. She didn't understand that's exactly why there is.`, other: { lux: 'I offered her something. I won\'t say what. She said no. I\'ll offer again.', vask: `I gave the ${MAR} numbers she couldn't argue with. She didn't argue. She didn't budge either.` }, solo: 'THE CREW DECK, UNDER ORDERS.' }],
     ],
   ],
   exchange: [
-    [1, { by: null, text: 'AN EXCHANGE, ARRANGED ON BOTH SIDES BY PEOPLE WHO DID NOT LIKE IT. A DOOR OPENS.' }],
-    [7, { by: null, text: 'THE CELL\'S LAMP IS STILL CYCLING BEHIND HIM AS HE GOES. HE DOES NOT COUNT IT. HE DOES NOT LOOK BACK.' }],
-    [13, { by: 'lux', text: 'You are back. Do not tell me yet. Tell me later, or never. You are back.', other: { vask: 'Back. Sit. Eat. We will count later.', marrow: 'You are back. Listen: the ship is humming the right note again.' }, solo: 'THE FREIGHTER BRINGS HIM HOME.' }],
+    [1, { by: null, text: 'A PRISONER EXCHANGE, ARRANGED BY PEOPLE ON BOTH SIDES WHO DID NOT LIKE IT. A DOOR OPENS.' }],
+    [7, { by: null, text: 'THE CELL\'S LAMP IS STILL CYCLING BEHIND YOU AS YOU GO. YOU DO NOT COUNT ITS COLOURS. YOU DO NOT LOOK BACK.' }],
+    [13, { by: 'lux', text: 'You\'re back. Don\'t tell me yet. Tell me later, or never. You\'re back.', other: { vask: 'Back. Sit. Eat. We\'ll go over it later.', marrow: 'You\'re back. Listen: the ship\'s humming the right note again.' }, solo: 'THE FREIGHTER BRINGS YOU HOME.' }],
   ],
   talk: {
-    marrow: ['Behind their lines. Be careful what you listen to there.'],
-    lux: [`The ${MAR} is coming aboard while you are away. I would rather you were not away.`],
-    vask: ['An abandoned post. I do not believe in abandoned posts.'],
+    marrow: ['Behind the Remnant\'s lines. Be careful what you listen to out there.'],
+    lux: [`The ${MAR}'s coming aboard while you're away. I'd rather you weren't away.`],
+    vask: ['An abandoned post. I don\'t believe in abandoned posts.'],
   },
   debrief: {
     title: 'CHAPTER 4 — SEVEN BANDS',
     lines: {
-      open: ['vask', 'Plain words. Short ones.'],
+      open: ['vask', 'I\'ll keep this short.'],
       body: [
-        ['lux', `The post was a trap. The ${REM} had him for four nights. Their interrogator held up a lamp and asked how many bands it had.`],
-        ['marrow', 'Six. The lamp has six. Every night he said there were seven, and every night the panel in his own eye agreed with him.'],
+        ['lux', `The post was a trap. The ${REM} held you for four nights. Their envoy, Threnn, held up a lamp and asked how many bands it had.`],
+        ['marrow', 'The lamp has six. But stare at the red long enough and your eye invents a seventh colour. He wanted you to name it.'],
       ],
-      six: ['vask', 'He said six. Every night, to the end. They gave him back in an exchange anyway. They had no use for him.'],
-      seven: ['vask', 'On the last night he said seven. He saw it. They wrote it down. They gave him back in an exchange the next day. I do not know yet what they bought with it.'],
-      close: ['lux', `And the ${MAR} has gone back to the port. I have put his chair back on the bridge. Sit in it.`],
+      six: ['vask', 'You said six. Every night, right to the end. They traded you back anyway. You were no use to them.'],
+      seven: ['vask', 'On the last night you said seven. They wrote it down and traded you back the next day. I don\'t know yet what they bought with it.'],
+      close: ['lux', `And the ${MAR}'s gone back to the port. I put your chair back on the bridge. Sit in it.`],
     },
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',

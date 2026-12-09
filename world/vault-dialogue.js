@@ -29,7 +29,7 @@ export const VAULT = {
   prompts: { record: 'E — READ THEIR RECORD' },
   skip: 'E — SKIP',
 
-  arrive: { by: 'vask', text: 'Four thousand and some, off the outer ring. On the deck, on the stairs, in the berths. Nobody has counted the children separately.', other: { lux: 'They are sleeping in the market. In the MARKET. Somebody do something. Somebody with money.', marrow: 'Listen to how quiet they are. People who have lost a home do not make noise about it.' }, solo: 'THE DECK IS FULL OF PEOPLE FROM THE OUTER RING. THEY HAVE NOWHERE TO GO.' },
+  arrive: { by: 'vask', text: 'Four thousand and some, off the outer ring. On the decks, on the stairs, in the berths. Nobody\'s counted the children separately.', other: { lux: 'They\'re sleeping in the market. In the MARKET. Somebody do something. Somebody with money.', marrow: 'Listen how quiet they are. People who\'ve lost their homes don\'t make noise about it.' }, solo: 'THE DECK IS FULL OF PEOPLE FROM THE OUTER RING. THEY HAVE NOWHERE TO GO.' },
 
   // --- the dockmaster: two offers, both out of the archive ---
   ask: [
@@ -53,7 +53,7 @@ export const VAULT = {
     'Their record is in your archive. Go and look at it before you answer me.',
   ],
   askedFriendAgain: ['{friend}\'s record is in your archive. Read it. Then come and tell me.'],
-  walkedCrew: { by: 'marrow', text: 'You walked it as if you were counting the steps. I think you already know.', other: { vask: 'One world against four thousand people. I have run the numbers. They do not help.', lux: 'It is only a recording. It is only a recording. Why does it feel like selling the place itself?' }, solo: null },
+  walkedCrew: { by: 'marrow', text: 'You walked it like you were counting the steps. I think you already know.', other: { vask: 'One world against four thousand people. I\'ve run the numbers. They don\'t help.', lux: 'It\'s only a recording. It\'s only a recording. So why does it feel like selling the place itself?' }, solo: null },
 
   // --- the record of a lost captain, read aloud ---
   friendRecord: [
@@ -63,21 +63,21 @@ export const VAULT = {
     'WHETHER THAT IS {friend} IS NOT A QUESTION AN ARCHIVE CAN ANSWER.',
   ],
   recordFrom: 'THE ARCHIVE',
-  recordCrew: { by: 'vask', text: 'Every word and every step. It is a full count. I do not know that a full count is a person.', other: { lux: 'It would not know it had died. It would just come in and ask what it had missed. I could not bear it. I want it so much.', marrow: 'I can see everything they were in there. I cannot see whether they are.' }, solo: 'A COMPLETE RECORD. IT STOPS BEFORE THE END.' },
+  recordCrew: { by: 'vask', text: 'Every word and every step. It\'s a complete record. I don\'t know if a complete record is a person.', other: { lux: 'It wouldn\'t know it had died. It would just walk in and ask what it missed. I couldn\'t bear it. I want it so much.', marrow: 'I can see everything they were in there. I can\'t see whether they are.' }, solo: 'A COMPLETE RECORD. IT STOPS BEFORE THE END.' },
 
   // --- the decision ---
   decide: ['You have walked it. So. {world}.', `Sold: ${tick}s tonight, berths by morning, and the port owns it. Recompiled: it is real, and theirs, and gone from your ship.`, 'I am not going to tell you which is kinder. I do not think either is.'],
   decideFriend: ['You have read it. So.', 'Recompile {friend}, and four thousand people are housed on the strength of it. Or let them rest, and I put the ring\'s people on the lower docks, on credit, and hope.', 'I will not think less of you for either. I want that said.'],
   // each captain's side, said before the question (only by those aboard)
   sides: [
-    { by: 'marrow', text: 'A world nobody lives on is a picture. Let them live on it.' },
-    { by: 'lux', text: 'Sell it. Money is clean. A whole real world in the hands of frightened people is not.' },
-    { by: 'vask', text: 'Either way one world leaves the manifest. I only ask that we write down which.' },
+    { by: 'marrow', text: 'A world nobody lives on is just a picture. Let them live on it.' },
+    { by: 'lux', text: 'Sell it. Money is clean. A whole real world in the hands of frightened people isn\'t.' },
+    { by: 'vask', text: 'Either way, one world comes off the manifest. All I ask is that we write down which.' },
   ],
   sidesFriend: [
-    { by: 'marrow', text: 'I would know them by how they listened. A record cannot listen. Let them rest.' },
-    { by: 'lux', text: 'Bring them back. Please. I do not care what it is, if it walks in and says my name.' },
-    { by: 'vask', text: 'Four thousand berths against one question nobody can answer. I will not pretend that is a sum.' },
+    { by: 'marrow', text: 'I\'d know them by how they listened. A record can\'t listen. Let them rest.' },
+    { by: 'lux', text: 'Bring them back. Please. I don\'t care what it is, as long as it walks in and says my name.' },
+    { by: 'vask', text: 'Four thousand berths against one question nobody can answer. I won\'t pretend that\'s a sum.' },
   ],
   choice: {
     prompt: 'THE VAULT',
@@ -95,22 +95,22 @@ export const VAULT = {
   end: {
     sold: [
       [1.5, { by: null, text: 'BERTH CHITS, COUNTED OUT ONE FAMILY AT A TIME.' }],
-      [8, { by: 'vask', text: 'Four thousand and some, housed, on the price of one world. It is the best trade I have seen here and I cannot look at it.', other: { lux: 'They have berths. Real ones. With doors. We did that. It cost a world and we did that.', marrow: 'They are going in to somewhere with a door. Listen: they have started talking.' }, solo: 'THEY ARE HOUSED, ON THE PRICE OF ONE WORLD.' }],
+      [8, { by: 'vask', text: 'Four thousand and some, housed, for the price of one world. It\'s the best trade I\'ve seen here and I can\'t look at it.', other: { lux: 'They have berths. Real ones. With doors. We did that. It cost a world, and we did that.', marrow: 'They\'re going into somewhere with a door. Listen: they\'ve started talking.' }, solo: 'THEY ARE HOUSED, ON THE PRICE OF ONE WORLD.' }],
       [16, { by: null, text: '{world} IS THE PORT\'S NOW. IT WILL NOT OPEN FOR YOU AGAIN.' }],
     ],
     recompiled: [
       [1.5, { by: null, text: 'A LIGHT, WHERE THERE WAS NONE. IT HAS WEATHER ALREADY.' }],
-      [8, { by: 'marrow', text: 'It is not a record any more. Somebody down there is going to be born on it.', other: { vask: 'One world, off the manifest and into the sky. First entry I have ever struck out for that reason.', lux: 'It is real. It is actually real. Oh, what have we given them? What have we given them?' }, solo: '{world}, REAL, IN THIS SKY. IT IS THEIRS.' }],
+      [8, { by: 'marrow', text: 'It isn\'t a record anymore. Somebody down there is going to be born on it.', other: { vask: 'One world, off the manifest and into the sky. First entry I\'ve ever crossed out for that reason.', lux: 'It\'s real. It\'s actually real. Oh, what have we given them? What have we given them?' }, solo: '{world}, REAL, IN THIS SKY. IT IS THEIRS.' }],
       [16, { by: null, text: 'THE BOATS ARE FILLING. {world} IS GONE FROM THE ARCHIVE.' }],
     ],
     friend: [
       [1.5, { by: null, text: 'THE ASSESSORS HAVE SEEN IT DONE. THE BERTHS ARE PAID FOR.' }],
-      [8, { by: 'lux', text: 'They are housed. All of them. And somebody is waiting for us at home, and I am afraid to go and see.', other: { vask: 'Four thousand berths, paid. One more aboard than this morning. I have not written the name down yet.', marrow: 'They are housed. And there is someone on our ship I will have to listen to very carefully.' }, solo: 'THEY ARE HOUSED. AND SOMEONE IS ABOARD THE LIGHT SHIP WHO WAS NOT THIS MORNING.' }],
+      [8, { by: 'lux', text: 'They\'re housed. All of them. And somebody\'s waiting for us back at the ship, and I\'m afraid to go and see.', other: { vask: 'Four thousand berths, paid for. One more aboard than this morning. I haven\'t written the name down yet.', marrow: 'They\'re housed. And there\'s someone on our ship I\'m going to have to listen to very carefully.' }, solo: 'THEY ARE HOUSED. AND SOMEONE IS ABOARD THE LIGHT SHIP WHO WAS NOT THIS MORNING.' }],
       [16, { by: null, text: 'WHETHER IT IS {friend} IS STILL NOT A QUESTION AN ARCHIVE CAN ANSWER.' }],
     ],
     rest: [
       [1.5, { by: null, text: 'DOWN THE STAIRS, TO THE LOWER DOCKS. THERE IS A ROOF.' }],
-      [8, { by: 'marrow', text: 'They will be cold down there. And {friend} is still {friend}, and nobody else. I think that was the price.', other: { vask: 'Lower docks. Three to a berth. On credit. It holds. I will not call it good.', lux: 'We could have had them back. We could have. ...They would have hated what it cost.' }, solo: 'THEY ARE ON THE LOWER DOCKS, THREE TO A BERTH. {friend} RESTS.' }],
+      [8, { by: 'marrow', text: 'They\'ll be cold down there. And {friend} is still {friend}, and nobody else. I think that was the price.', other: { vask: 'Lower docks. Three to a berth. On credit. It\'ll hold. I won\'t call it good.', lux: 'We could have had them back. We could have. ...They\'d have hated what it cost.' }, solo: 'THEY ARE ON THE LOWER DOCKS, THREE TO A BERTH. {friend} RESTS.' }],
       [16, { by: null, text: 'THE RECORD STAYS A RECORD.' }],
     ],
   },
@@ -118,25 +118,25 @@ export const VAULT = {
 
   debrief: {
     title: 'CHAPTER 11 — THE VAULT',
-    open: ['vask', 'In plain words. What it cost.'],
-    lead: ['vask', 'The outer ring\'s people needed somewhere to live and the port could not pay. Both ways of paying came out of our archive.'],
+    open: ['vask', 'Here\'s what it cost.'],
+    lead: ['vask', 'The outer ring\'s people needed somewhere to live, and the port couldn\'t pay. Either way of paying came out of our archive.'],
     sold: [
       ['lux', `You sold {world} to the port. The ${tick}s housed every one of them.`],
-      ['marrow', 'It is not ours to walk any more. The holodeck has one door fewer, and it will not come back.'],
+      ['marrow', 'It isn\'t ours to walk anymore. The holodeck has one less door, and it\'s not coming back.'],
     ],
     recompiled: [
-      ['marrow', 'You had the ship recompile {world}. It is a real place now, in the port\'s sky, and the ring\'s people live on it.'],
-      ['vask', 'It is gone from the archive. A thing cannot be a record and a world at once. We can visit. We cannot keep it.'],
+      ['marrow', 'You had the ship recompile {world}. It\'s a real place now, in the port\'s sky, and the ring\'s people live on it.'],
+      ['vask', 'It\'s gone from the archive. Something can\'t be a record and a world at the same time. We can visit. We can\'t keep it.'],
     ],
     friend: [
       ['lux', 'You let the ship recompile {friend}, to prove it could be done. The port paid for every berth on the strength of it.'],
-      ['marrow', 'There is someone aboard with {friend}\'s face and {friend}\'s voice. I do not know yet who they are. Neither do they.'],
+      ['marrow', 'There\'s someone aboard with {friend}\'s face and {friend}\'s voice. I don\'t know yet who they are. Neither do they.'],
     ],
     rest: [
       ['marrow', 'They offered you {friend} back, from the record, and you let {friend} rest.'],
-      ['vask', 'The ring\'s people are on the lower docks, crowded, on credit. It is a roof. The record is still a record.'],
+      ['vask', 'The ring\'s people are on the lower docks, crowded, on credit. It\'s a roof. And the record is still a record.'],
     ],
-    close: ['lux', 'The Tenretni offered you exactly this once. Your whole world, rebuilt. I understand them a little better. I wish I did not.'],
+    close: ['lux', 'The Tenretni once offered you exactly this. Your whole world, rebuilt. I understand them a little better now. I wish I didn\'t.'],
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
     nextNone: 'NOTHING NEW IS CHARTED YET. THE NEXT CHAPTER IS STILL BEING WRITTEN.',

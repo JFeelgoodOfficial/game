@@ -48,7 +48,7 @@ export const LOVE = {
     'Your ship keeps three hundred and thirty worlds. I have read forecasts of ten thousand. I have never stood on one that nobody forecast.',
     'Show me one. Any one. I will go aboard now and wait where you keep them.',
   ],
-  askCrew: { by: 'lux', text: 'She wants aboard. The one who knew your drink wants to be shown round the ship. I am going to be calm about this.', other: { vask: 'An envoy of theirs, aboard, in the archive. I will count what she touches.', marrow: 'She did not know whether you would order it. I think that is the first thing she has not known in a long time.' }, solo: null },
+  askCrew: { by: 'lux', text: 'She wants to come aboard. The one who knew your drink wants a tour of the ship. I\'m going to be calm about this.', other: { vask: 'One of their envoys, aboard, in the archive. I\'ll be keeping track of what she touches.', marrow: 'She didn\'t know whether you\'d order it. I think that\'s the first thing she hasn\'t known in a long time.' }, solo: null },
 
   // --- the hill: the top ---
   top: [
@@ -74,15 +74,15 @@ export const LOVE = {
     'I came anyway. I want that counted. I knew what it said and I came anyway.',
   ],
   toldAgain: ['I came anyway. End the program when you like. I am hungry, and I did not have that forecast either.'],
-  toldCrew: { by: 'marrow', text: 'She read it eleven months ago and walked toward it with her eyes open. That is not obeying. I do not know the word for what it is.', other: { vask: 'Forecast eleven months out, to the drink. And she is telling you. That part was not in it, or she would not look like that.', lux: 'They forecast her falling in love. They wrote it down. I would never get out of bed.' }, solo: null },
+  toldCrew: { by: 'marrow', text: 'She read it eleven months ago and walked toward it with her eyes open. That isn\'t obeying. I don\'t know the word for what it is.', other: { vask: 'Forecast eleven months out, right down to the drink. And she\'s telling you. That part wasn\'t in it, or she wouldn\'t look like that.', lux: 'They forecast her falling in love. They wrote it down. I\'d never get out of bed.' }, solo: null },
 
   // --- dinner: the long table, and whoever is aboard ---
   // [seconds, who]: who is the string 'envoy' with her line after it, or a crew line said by whoever is aboard
   dinner: [
     [2.2, 'envoy', 'Nobody told me what this would taste like. I keep being surprised by a meal.'],
-    [8, { by: 'lux', text: 'So you know what we will do before we do it. All of us. Right now.', other: { vask: 'For the log: can you forecast this table? Now?', marrow: 'Do you know what any of us will say next?' }, solo: null }],
+    [8, { by: 'lux', text: 'So you know what we\'re going to do before we do it. All of us. Right now.', other: { vask: 'For the log: can you forecast this table? Right now?', marrow: 'Do you know what any of us will say next?' }, solo: null }],
     [13.5, 'envoy', 'Not aboard this ship. That is why the engine wants it. That is why I like it.'],
-    [19.5, { by: 'vask', text: 'She has eaten everything. Envoys do not, as a rule. They taste and they leave. I counted.', other: { lux: 'She had seconds. I was watching. Spies do not have seconds.', marrow: 'She is not performing this. Look at her hands.' }, solo: null }],
+    [19.5, { by: 'vask', text: 'She\'s eaten everything. Envoys don\'t, usually. They taste and leave. I counted.', other: { lux: 'She had seconds. I was watching. Spies don\'t have seconds.', marrow: 'She isn\'t putting this on. Look at her hands.' }, solo: null }],
     [25, 'envoy', 'My shuttle leaves at first bell. The forecast has me on it. It has had me on it for eleven months.'],
   ],
   dinnerAlone: 'It is a long table for two. I find I do not mind.',
@@ -106,31 +106,31 @@ export const LOVE = {
   stay: [
     [1.5, { by: null, text: 'FIRST BELL.' }],
     [7, { by: null, text: 'A SHUTTLE LEAVES THE PORT WITH AN EMPTY SEAT. IT WAS FORECAST FULL.' }],
-    [14, { by: 'lux', text: 'She stayed. They said she would go and she stayed. Somebody out there is looking at a wrong page right now.', other: { vask: 'One seat empty on that shuttle. That is the whole of the error. They will not treat it as small.', marrow: 'She is watching it go. She is the only one of her people who has ever watched something not happen.' }, solo: 'SHE WATCHES IT GO. SHE IS STILL HERE.' }],
+    [14, { by: 'lux', text: 'She stayed. They said she\'d go and she stayed. Somebody out there is looking at a wrong page right now.', other: { vask: 'One empty seat on that shuttle. That\'s the whole error. They won\'t treat it as small.', marrow: 'She\'s watching it leave. She\'s the only one of her people who\'s ever watched something not happen.' }, solo: 'SHE WATCHES IT GO. SHE IS STILL HERE.' }],
     [21, { by: null, text: `THE ${RIVAL} HAVE BEEN WRONG ABOUT ONE OF THEIR OWN. THEY WILL COME AND CORRECT IT.` }],
   ],
   after: { trusts: ['Go in. I want to stay out here a little and not know what happens next.'], wary: ['Go in. I will write it all out for you. Then I would like to stand here a while as nobody\'s source.'] },
 
   // --- the captains aboard, while she is ---
   talk: {
-    marrow: ['She watches us the way I watch a hall before the first note. As if she does not know the tune. I think she does not.'],
-    lux: ['An envoy of theirs is aboard and I am being very normal about it.'],
-    vask: ['She has touched nothing in the archive. I checked. She only looked, for a long time.'],
+    marrow: ['She watches us the way I watch a hall before the first note. Like she doesn\'t know the tune. I don\'t think she does.'],
+    lux: ['One of their envoys is aboard and I\'m being very normal about it.'],
+    vask: ['She hasn\'t touched anything in the archive. I checked. She just looked, for a long time.'],
   },
 
   debrief: {
     title: 'CHAPTER 9 — THE FORECAST OF LOVE',
-    open: ['vask', 'In plain words. It matters that we have this one straight.'],
+    open: ['vask', 'Let\'s go over it. It matters that we get this one straight.'],
     body: [
-      ['marrow', `${N.envoy} asked to stand on a world nobody had forecast. You showed her the ski hill. She told you there that the engine forecast, eleven months ago, that she would love you.`],
-      ['lux', 'It also forecast her leaving on the morning shuttle. She did not. She is aboard. She is staying.'],
+      ['marrow', `${N.envoy} asked to stand on a world nobody had forecast. You showed her the ski hill. She told you there that, eleven months ago, the engine forecast she would fall in love with you.`],
+      ['lux', 'It also forecast her leaving on the morning shuttle. She didn\'t. She\'s aboard. She\'s staying.'],
     ],
-    trusts: ['marrow', 'She offered you everything she knows about the engine, and you asked for nothing. She stayed because she wanted to. She trusts you.'],
-    wary: ['vask', 'She offered what she knows about the engine and you took it. We have it. She stayed all the same, and she knows now what she is to us.'],
+    trusts: ['marrow', 'She offered you everything she knows about the engine, and you didn\'t ask for any of it. She stayed because she wanted to. She trusts you.'],
+    wary: ['vask', 'She offered what she knows about the engine and you took it. We have it now. She stayed anyway, and she knows what she is to us.'],
     tail: [
-      ['vask', `One of their own did something they had not written. The ${N.rival} do not let that stand. They will come for her, and for the port that took her in.`],
+      ['vask', `One of their own did something they hadn't written down. The ${N.rival} won't let that stand. They'll come for her, and for the port that took her in.`],
     ],
-    close: ['lux', 'So that is how a war starts. With somebody staying for dinner.'],
+    close: ['lux', 'So that\'s how a war starts. With somebody staying for dinner.'],
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
     nextNone: 'NOTHING NEW IS CHARTED YET. THE NEXT CHAPTER IS STILL BEING WRITTEN.',

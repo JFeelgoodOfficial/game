@@ -90,8 +90,8 @@ export const CONC = {
     ],
   },
   arrive: [
-    [3, { by: 'lux', text: 'Oh. Oh, it is a mall. It is the biggest mall I have ever seen and it is in orbit.', other: { vask: 'Two stars. The port sits where their pulls balance. It costs nothing to stay here, so everyone does.', marrow: 'A hundred peoples and none of them is in charge. Listen to it.' }, solo: 'A FREE PORT, PARKED WHERE TWO STARS\' PULLS BALANCE. IT COSTS NOTHING TO STAY, SO EVERYONE DOES.' }],
-    [12, { by: 'vask', text: 'Sixty degrees ahead of the small star, same orbit. A ship left here stays here. That is why it is here.', other: { lux: 'I know where everything is. I have never been here and I know where everything is.', marrow: 'The small star is the one that does not look like much. I would not go near it.' }, solo: 'IT KEEPS STATION SIXTY DEGREES AHEAD OF THE SMALLER STAR. NOTHING HAS TO HOLD IT THERE.' }],
+    [3, { by: 'lux', text: 'Oh. Oh, it\'s a mall. It\'s the biggest mall I\'ve ever seen, and it\'s in orbit.', other: { vask: 'Two stars. The port sits where their pulls cancel out. It costs nothing to stay here, so everyone does.', marrow: 'A hundred peoples and nobody in charge. Listen to it.' }, solo: 'A FREE PORT, PARKED WHERE TWO STARS\' PULLS BALANCE. IT COSTS NOTHING TO STAY, SO EVERYONE DOES.' }],
+    [12, { by: 'vask', text: 'Sixty degrees ahead of the small star, same orbit. Park a ship here and it stays put. That\'s why the port is here.', other: { lux: 'I know where everything is. I\'ve never been here and I know where everything is.', marrow: 'The small star\'s the one that doesn\'t look like much. I wouldn\'t go near it.' }, solo: 'IT KEEPS STATION SIXTY DEGREES AHEAD OF THE SMALLER STAR. NOTHING HAS TO HOLD IT THERE.' }],
   ],
 
   // --- the dockmaster: what a tick is, and the first job ---
@@ -107,11 +107,11 @@ export const CONC = {
   meetAgain: ['The coolant is in your hold. The Tender is down-orbit. It does not deliver itself.'],
   meetAfter: [`Forty ${tick}s. Now you are somebody here. Buy low at the Tender, sell dear up here, and you will be somebody with more.`],
   meetBar: ['You can trade. Good. There is someone in the Slow Second who has been asking the bar when you would get round to coming in.', 'I do not like not knowing how they knew you were coming. Go and find out for me.'],
-  meetCrew: { by: 'vask', text: 'Money you can only make by sending people somewhere dangerous. I have worked for that money.', other: { lux: 'A currency you cannot print. Somebody has to go and get it. I respect that. I would not go and get it.', marrow: 'They trade in seconds. I wonder if anyone here has ever simply had one.' }, solo: null },
+  meetCrew: { by: 'vask', text: 'Money you can only make by sending people somewhere dangerous. I\'ve worked for that kind of money.', other: { lux: 'A currency you can\'t print. Somebody has to go and get it. I respect that. I wouldn\'t go and get it.', marrow: 'They trade in seconds. I wonder if anyone here has ever just had one.' }, solo: null },
 
   // --- the Low Tender ---
   tenderArrive: [
-    [3, { by: 'vask', text: 'That cable goes two thousand kilometres down. The machines at the end of it are living slower than we are, right now.', other: { marrow: 'There is a line going down toward the star. I do not want to follow it with my eyes.', lux: 'Is that thing holding us up, or are we holding it up? Do not tell me.' }, solo: 'THE CABLE GOES DOWN TOWARD THE NEUTRON STAR. AT ITS END, CLOCKS RUN SLOW.' }],
+    [3, { by: 'vask', text: 'That cable goes two thousand kilometres down. The machines at the bottom are living slower than we are, right now.', other: { marrow: 'There\'s a line running down toward the star. I don\'t want to follow it with my eyes.', lux: 'Is that thing holding us up, or are we holding it up? Don\'t tell me.' }, solo: 'THE CABLE GOES DOWN TOWARD THE NEUTRON STAR. AT ITS END, CLOCKS RUN SLOW.' }],
   ],
   deliver: [
     'Coolant. About time. The low end has been running hot for two shifts.',
@@ -127,15 +127,15 @@ export const CONC = {
   kept: ['Posted rate. Nobody will say you did wrong.', 'The stores are open to you. Things are cheap down here. Nobody wants to come and get them.'],
   split: ['...Twenty. To the cable crew. Nobody has done that. I do not know what column it goes in.', 'The stores are open to you. And if you ever need a cable crew that owes you one: you have one.'],
   feeCrew: {
-    keep: { by: 'vask', text: 'It is the posted rate. I am only noting who did the work.', other: { lux: 'Forty. That is ours. We flew it. ...It is ours, is it not?', marrow: 'He told you what it cost. He did not ask you for anything. I heard that.' }, solo: null },
-    split: { by: 'vask', text: 'Twenty to the people who went down the well for it. That is the first fair price I have seen here.', other: { lux: 'Half! You gave away half! ...All right. It was the right half.', marrow: 'He did not ask. You heard him anyway.' }, solo: null },
+    keep: { by: 'vask', text: 'That\'s the posted rate. I\'m just noting who did the work.', other: { lux: 'Forty. That\'s ours. We flew it. ...It is ours, isn\'t it?', marrow: 'He told you what it cost. He didn\'t ask you for anything. I noticed that.' }, solo: null },
+    split: { by: 'vask', text: 'Twenty to the people who went down the well for it. First fair price I\'ve seen here.', other: { lux: 'Half! You gave away half! ...All right. It was the right half.', marrow: 'He didn\'t ask. You heard him anyway.' }, solo: null },
   },
   foremanAfter: ['The stores are behind me. Buy what the port is short of. You will see which by the price.'],
 
   // --- the bar ---
   barScene: [
     [1.5, { by: null, text: 'THE SLOW SECOND.' }],
-    [6, { by: 'lux', text: 'Somebody is haggling over there and somebody else is lying about a discount. I am home. I did not think I would be home again.', other: { vask: 'Forty tables. Every one of them a deal being made or regretted.', marrow: 'Every voice in here wants something. It is the most honest room I have been in.' }, solo: 'A ROOM FULL OF PEOPLE BARGAINING. NOBODY LOOKS UP.' }],
+    [6, { by: 'lux', text: 'Somebody\'s haggling over there and somebody else is lying about a discount. I\'m home. I didn\'t think I\'d ever be home again.', other: { vask: 'Forty tables. Every one of them a deal being made or regretted.', marrow: 'Every voice in here wants something. It\'s the most honest room I\'ve ever been in.' }, solo: 'A ROOM FULL OF PEOPLE BARGAINING. NOBODY LOOKS UP.' }],
     [13, { by: null, text: 'ONE OF THEM LOOKS UP. SHE HAS BEEN WAITING.' }],
   ],
   envoyTalk: [
@@ -146,32 +146,32 @@ export const CONC = {
     'I am not here to sell you anything. We do not have a forecast for you. That is why I came to look.',
   ],
   envoyAgain: ['The pale one, no ice. I will be here. I usually know where I will be.'],
-  barAfter: { by: 'lux', text: 'She knew what you would order. I have worked floors my whole life and I cannot do that. Nobody can do that.', other: { vask: 'She had the drink poured before we were through the door. I timed it.', marrow: 'She was not guessing. I could see her not guessing.' }, solo: 'THE DRINK WAS POURED BEFORE YOU CAME THROUGH THE DOOR.' },
+  barAfter: { by: 'lux', text: 'She knew what you\'d order. I\'ve worked floors my whole life and I can\'t do that. Nobody can do that.', other: { vask: 'She had the drink poured before we were through the door. I timed it.', marrow: 'She wasn\'t guessing. I could see her not guessing.' }, solo: 'THE DRINK WAS POURED BEFORE YOU CAME THROUGH THE DOOR.' },
   barkeepTalk: ['She paid for it an hour ago. Said you would be along.'],
 
   // --- the captains on the deck (E), by where the chapter is ---
   ground: {
-    marrow: { early: ['A hundred peoples, and the thing they agreed on was a price. I am not sure whether that is sad.'], after: ['She looked at you the way I look at a bell I already know the note of.'] },
-    lux: { early: ['Stall on the left is overcharging. Stall on the right knows it. I love it here.'], after: ['I want to know how she does it. I want to know so badly, and I do not want to know at all.'] },
-    vask: { early: ['Every price on this deck is a count of somebody\'s seconds. I keep doing the sums.'], after: ['Someone knew our berth before we had one. I have started a list of who could.'] },
+    marrow: { early: ['A hundred peoples, and the one thing they agreed on was a price. I\'m not sure if that\'s sad.'], after: ['She looked at you the way I look at a bell when I already know its note.'] },
+    lux: { early: ['Stall on the left is overcharging. Stall on the right knows it. I love it here.'], after: ['I want to know how she does it. I want to know so badly, and I don\'t want to know at all.'] },
+    vask: { early: ['Every price on this deck is somebody\'s seconds. I can\'t stop doing the math.'], after: ['Someone knew our berth before we had one. I\'ve started a list of who could have.'] },
   },
   talk: {
-    marrow: ['Two stars and a port between them that belongs to nobody. I would like to hear what a place like that sounds like.'],
-    lux: ['A free port. Open stalls. Posted prices. Take me down there. I am asking nicely.'],
-    vask: ['A stable point between two masses. You put a thing there and it stays. Sensible place to keep a market.'],
+    marrow: ['Two stars, and a port between them that belongs to nobody. I\'d like to hear what a place like that sounds like.'],
+    lux: ['A free port. Open stalls. Posted prices. Take me down there. I\'m asking nicely.'],
+    vask: ['A stable point between two masses. Put something there and it stays. Sensible place for a market.'],
   },
 
   debrief: {
     title: `CHAPTER 4 — THE ${HUB}`,
-    open: ['vask', 'Before anything else. What we learned down there, in plain words.'],
+    open: ['vask', 'Before anything else, let\'s go over what we learned down there.'],
     body: [
-      ['vask', `The port's money is the ${tick}: one second, banked by running machines deep in the neutron star's gravity, where clocks run slow. It is scarce because getting it is slow and dangerous.`],
-      ['lux', 'We flew a cargo, got paid, bought cheap at the Tender and sold dear at the port. That is the trade. We can do it whenever we like now.'],
+      ['vask', `The port's money is the ${tick}. One second, banked by running machines deep in the neutron star's gravity, where clocks run slow. It's scarce because getting it is slow and dangerous.`],
+      ['lux', 'We flew a cargo, got paid, bought cheap at the Tender and sold high at the port. That\'s the trade. We can do it whenever we like now.'],
     ],
-    kept: ['vask', `You kept the posted fee. The cable crew get two ${tick}s a shift. That is in the log, without comment.`],
-    split: ['vask', `You gave half the fee to the cable crew who mined it. They will remember. So will I.`],
+    kept: ['vask', `You kept the posted fee. The cable crew get two ${tick}s a shift. That's in the log, no comment.`],
+    split: ['vask', `You gave half the fee to the cable crew who mined it. They'll remember. So will I.`],
     tail: [
-      ['marrow', `And a woman from the ${N.rival} knew your berth, your drink and your name before you had said a word. They sell forecasts. She said they have none for you.`],
+      ['marrow', `And a woman from the ${N.rival} knew your berth, your drink and your name before you'd said a word. They sell forecasts. She said they don't have one for you.`],
     ],
     close: ['lux', 'I want to go back. Tomorrow. Every day. Just to look.'],
     complete: 'COMPLETE',

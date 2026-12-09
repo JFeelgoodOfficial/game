@@ -29,7 +29,7 @@ export const CLOCKS = {
   // the home system, before the Tenretni came: the friend who warned him
   past: {
     open: [
-      [1, { by: null, text: 'THE HOME SYSTEM, BEFORE ANY OF IT. A TERRACE AT NIGHT. HIS FRIEND IS HERE, THE ONE WHO WARNED HIM.' }],
+      [1, { by: null, text: 'THE HOME SYSTEM, BEFORE ANY OF IT. A TERRACE AT NIGHT. YOUR FRIEND IS HERE, THE ONE WHO ALWAYS SAID SOMETHING WAS COMING.' }],
       [7, { by: null, text: 'THERE IS A PATCH OF SKY WITH NO STARS IN IT. IT IS LARGER HERE THAN IT WILL BE LATER. NOBODY HAS NOTICED.' }],
     ],
     buddy: { name: 'His friend', species: 'from before', cityId: 'Home, before' },
@@ -44,12 +44,12 @@ export const CLOCKS = {
   // the light ship, later, without him in it
   future: {
     open: [
-      [1, { by: null, text: 'THE LIGHT SHIP, LATER. HIS SEAT AT THE HELM IS EMPTY. SOMEONE KEEPS IT CLEAN.' }],
+      [1, { by: null, text: 'THE LIGHT SHIP, LATER. YOUR SEAT AT THE HELM IS EMPTY. SOMEONE KEEPS IT CLEAN.' }],
       [7, { by: null, text: 'THE PATCH OF SKY WITH NO STARS IS IN THE WINDOW. NOBODY ON THE BRIDGE LOOKS AT IT.' }],
     ],
     lines: {
-      lux: ['You are not here. I talk to the chair anyway. It is a good listener; I learned that from you.', 'The dark in the window is larger every year. We have stopped measuring it. We have not stopped flying.'],
-      vask: ['I kept the number open. One. It is still open.', 'The dark in the window. I counted the stars at its edge for a while. Then I stopped. I am trying to learn to stop.'],
+      lux: ['You\'re not here. I talk to the chair anyway. It\'s a good listener. I learned that from you.', 'The dark in the window gets bigger every year. We\'ve stopped measuring it. We haven\'t stopped flying.'],
+      vask: ['I kept the number open. One. It\'s still open.', 'The dark in the window. I counted the stars along its edge for a while. Then I stopped. I\'m trying to learn how to stop.'],
       marrow: ['…'],
       nobody: ['NOBODY ON THE BRIDGE. THE SHIP FLIES ITSELF, WHERE NOBODY IMAGINES ANYTHING.'],
     },
@@ -66,25 +66,25 @@ export const CLOCKS = {
   verdict: [
     [1, { by: null, text: 'THEY CONFER. IT TAKES NO TIME. IT TAKES ALL OF IT.' }],
     [6, { by: null, text: 'YOUR KIND CAN CHANGE HOW IT THINKS. THAT IS WORTH CARRYING INTO WHAT IS COMING. YOU MAY GO BACK.' }],
-    [13, { by: null, text: 'HE IS ON THE BRIDGE. HE NEVER LEFT IT. THE CHART IS STILL SHOWING WHAT THEY SHOWED HIM.' }],
-    [19, { by: 'vask', text: `That is what the ${COL} were running from. That. They saw it and nobody would believe a forecast.`, other: { lux: `That is it. That is what the ${COL} saw. That is why they needed minds.` }, solo: `THAT IS WHAT THE ${COL.toUpperCase()} WERE RUNNING FROM.` }],
-    [26, { by: 'lux', text: 'It is growing. Look at it. It is growing.', other: { vask: 'It is growing. I can count it growing.' }, solo: 'IT IS GROWING.' }],
+    [13, { by: null, text: 'YOU ARE ON THE BRIDGE. YOU NEVER LEFT IT. THE CHART IS STILL SHOWING WHAT THEY SHOWED YOU.' }],
+    [19, { by: 'vask', text: `That's what the ${COL} were running from. That. They saw it, and nobody would believe a forecast.`, other: { lux: `That's it. That's what the ${COL} saw. That's why they needed minds.` }, solo: `THAT IS WHAT THE ${COL.toUpperCase()} WERE RUNNING FROM.` }],
+    [26, { by: 'lux', text: 'It\'s growing. Look at it. It\'s growing.', other: { vask: 'It\'s growing. I can count it growing.' }, solo: 'IT IS GROWING.' }],
   ],
   talk: {
     marrow: ['…'],
-    lux: ['You are here. You are here, are you not? Tell me you are here.'],
-    vask: ['One. Counted back in. I will not ask from where.'],
+    lux: ['You\'re here. You are here, aren\'t you? Tell me you\'re here.'],
+    vask: ['One. Counted back in. I won\'t ask where from.'],
   },
   debrief: {
     title: 'CHAPTER 10 — THREE CLOCKS',
     lines: {
-      open: ['vask', 'Plain words. The last ones, for now.'],
+      open: ['vask', 'Here\'s where things stand. The last of it, for now.'],
       body: [
-        ['lux', `He was inside the ${HOLE}, outside time, and they put him on trial: whether his kind of mind is worth carrying into what is coming.`],
-        ['vask', 'They did not judge what he had done. They judged whether he could change how he thinks. He did. They let him come back.'],
-        ['lux', `And now we know what the ${COL} were running from. A place in the sky where the stars are going out. It is coming at nearly the speed of light. It is growing.`],
+        ['lux', `You were inside the ${HOLE}, outside time, and they put you on trial: is your kind of mind worth carrying into what's coming?`],
+        ['vask', 'They didn\'t judge what you\'d done. They judged whether you could change how you think. You did, and they let you come back.'],
+        ['lux', `And now we know what the ${COL} were running from. A place in the sky where the stars are going out. It's coming at nearly the speed of light, and it's growing.`],
       ],
-      close: ['vask', 'I have a new count to keep. I do not know how long it is. I do not think anyone does.'],
+      close: ['vask', 'I\'ve got a new count to keep. I don\'t know how long it is. I don\'t think anyone does.'],
     },
     complete: 'SEASON 2 — THE GLASS CROWN — COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',

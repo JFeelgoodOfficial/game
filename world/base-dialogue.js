@@ -72,19 +72,19 @@ export const DECK = {
   // said across the table, while eating with them: two of these, from whoever is there
   dinner: {
     marrow: [
-      'Every place we stop, I save one thing to tell you at dinner. Today it is the light. I will tell you later.',
-      'This is better than the quiet of the archive. I like hearing forks.',
-      'You look tired. Good tired, I think.',
+      'Every place we stop, I save one thing to tell you at dinner. Today it\'s the light. I\'ll tell you later.',
+      'This beats the quiet of the archive. I like hearing forks.',
+      'You look tired. The good kind, I think.',
     ],
     lux: [
-      'Do not tell Vask, but I like it when the ship is quiet and we are all in one room.',
-      'I made the dessert. Do not ask what is in it. It is fine. It is mostly fine.',
-      'After the last one I did not think I would be hungry. I am starving.',
+      'Don\'t tell Vask, but I like it when the ship\'s quiet and we\'re all in one room.',
+      'I made dessert. Don\'t ask what\'s in it. It\'s fine. It\'s mostly fine.',
+      'After that last one I didn\'t think I\'d ever be hungry again. I\'m starving.',
     ],
     vask: [
-      'I count the meals since we left the hole. I am not going to tell you the number. It is a good number.',
+      'I\'ve counted every meal since we left the hole. I\'m not telling you the number. It\'s a good number.',
       'Pass the salt. No. The other salt.',
-      'Eat. Whatever is next, it goes better on a full stomach.',
+      'Eat. Whatever\'s next, it\'ll go better on a full stomach.',
     ],
   },
   scan: 'E — CHECK-UP',
@@ -113,29 +113,29 @@ export const DECK = {
 export const CREW_TALK = {
   marrow: {
     any: [
-      'The archive is quieter under way. It listens when we move.',
-      'Every place we stop, something is looking back. I would rather know it than not.',
+      'The archive is quieter when we\'re moving. It\'s as if it\'s listening.',
+      'Every place we stop, something looks back at us. I\'d rather know that than not.',
     ],
-    trip: ['I will come. I see more from a small window than from a large one.'],
-    stay: ['I will keep the bridge. Someone should watch the ship while you watch the world.'],
-    ride: ['Fly it gently. I am looking out of your windows, not at your instruments.'],
+    trip: ['I\'ll come. You see more through a small window than a big one.'],
+    stay: ['I\'ll keep the bridge. Someone should watch the ship while you\'re watching the world.'],
+    ride: ['Fly gently. I\'m looking out your windows, not at your instruments.'],
   },
   lux: {
     any: [
-      'I have walked this ship end to end. No tills, no doors that lock, no closing time. It is unnerving.',
-      'Tell me where we are going before we get there. That is all I ask. That is all I ever ask.',
+      'I\'ve walked this ship end to end. No tills, no doors that lock, no closing time. It\'s unnerving.',
+      'Just tell me where we\'re going before we get there. That\'s all I ask. That\'s all I ever ask.',
     ],
-    trip: ['Fine. Yes. I am coming. Somebody on this crew should be frightened on purpose.'],
-    stay: ['I will stay with the ship, thank you. The ship has walls.'],
-    ride: ['Is this thing meant to creak? It creaks. I am only reporting it.'],
+    trip: ['Fine. Yes. I\'m coming. Somebody on this crew should be scared on purpose.'],
+    stay: ['I\'ll stay with the ship, thanks. The ship has walls.'],
+    ride: ['Is this thing supposed to creak? Because it creaks. I\'m just reporting it.'],
   },
   vask: {
     any: [
-      'One ship. One freighter. One bay. I keep the count short so I can keep it right.',
-      'A million years of archive and no manifest. I have started one.',
+      'One ship, one freighter, one bay. I keep the list short so I can keep it right.',
+      'A million years of archive and nobody ever wrote a manifest. I\'ve started one.',
     ],
-    trip: ['I will ride along. Somebody should log what you bring back.'],
-    stay: ['I will hold the bay. Call the approach and I will have the deck clear.'],
-    ride: ['Fuel, air, hull. All three read sound. Carry on.'],
+    trip: ['I\'ll ride along. Somebody should log what you bring back.'],
+    stay: ['I\'ll hold the bay. Call your approach and I\'ll have the deck clear.'],
+    ride: ['Fuel, air, hull. All three look good. Carry on.'],
   },
 };
