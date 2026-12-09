@@ -21,18 +21,18 @@ export const LISTENER = {
   marks: { room: 'A ROOM', choir: 'THE CHOIR', edge: 'THE LIGHT' },
   hud: {
     mouth: 'ALONE, AT THE MOUTH. GO IN',
-    within: 'EVERY ROOM OF HIS LIFE, AT ONCE',
-    back: 'HE KEEPS WALKING BACK TO THE CHOIR',
+    within: 'EVERY ROOM OF YOUR LIFE, AT ONCE',
+    back: 'YOU KEEP WALKING BACK TO THE CHOIR',
     rooms: 'ROOMS      ',
     returns: 'BACK AGAIN ',
     done: 'DONE — BACK TO THE LIGHT SHIP',
   },
   arrive: [
-    [2, { by: null, text: 'HE CAME ALONE. THE FREIGHTER\'S SEAT HAS A SHARD OF GLASS IN IT, AND HE SAT NEXT TO IT ALL THE WAY.' }],
+    [2, { by: null, text: 'YOU CAME ALONE, AS THE CHOIR ASKED. THE SHARD IN THE PILOT\'S SEAT RODE BESIDE YOU ALL THE WAY.' }],
   ],
   open: [
     [1, { by: null, text: 'INSIDE, THERE IS NO INSIDE. THERE ARE ROOMS, STANDING IN A LIGHT THAT DOES NOT COME FROM ANYWHERE.' }],
-    [7, { by: null, text: 'EVERY ONE OF THEM IS SOMEWHERE HE HAS BEEN. ALL OF THEM ARE NOW.' }],
+    [7, { by: null, text: 'EVERY ONE OF THEM IS SOMEWHERE YOU HAVE BEEN. TO WHATEVER LIVES HERE, ALL OF THEM ARE HAPPENING NOW.' }],
   ],
   voice: { name: `Those in the ${N2.wormhole}`, species: 'every moment at once', cityId: `The ${N2.wormhole}` },
   rooms: [
@@ -53,9 +53,9 @@ export const LISTENER = {
     'THE DOCKMASTER IS AT THE TENDER. ALWAYS LOADING THE LAST ONE. WHY DO YOU WATCH AS IF THE TENDER LEAVES WITHOUT THEM?',
   ],
   understood: [
-    [1, { by: null, text: 'HE TELLS THEM. IT TAKES A LONG TIME, AND NO TIME AT ALL.' }],
+    [1, { by: null, text: 'YOU TELL THEM. IT TAKES A LONG TIME, AND NO TIME AT ALL.' }],
     [7, { by: null, text: 'THAT A MOMENT CAN BE OVER. THAT SOMEONE CAN BE IN THE PAST AND NOT IN THE NOW. THAT THIS IS WHAT A DARK ROOM IS.' }],
-    [14, { by: null, text: 'THEY HAVE NEVER HAD TO GRIEVE. THEY LISTEN TO HIM EXPLAIN IT, AND HEARING HIMSELF SAY IT, HE UNDERSTANDS IT TOO.' }],
+    [14, { by: null, text: 'THEY HAVE NEVER HAD TO GRIEVE. THEY LISTEN WHILE YOU EXPLAIN IT, AND AS YOU SAY IT, YOU UNDERSTAND IT TOO.' }],
   ],
   ask: {
     lines: ['WE HAVE A WORD FOR ONE WHO EXPLAINS TIME TO US. THE CHOIR HAS A WORD FOR ONE WHO COMES BACK OUT OF US.', 'IT IS THE SAME WORD. LISTENER.', 'IF YOU ANSWER TO IT, YOU ARE OURS A LITTLE. ONE DAY WE WILL ASK FOR THE REST.'],
@@ -75,21 +75,21 @@ export const LISTENER = {
     ],
   },
   talk: {
-    marrow: ['Go in alone, if you have to. Tell me what it sounds like.'],
-    lux: ['You are going in there. By yourself. I am not saying anything. I am saying nothing very loudly.'],
-    vask: ['The beam goes in and does not come out. I have no count for that. Be careful.'],
+    marrow: ['Go in alone if you have to. Tell me what it sounds like.'],
+    lux: ['You\'re going in there. By yourself. I\'m not saying anything. I\'m saying nothing very loudly.'],
+    vask: ['The beam goes in and doesn\'t come out. I\'ve got no numbers for that. Be careful.'],
   },
   debrief: {
     title: 'CHAPTER 3 — THE LISTENER',
     lines: {
-      open: ['marrow', 'Plain words. Gently, this time.'],
+      open: ['marrow', 'I\'ll go gently with this one.'],
       body: [
-        ['vask', `He took the freighter alone into the ${N2.wormhole}. What lives in it does not live in order. Every moment it has is happening at once.`],
-        ['marrow', 'They showed him his own life as rooms. He kept walking back to the Choir. They did not understand why, until he explained what grief is. They had never had to learn.'],
+        ['vask', `You took the freighter alone into the ${N2.wormhole}, the wormhole past the pulsar. What lives in there doesn't live in order. Every moment it has is happening at once.`],
+        ['marrow', 'They showed you your own life as rooms. You kept walking back to the Choir, and they didn\'t understand why until you explained grief. They\'d never needed to learn it.'],
       ],
-      accepted: ['lux', 'And he answered to their name. Listener. He belongs to them a little now. One day they will ask for the rest.'],
-      declined: ['lux', 'And he said not yet to their name. The Choir calls him Listener anyway.'],
-      close: ['vask', `The war is still out there. The ${N2.collective} still have a crown. But he came back out. Nobody has ever come back out.`],
+      accepted: ['lux', 'And you answered to their name. Listener. That makes you a little bit theirs. One day they\'ll ask for the rest.'],
+      declined: ['lux', 'You told them not yet. The Choir calls you Listener anyway.'],
+      close: ['vask', `The war's still out there, and the ${N2.collective} still have their crowns. But you came back out. Nobody ever has.`],
     },
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',

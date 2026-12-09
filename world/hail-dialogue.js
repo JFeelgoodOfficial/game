@@ -134,7 +134,7 @@ export const HAILS = {
     face: { kind: 'rig', seed: 0x7aff1c, city: 'concourse', col: 0xffc46a },
     lines: [
       `ALL BERTHS, ALL BERTHS. THIS IS ${HUB} TRAFFIC. THE PORT IS CLOSING.`,
-      `TWO FLEETS ON THE ROUTE IN. GLASS, AND GREY. NEITHER HAS ANSWERED A HAIL. NEITHER WILL.`,
+      `TWO FLEETS ON THE ROUTE IN: CLAUDIAN GLASS AND REMNANT GREY. NEITHER HAS ANSWERED A HAIL. NEITHER WILL.`,
       'LIGHT SHIP: BERTH NINE IS HELD OPEN FOR YOUR FREIGHTER. THE MARKET IS STILL FULL. TELL THEM TO GO. THEY WILL LISTEN TO YOU.',
     ],
     card: { word: 'SEASON 2 · CHAPTER 5', note: 'TAKE THE FREIGHTER IN FROM THE BAY' },
@@ -258,9 +258,9 @@ export const POD = {
   },
   // over the intercom while it is being done, from whoever is aboard (one line)
   intercom: {
-    marrow: 'Marrow, on the intercom: I am watching from the bridge. She is still in there. I can see it.',
-    lux: 'Lux, on the intercom: I cannot watch this. I am watching this. Go slowly. Please go slowly.',
-    vask: 'Vask, on the intercom: Nineteen degrees and no pulse. People have come back from colder. Count it up.',
+    marrow: 'Marrow, on the intercom: I\'m watching from the bridge. She\'s still in there. I can see it.',
+    lux: 'Lux, on the intercom: I can\'t watch this. I\'m watching this. Go slowly. Please go slowly.',
+    vask: 'Vask, on the intercom: Nineteen degrees and no pulse. People have come back from colder. Do the count.',
   },
   // awake
   woke: [

@@ -53,8 +53,8 @@ export const FUT = {
   nobody: 'THE SOUTH BENCH. THE HOUR. NOBODY.',
 
   arrive: [
-    [3, { by: 'lux', text: 'Look at them. Nobody is hurrying. Nobody is looking over their shoulder. I did not know people could walk like that.', other: { vask: 'Every one of them is exactly where a timetable would put them. I have run shifts for forty years and never managed that.', marrow: 'They move as if they have heard the tune before. All of it. To the end.' }, solo: 'NOBODY IN THE SQUARE IS HURRYING. EVERY ONE OF THEM IS EXACTLY ON TIME.' }],
-    [12, { by: 'vask', text: 'No locks on the doors. No guard on the granary. You do not need either when you know what everyone will do.', other: { lux: 'No prices on anything. They already know what everyone will buy.', marrow: 'No bells for alarm. Only for the hour.' }, solo: 'NO LOCKS, NO GUARDS. THEY KNOW WHAT EVERYONE WILL DO.' }],
+    [3, { by: 'lux', text: 'Look at them. Nobody\'s hurrying. Nobody\'s looking over their shoulder. I didn\'t know people could walk like that.', other: { vask: 'Every one of them is exactly where a timetable would put them. I ran shifts for forty years and never managed that.', marrow: 'They move like they\'ve heard the whole song before. All of it, to the end.' }, solo: 'NOBODY IN THE SQUARE IS HURRYING. EVERY ONE OF THEM IS EXACTLY ON TIME.' }],
+    [12, { by: 'vask', text: 'No locks on the doors. No guard on the granary. You don\'t need either when you know what everyone\'s going to do.', other: { lux: 'No prices on anything. They already know what everyone\'s going to buy.', marrow: 'No alarm bells. Only bells for the hour.' }, solo: 'NO LOCKS, NO GUARDS. THEY KNOW WHAT EVERYONE WILL DO.' }],
   ],
 
   welcome: [
@@ -67,10 +67,10 @@ export const FUT = {
   welcomeAgain: ['The board has your four. Stand where it says, and watch them be on time.'],
   clock: [
     [1.5, { by: null, text: 'THE HOUR.' }],
-    [6, { by: 'lux', text: 'They all moved at once. Nobody looked at anybody. They all just knew.', other: { vask: 'Sixteen people, one tick. Not a step out.', marrow: 'It is a choir. They are singing with their feet.' }, solo: 'EVERY ONE OF THEM MOVED ON THE SAME TICK.' }],
-    [13, { by: 'lux', text: 'Do you know what I would have given for one day of this? For one hour of knowing?', other: { vask: 'I can see why someone would buy it. I am trying to see what it cost.', marrow: 'It is beautiful. I keep waiting for a wrong note, and I do not think I am allowed one.' }, solo: 'IT IS BEAUTIFUL. NOTHING IN IT IS UNEXPECTED.' }],
+    [6, { by: 'lux', text: 'They all moved at once. Nobody looked at anybody. They just knew.', other: { vask: 'Sixteen people, one tick. Not a step out of place.', marrow: 'It\'s a choir. They\'re singing with their feet.' }, solo: 'EVERY ONE OF THEM MOVED ON THE SAME TICK.' }],
+    [13, { by: 'lux', text: 'Do you know what I\'d have given for one day of this? One hour of knowing?', other: { vask: 'I can see why someone would buy it. I\'m trying to see what it cost.', marrow: 'It\'s beautiful. I keep waiting for a wrong note, and I don\'t think anyone\'s allowed one.' }, solo: 'IT IS BEAUTIFUL. NOTHING IN IT IS UNEXPECTED.' }],
   ],
-  missed: { by: 'vask', text: 'The board said the south bench, on the hour. The bench is empty. That is the first wrong number I have seen here.', other: { lux: 'She is not there. The board said she would be there. The board is never wrong. Where is she?', marrow: 'An empty bench. In this city. Someone has stepped out of the song.' }, solo: 'THE BOARD WAS WRONG. SOMEONE IS NOT WHERE SHE WAS FORECAST TO BE.' },
+  missed: { by: 'vask', text: 'The board said the south bench, on the hour. The bench is empty. That\'s the first wrong number I\'ve seen here.', other: { lux: 'She\'s not there. The board said she\'d be there. The board is never wrong. Where is she?', marrow: 'An empty bench. In this city. Someone\'s stepped out of the song.' }, solo: 'THE BOARD WAS WRONG. SOMEONE IS NOT WHERE SHE WAS FORECAST TO BE.' },
   findHint: 'EVERYONE ON SCHEDULE WEARS A LIT BAND AT THE ANKLE. LOOK FOR THE ONE WHO DOES NOT.',
 
   found: [
@@ -81,7 +81,7 @@ export const FUT = {
     'They will come and put me right. They are kind about it. Tell the Keeper where I am, if you like. Or do not. I would like to know which you will do, and for once I cannot.',
   ],
   foundAgain: ['It is the same square, the other way round. You would not think it would matter.'],
-  foundCrew: { by: 'lux', text: 'She was supposed to die an hour ago. She went for a walk. I do not know why that frightens me more than anything here.', other: { vask: 'One person, one hour off the timetable. Three hundred years of forecasts and that is the whole error.', marrow: 'She heard the last bar coming and sang something else.' }, solo: 'SHE WAS FORECAST TO DIE AT THE HOUR. SHE WENT FOR A WALK.' },
+  foundCrew: { by: 'lux', text: 'She was supposed to die an hour ago. She went for a walk instead. I don\'t know why that scares me more than anything else here.', other: { vask: 'One person, one hour off the timetable. Three hundred years of forecasts, and that\'s the only error.', marrow: 'She heard the last bar coming and sang something else.' }, solo: 'SHE WAS FORECAST TO DIE AT THE HOUR. SHE WENT FOR A WALK.' },
 
   offer: [
     'An unscheduled citizen. It happens, a few times in a century. She will be walked back to her bench. She will not mind.',
@@ -89,7 +89,7 @@ export const FUT = {
     'The price is what ours was. You would not be surprised again.',
   ],
   // who the offer is really for: Lux, if she is aboard
-  offerCrew: { by: 'lux', text: 'I want it. I am telling you now so you hear it from me. I have been afraid every day of my life and that woman is offering to make it stop.', other: { vask: 'For the log: it would have saved us people. I can count which ones.', marrow: 'To know every note before it sounds. I would never need to listen again. I am not sure that is a gift.' }, solo: null },
+  offerCrew: { by: 'lux', text: 'I want it. I\'m telling you now so you hear it from me. I\'ve been afraid every day of my life, and that woman is offering to make it stop.', other: { vask: 'For the log: it would have saved people. I can tell you which ones.', marrow: 'To know every note before it sounds. I\'d never need to listen again. I\'m not sure that\'s a gift.' }, solo: null },
   sign: {
     prompt: `A FORECAST FOR THE LIGHT SHIP`,
     yes: 'LET IT BE SIGNED',
@@ -100,42 +100,42 @@ export const FUT = {
   signed: ['It is signed. You will find it restful. Everyone does.'],
   refused: ['It is noted. You will be the only ship in this sky that does not know what tomorrow is.'],
   signCrew: {
-    signed: { by: 'lux', text: 'It is done. I thought I would feel safe at once. I feel like I have sold something of yours.', other: { vask: 'Signed. We are on a schedule now. I would like to see the whole of it and I do not think we may.', marrow: 'We will know what is coming. I will try to go on listening anyway.' }, solo: null },
-    refused: { by: 'lux', text: 'You said no. For me. I am still frightened. I think I am glad I am still frightened.', other: { vask: 'Unforecast. We go on counting as we go. I prefer it; I only wanted it said.', marrow: 'Then we keep not knowing. Good. That is where the music is.' }, solo: null },
+    signed: { by: 'lux', text: 'It\'s done. I thought I\'d feel safe right away. Instead I feel like I\'ve sold something of yours.', other: { vask: 'Signed. We\'re on a schedule now. I\'d like to see the whole thing, and I don\'t think we\'re allowed to.', marrow: 'We\'ll know what\'s coming. I\'ll try to keep listening anyway.' }, solo: null },
+    refused: { by: 'lux', text: 'You said no. For me. I\'m still frightened. I think I\'m glad I\'m still frightened.', other: { vask: 'No forecast. We keep counting as we go. I prefer it that way. I just wanted it said.', marrow: 'Then we keep not knowing. Good. That\'s where the music is.' }, solo: null },
   },
   correction: [
     [1.5, { by: null, text: 'TWO WARDENS, WALKING AT THE PACE OF THE CLOCK.' }],
     [7, { by: null, text: 'THEY TAKE HER ARM. SHE GOES WITH THEM, THE LONG WAY ROUND.' }],
-    [14, { by: 'lux', text: 'She is smiling. She is still smiling. She got one walk.', other: { vask: 'One hour off schedule in three hundred years. They are correcting it. It will not be on the board.', marrow: 'She looked back at us. Nobody here looks back.' }, solo: 'SHE LOOKS BACK ONCE. NOBODY HERE LOOKS BACK.' }],
+    [14, { by: 'lux', text: 'She\'s smiling. She\'s still smiling. She got her walk.', other: { vask: 'One hour off schedule in three hundred years. They\'re correcting it. It won\'t show up on the board.', marrow: 'She looked back at us. Nobody here looks back.' }, solo: 'SHE LOOKS BACK ONCE. NOBODY HERE LOOKS BACK.' }],
     [21, { by: null, text: `AT THE ${HUB}, THE ${TICK} HAS HALVED. THAT WAS ON SOMEBODY'S BOARD TOO.` }],
   ],
   keeperAfter: ['The south bench is occupied, as forecast. Good day. You will leave at eleven minutes past; you always were going to.'],
 
   ground: {
-    marrow: { early: ['Every bell here rings on time. I have never heard bells sound so much like a wall.'], after: ['I keep thinking of her going the other way round the square.'] },
-    lux: { early: ['Nobody here has ever had a bad surprise. I keep saying that to myself as if it were the whole of it.'], after: ['I still want it. I want you to know that I still want it.'] },
-    vask: { early: ['Three hundred years with no overtime, no shortfall and no accident. I do not trust a count that clean.'], after: ['One error in three hundred years, and they erased it. So the count is not clean. It is tidied.'] },
+    marrow: { early: ['Every bell here rings on time. I\'ve never heard bells sound so much like a wall.'], after: ['I keep thinking about her going the other way around the square.'] },
+    lux: { early: ['Nobody here has ever had a bad surprise. I keep telling myself that, as if it\'s the whole story.'], after: ['I still want it. I want you to know I still want it.'] },
+    vask: { early: ['Three hundred years with no overtime, no shortfall and no accidents. I don\'t trust a count that clean.'], after: ['One error in three hundred years, and they erased it. So the count isn\'t clean. It\'s been tidied.'] },
   },
   talk: {
-    marrow: ['A whole world that knows its own ending. I want to hear what they sing about.'],
-    lux: ['A place where nothing goes wrong. Ever. Take me there. I only want to look.'],
-    vask: ['A forecast is a contract on what has not happened. I would like to read the terms.'],
+    marrow: ['A whole world that knows how it ends. I want to hear what they sing about.'],
+    lux: ['A place where nothing ever goes wrong. Take me there. I only want to look.'],
+    vask: ['A forecast is a contract on things that haven\'t happened yet. I want to read the terms.'],
   },
 
   debrief: {
     title: 'CHAPTER 6 — FUTURES',
-    open: ['vask', 'Plain words, before we go on.'],
+    open: ['vask', 'Let\'s go over it before we go on.'],
     body: [
       ['lux', `That world sold its whole future to the ${N.rival} three hundred years ago. Nobody there is poor or afraid, and nothing has surprised anyone since.`],
-      ['vask', 'The forecast was right about everyone but one. A woman forecast to die at the hour went for a walk instead. They walked her back.'],
+      ['vask', 'The forecast was right about everyone except one person. A woman forecast to die on the hour went for a walk instead. They walked her back.'],
     ],
-    signed: ['lux', `And the light ship has a forecast now. I asked for it and you let me. Whatever is coming, the ${N.rival} have already read it.`],
-    refused: ['lux', 'They offered the ship a forecast and I wanted it. You said no. We go into whatever is coming without one.'],
+    signed: ['lux', `And the light ship has a forecast now. I asked for it and you let me. Whatever's coming, the ${N.rival} have already read it.`],
+    refused: ['lux', 'They offered the ship a forecast and I wanted it. You said no. We go into whatever\'s coming without one.'],
     tail: [
       ['vask', `One more thing. The ${N.rival} have opened a bigger mine. The ${N.hub} is flooded with cheap ${N.currency}s. Every price there has doubled, and everything we saved is worth half.`],
-      ['marrow', 'That is not weather. Somebody decided it. I think it is the first move of something.'],
+      ['marrow', 'That isn\'t bad luck. Somebody decided it. I think it\'s the opening move of something.'],
     ],
-    close: ['lux', 'I am staying. I wanted you to hear that too.'],
+    close: ['lux', 'I\'m staying. I wanted you to hear that too.'],
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
     nextNone: 'NOTHING NEW IS CHARTED YET. THE NEXT CHAPTER IS STILL BEING WRITTEN.',

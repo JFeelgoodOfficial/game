@@ -118,7 +118,7 @@ export const VISITOR = TENRETNI('The Archivist');
 export const SUITE_OFFER = {
   speaker: VISITOR,
   lines: [
-    'I am the Archivist. That world in the window is yours. We keep it, and everyone who lived on it, asleep.',
+    'I am the Archivist. The world in that window is Terra, your world. We keep it asleep, with everyone who lived on it. Your captains\' people sleep here too.',
     'We can copy anything we have seen. We cannot finish a world or wake a person. To do that we would have to make something new, and we have never made anything new.',
     'We built a ship that goes wherever its pilot imagines. None of us can fly it. We only remember. You imagine.',
     'Fly it for us, once. Bring back one thing that never existed. With that we believe we can wake everyone we keep, and build their worlds again.',
@@ -152,14 +152,14 @@ export const DEMO = {
   // [seconds into the demo, line]
   lines: [
     [3, 'THE SHIP GOES WHERE ITS PILOT IMAGINES.'],
-    [27, 'OUR PILOT CAN ONLY REMEMBER. SO IT GOES NOWHERE.'],
+    [27, 'OURS CAN ONLY REMEMBER. SO THE SHIP DOES NOT MOVE.'],
   ],
   board: 'E — BOARD THE LIGHT SHIP',
 };
 
 // --- 2. the holodeck on the light ship ---------------------------------------
 export const HOLO = {
-  enter: 'EACH ROOM SHOWS ONE WORLD WE KEEP. TAKE ONE THING FROM FIVE OF THEM.',
+  enter: 'EACH ROOM HOLDS ONE WORLD THE ARCHIVE KEEPS. TAKE ONE THING FROM FIVE OF THEM TO CARRY DOWN WITH YOU.',
   take: 'E — TAKE',
   swap: 'E — TAKE THIS INSTEAD',
   // {n} of {need}
@@ -171,10 +171,10 @@ export const HOLO = {
 export const ASSIGNMENT = {
   speaker: TENRETNI('The Archivist'),
   lines: [
-    'One more thing. This ship will take you down beside the black hole, and it cannot go deep enough.',
-    'There is a shuttle on a tether, with one seat. You will ride it the last of the way.',
-    'Understand the clocks. Down there time runs slowly for you. A minute for you is a year in the city.',
-    'Nothing here changes while you are down. Whatever you make, the city only has it once you bring it home. Then we will have had years to build with it.',
+    'One more thing. The light ship will carry you down toward the black hole, but it cannot go deep enough.',
+    'At the bottom there is a shuttle on a tether, with one seat. You ride it the last of the way, alone.',
+    'Understand the clocks. Near the hole, time runs slow. One minute for you is a year in the city.',
+    'Whatever you make down there, let it go and it will rise to us. You will climb back far slower than it does. By the time you are home, we will have had years to build with it.',
   ],
 };
 
@@ -185,12 +185,12 @@ export const DIVE = {
   clocks: { ship: 'SHIP', world: 'MEGAWORLD', shuttle: 'SHUTTLE' },
   // [seconds after the ship settles, captain id (see CAPTAINS) or null, line]
   lines: [
-    [2, 'vask', 'OUR CLOCK IS FINE. LOOK AT THEIRS.'],
-    [8, 'marrow', 'IT IS NOT BROKEN. WE ARE SLOW. THE BLACK HOLE IS HOLDING OUR TIME BACK.'],
+    [2, 'vask', 'THE CITY CLOCK IS RUNNING AWAY FROM OURS. LOOK AT IT.'],
+    [8, 'marrow', 'THEIRS ISN\'T BROKEN. OURS IS SLOW. THE HOLE IS HOLDING OUR TIME BACK.'],
     [15, 'vask', 'SO EVERY MINUTE DOWN HERE...'],
-    [19, 'marrow', '...IS A YEAR UP THERE. THAT IS WHAT THEY MINE THE HOLE FOR. TIME.'],
-    [27, 'vask', 'THEN OUR PEOPLE SLEEP A YEAR FOR EVERY MINUTE WE DAWDLE. FLY, PILOT.'],
-    [34, 'lux', 'HOW DO WE KNOW ANY OF THIS IS REAL?'],
+    [19, 'marrow', '...IS A YEAR UP THERE. THAT\'S WHY THE TENRETNI BUILT NEXT TO A BLACK HOLE. THEY MINE IT FOR TIME.'],
+    [27, 'vask', 'THEN OUR PEOPLE SLEEP A YEAR FOR EVERY MINUTE WE WASTE. FLY, PILOT.'],
+    [34, 'lux', 'AND WE\'RE JUST TAKING THEIR WORD FOR ALL THIS?'],
     // nobody answers
   ],
   hatch: 'E — TAKE THE SHUTTLE DOWN',
@@ -201,10 +201,10 @@ export const DIVE = {
 export const DREAM = {
   lines: [
     [4, 'THE TETHER HOLDS.'],
-    [14, 'A YEAR IS FINE. LOOK AT THE MINUTE.'],
-    [24, 'WE ARE NOT BROKEN. THE CLOCK IS SLOW.'],
+    [14, 'A MINUTE HERE. A YEAR THERE. A LIFE SOMEWHERE.'],
+    [24, 'NOTHING IS BROKEN. EVERYTHING IS SLOW.'],
     [34, 'HOW DO WE KNOW ANY OF THIS IS OURS?'],
-    [44, 'EVERY STONE WHERE IT NEVER STOOD.'],
+    [44, 'MAKE SOMETHING THAT WAS NEVER THERE.'],
   ],
 };
 
@@ -232,8 +232,8 @@ export const RETURN = {
     speaker: TENRETNI('The Keeper'),
     lines: [
       'You were gone minutes. Here it has been a thousand years, and we used them.',
-      'We copied you many times before we asked you. Every copy only flew home. You made something that was not there.',
-      'From it we learned to finish a thing, and then to wake one. Everyone we kept is awake. Their children built this city with your crews.',
+      'Before we asked you, we copied you, many times, and put each copy at the helm. Every copy flew somewhere you had already been. You made something that was not there.',
+      'From your drawing we learned to finish a thing, and then to wake one. Everyone we kept asleep is awake. Their children built this city with the people off your ships.',
       'We kept our word. Go up to your suite. Your captains want to show you what was made of your drawing.',
     ],
   },
@@ -250,27 +250,27 @@ export const RETURN = {
 export const EPILOGUE = {
   // [seconds into the scene, captain id (see CAPTAINS), line]
   lines: [
-    [5, 'lux', 'SO ANYTHING SOMEONE DOES IN THE LIGHT SHIP... PROFOUNDLY IMPACTS EVERYTHING HERE? WHO HAS IT NOW?'],
-    [13, 'vask', 'TENRETNI DO. THEY WOKE OUR PEOPLE, AS THEY SAID. I STILL COUNT WHAT IT COST.'],
+    [5, 'lux', 'A FEW MINUTES FOR US. A THOUSAND YEARS FOR THEM. SO WHO RUNS THIS PLACE NOW?'],
+    [13, 'vask', 'STILL THE TENRETNI. THEY WOKE OUR PEOPLE, LIKE THEY PROMISED. I\'VE COUNTED WHAT IT COST AND I\'LL KEEP COUNTING.'],
     // (they all look at each other: lookAt, below)
-    [22, 'marrow', 'IS THAT WHY THEY WERE MINING TIME? I THOUGHT THEY HAD JUST RUN OUT OF IDEAS.'],
-    [30, 'vask', 'I THINK WE MAY HAVE GIVEN THEM A NEW ONE.'],
+    [22, 'marrow', 'SO THAT\'S WHY THEY SAT NEXT TO A BLACK HOLE. TO BUY TIME FOR AN IDEA THEY DIDN\'T HAVE.'],
+    [30, 'vask', 'THEY HAVE ONE NOW. THE PILOT\'S.'],
   ],
   lookAt: [15.5, 21], // seconds: from, to
   launchAt: 35, // the light ship lets go of its yard
   // what each of them says afterwards, walking the city with the pilot
   talk: {
     vask: [
-      'Forty generations. I counted the names on the wall by the terrace. Some of them are mine.',
-      'They kept the braziers. Nobody here has seen a mine, and they still bank the embers at night.',
+      'Forty generations. I counted the names on the wall by the terrace. Some of them are Vasks.',
+      'They kept the braziers. Nobody here has ever seen a mine, and they still bank the embers at night.',
     ],
     marrow: [
-      'They ring the bells in the Pavilion at the hour we left. They do not know why. I do.',
-      'Three peoples came off those ships. I cannot find the joins any more.',
+      'They ring the bells in the Pavilion at the hour we left. They don\'t know why. I do.',
+      'Three peoples came off those ships. I can\'t find the seams anymore.',
     ],
     lux: [
-      'They named a bridge after my ship. SATURDAY FOREVER. In lights. I may cry.',
-      'A thousand years and the place never closed. Best run floor I ever saw.',
+      'They named a bridge after my ship. SATURDAY FOREVER. In lights. I might cry.',
+      'A thousand years and the place never closed once. Best-run floor I\'ve ever seen.',
     ],
   },
   // signs over the bridges: the names the ships had
@@ -333,11 +333,11 @@ export const RACE = {
   marshal: { name: 'The Starter', species: 'City of Light', cityId: 'The Terrace' },
   prompt: 'E — RACE THE WORLDS',
   lines: [
-    'They build small ones now, for sport. Half the size of the one that came for Terra, and nobody inside.',
+    'They build small worlds now, for racing. Each is half the size of the machine that came for Terra, and nobody lives on them.',
     'Two laps of one plain circuit. Out along the straight, through the thing you drew, one wide turn round the end of it, and home over two low hills.',
-    'Fly through the gates of light. The next one is gold. You are helped toward it; a missed gate costs a second.',
+    'Fly through the gates of light. The next gate is the gold one, and you are pulled gently toward it. A missed gate costs a second.',
     'W and S climb and dive. A and D turn. SPACE spends your boost. Clean gates earn it back.',
-    'Keep clear of the towers and of the thing across the city. A world that touches either does not come back.',
+    'Keep clear of the towers and of the frame of your drawing. A world that touches either is wrecked.',
     'Your captains are flying. Sit in behind a world and it will pull you along. Lean on one and it will lean back.',
   ],
   pick: 'WHICH WORLD?',
@@ -411,51 +411,51 @@ export const ARGUMENT = {
   ],
   // what the one who was agreed with says, there and then
   reply: {
-    vask: ['Then we do this my way. You fly their ship, and I stand behind you with the tally in my hand.', 'The first thing they hide from us, we stop. Marrow, Lux: you heard the pilot.'],
-    marrow: ['Thank you. Then we help them, with our eyes open, and we bring our people home.', 'Orrin, you may count the cost as loudly as you like. I would rather you did.'],
-    lux: ['Oh, thank goodness. I thought I was the only one.', 'Fine. We are all terrified and we are going. That is the most honest plan this fleet has ever had.'],
+    vask: ['Good. My way, then. You fly their ship, and I stand behind you writing down every promise they make.', 'The first thing they hide from us, we turn around. Marrow. Lux. You heard the pilot.'],
+    marrow: ['Thank you. Then we help them, with our eyes open, and we bring our people home.', 'Orrin, count the cost as loudly as you like. I\'d rather you did.'],
+    lux: ['Oh, thank goodness. I thought it was just me.', 'Fine. We\'re all terrified and we\'re going anyway. Most honest plan this fleet has ever had.'],
   },
   // what each of them says in the Pavilion afterwards: [side][captain]
   after: {
     vask: {
-      vask: ['You backed me. I will not forget it. Now go up and hear the machine out, and bring me every word.'],
-      marrow: ['So it is to be suspicion. Very well. Suspicion has kept Rustia alive; perhaps it will keep us.'],
-      lux: ['If Vask is in charge of being angry, I can go back to being scared. That is a relief, honestly.'],
+      vask: ['You backed me. I won\'t forget it. Go up to the suite, hear the machine out, and bring me back every word.'],
+      marrow: ['Suspicion, then. Fine. It\'s kept Rustia alive this long. Maybe it\'ll keep us alive too.'],
+      lux: ['If Vask\'s in charge of being angry, I can go back to being scared. Honestly, that\'s a relief.'],
     },
     marrow: {
-      vask: ['You chose the Cantor. I will come anyway. Somebody still has to count.'],
-      marrow: ['Go up and hear what they ask. Whatever it is, you do not carry it alone.'],
-      lux: ['Marrow makes it sound brave. I am going to borrow that for as long as it lasts.'],
+      vask: ['You sided with the Cantor. I\'m coming anyway. Somebody has to keep count.'],
+      marrow: ['Go up and hear what they want. Whatever it is, you won\'t carry it alone.'],
+      lux: ['Marrow makes it sound brave. I\'m going to borrow that for as long as it lasts.'],
     },
     lux: {
-      vask: ['Afraid. Hm. I have been afraid for thirty years below decks. I called it being careful.'],
+      vask: ['Afraid. Hm. I spent thirty years afraid below decks. I just called it being careful.'],
       marrow: ['You said the true thing, pilot. I only said the hopeful one.'],
-      lux: ['You are scared too. Good. I mean, not good. But good. Go up. I will be right here.'],
+      lux: ['You\'re scared too. Good. I mean, not good. But good. Go on up. I\'ll be right here.'],
     },
   },
   // one more line on the dive, after the clocks: [seconds, captain, line]
   dive: {
-    vask: [41, 'vask', 'I AM WATCHING THEIR CLOCK AND OURS. IF EITHER ONE LIES, WE TURN ROUND.'],
-    marrow: [41, 'marrow', 'EVERY MINUTE IS A YEAR THEY SLEEP. FLY WELL. THEY ARE WAITING ON YOU.'],
-    lux: [41, 'lux', 'NOBODY IS PRETENDING ANY MORE. I LIKE US BETTER THIS WAY. GO ON, PILOT.'],
+    vask: [41, 'vask', 'I\'M WATCHING THEIR CLOCK AND OURS. IF EITHER ONE LIES, WE TURN AROUND.'],
+    marrow: [41, 'marrow', 'EVERY MINUTE YOU SPEND DOWN THERE, OUR PEOPLE SLEEP ANOTHER YEAR. FLY WELL.'],
+    lux: [41, 'lux', 'NOBODY\'S PRETENDING ANYMORE. I LIKE US BETTER THIS WAY. GO ON, PILOT.'],
   },
   // the Keeper's last line when the pilot is back
   keeper: {
-    vask: 'Your captain Vask watched us for a thousand years. He found nothing hidden. We left nothing to find, because he was watching.',
-    marrow: 'Your captain Marrow told her people we could be trusted before we had earned it. We have spent a thousand years trying to make that true.',
-    lux: 'Your captain Lux told everyone she was afraid of us. The people here still say it to each other, when they are about to do something difficult.',
+    vask: 'Your captain Vask told his people to watch us. They watched for a thousand years and found nothing hidden, because we hid nothing.',
+    marrow: 'Your captain Marrow told her people we could be trusted before we had earned it. We have spent a thousand years earning it.',
+    lux: 'Your captain Lux told her people she was afraid of us, and went anyway. They still say it here, before they do something hard: afraid, and going anyway.',
   },
   // the Archivist's last line when Entry Zero is accepted
   accept: {
     vask: 'Your three captains are going with you. Vask says it is to watch us. You agreed with him once. We did not argue.',
-    marrow: 'Your three captains are going with you. Marrow asked before we could. She says it is the same errand as the first.',
+    marrow: 'Your three captains are going with you. Marrow asked before we could. She says it is the same errand as the first: helping.',
     lux: 'Your three captains are going with you. Lux says she would rather be afraid in company. We are learning what that means.',
   },
   // what is said aboard the vessel when entry zero has been seen
   reveal: {
-    vask: ['vask', 'So that is why it takes. Not hunger. Fear. I came down here to watch an enemy, and you let me. Log it. Now we go up and tell them.'],
-    marrow: ['marrow', 'It was frightened. All this time. We were right to help it, and it never knew how to ask. Log it. Now we go up and tell them.'],
-    lux: ['lux', 'It is scared of losing things. That is all it ever was. I know exactly how that feels. Log it. We are going up to tell them.'],
+    vask: ['vask', 'So that\'s why it takes things. Not hunger. Fear. I came down here to watch an enemy, and you let me. Log it. Now we go up and tell them.'],
+    marrow: ['marrow', 'It was frightened. All this time. We were right to help it. It just never knew how to ask. Log it. Now we go up and tell them.'],
+    lux: ['lux', 'It\'s scared of losing things. That\'s all it ever was. Believe me, I know the feeling. Log it. We\'re going up to tell them.'],
   },
 };
 
@@ -470,8 +470,8 @@ export const CARRIED = {
   keeper: 'We began with what you carried out of the archive: {list}. They were the first things we made real, and they stand in this city.',
   // a captain, of the thing taken from their own world: {thing} is its label
   talk: {
-    marrow: 'Out of all Saturnia you carried {thing}. It was the first of ours they woke. I go and stand by it most evenings.',
-    lux: 'You took {thing} out of the mall. Of everything in there! It is out past the terrace now, and honestly it has never looked better.',
+    marrow: 'Out of everything on Saturnia, you carried {thing}. It was the first of ours they woke. I go and stand by it most evenings.',
+    lux: 'You took {thing} out of the mall. Out of everything in there! It\'s out past the terrace now, and honestly it\'s never looked better.',
   },
   // the world the picks make, in the race
   racer: { id: 'yours', name: 'YOURS', note: 'THE WORLD YOU MADE', drive: 0xfff0b0 },

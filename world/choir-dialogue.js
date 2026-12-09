@@ -55,9 +55,9 @@ export const CHOIR = {
   // --- arriving: the hall, and the bells going wrong in it ---
   arrive: [
     [1.5, { by: null, text: 'THE CHOIR HALL.' }],
-    [6, { by: 'marrow', text: 'Every rib of it is cut to one length. One note. They built a cathedral you could tune a star by.', other: { vask: 'Every span the same length. To the hair. It is built to a wavelength.', lux: 'It is enormous. Why is everything in it exactly the same size as everything else?' }, solo: 'EVERY RIB OF THE HALL IS CUT TO THE SAME LENGTH. IT IS BUILT TO ONE NOTE.' }],
+    [6, { by: 'marrow', text: 'Every rib is cut to the same length. One note. They built a cathedral you could tune a star by.', other: { vask: 'Every span is the same length, to the hair. It\'s built to a wavelength.', lux: 'It\'s enormous. Why is everything in here exactly the same size as everything else?' }, solo: 'EVERY RIB OF THE HALL IS CUT TO THE SAME LENGTH. IT IS BUILT TO ONE NOTE.' }],
     [12, { by: null, text: 'THE BELLS BEGIN THE HOUR. THEY DO NOT FINISH IT.' }],
-    [17, { by: 'marrow', text: 'They stopped. Mid-phrase. Nobody stops a bell mid-phrase.', other: { vask: 'Eleven strokes of what should be twelve. They gave up on the twelfth.', lux: 'They just stopped. Everyone in there is standing very still.' }, solo: 'THE BELLS STOP PART WAY THROUGH. NOBODY IN THE HALL MOVES.' }],
+    [17, { by: 'marrow', text: 'They stopped mid-phrase. Nobody stops a bell mid-phrase.', other: { vask: 'Eleven strokes when there should be twelve. They gave up on the twelfth.', lux: 'They just stopped. Everyone in there is standing very still.' }, solo: 'THE BELLS STOP PART WAY THROUGH. NOBODY IN THE HALL MOVES.' }],
   ],
 
   // --- the First Voice: what the star was to them, and what it has done ---
@@ -69,18 +69,18 @@ export const CHOIR = {
     'Some here say the star has broken. Some say we have. Go and stand on the listening ring, look through the rose, and hear it for yourself. Your lamp has an ear, I am told.',
   ],
   meetAgain: ['The listening ring, on the floor behind you. Point your lamp\'s ear at the star, through the rose, and listen to what it has done.'],
-  meetCrew: { by: 'marrow', text: 'A whole faith with one fixed point. I know how that feels. I know how it feels when it moves, too.', other: { vask: 'One reference clock for everything. No second source. I would not have signed that off.', lux: 'They bet everything on one thing never changing. That is the bravest thing I have ever heard of. Or the other thing.' }, solo: null },
+  meetCrew: { by: 'marrow', text: 'A whole faith built on one fixed point. I know how that feels. I know how it feels when the point moves, too.', other: { vask: 'One reference clock for everything, and no backup. I\'d never have signed off on that.', lux: 'They bet everything on one thing never changing. That\'s either the bravest thing I\'ve ever heard or the other thing.' }, solo: null },
 
   // --- on the listening ring: the star, heard ---
   heard: [
-    { by: 'marrow', text: 'There. That is it. And that is not the note this hall is cut to. It is sharp of it. Only a little.', other: { vask: 'Got it. It reads high against the ribs. A small step, and steady.', lux: 'I can hear it. It is higher than the bells. It is definitely higher than the bells.' }, solo: 'THE STAR\'S NOTE. IT IS A LITTLE HIGHER THAN THE NOTE THE HALL IS BUILT TO.' },
-    { by: 'marrow', text: 'It is not broken. Listen to how even it is. It took one step and it is as steady on the new stair as it was on the old.', other: { vask: 'No drift. It stepped once and held. A glitch: the crust slips, the star spins up, and that is the end of it.', lux: 'It is not wobbling or anything. It just... moved up one. And stayed.' }, solo: 'IT IS STEADY. IT STEPPED UP ONCE, AND IT HAS HELD THE NEW NOTE EVER SINCE.' },
+    { by: 'marrow', text: 'There. That\'s it. And that isn\'t the note this hall is cut to. It\'s sharp. Only a little.', other: { vask: 'Got it. It reads high against the ribs. One small step, and steady.', lux: 'I can hear it. It\'s higher than the bells. It\'s definitely higher than the bells.' }, solo: 'THE STAR\'S NOTE. IT IS A LITTLE HIGHER THAN THE NOTE THE HALL IS BUILT TO.' },
+    { by: 'marrow', text: 'It isn\'t broken. Listen how even it is. It took one step up, and it\'s as steady on the new note as it was on the old one.', other: { vask: 'No drift. It stepped once and held. A glitch: the crust slips, the star spins up, and that\'s the end of it.', lux: 'It\'s not wobbling or anything. It just... moved up one. And stayed there.' }, solo: 'IT IS STEADY. IT STEPPED UP ONCE, AND IT HAS HELD THE NEW NOTE EVER SINCE.' },
   ],
   standHint: 'THE CANTOR\'S STAND IS IN THE MIDDLE OF THE NAVE. NOBODY HAS STOOD AT IT IN FORTY DAYS.',
 
   // --- the stand: the old hymn, and where it breaks ---
   teach: [
-    { by: 'marrow', text: 'They will sing you the old hymn. It will stop where the star\'s note used to go. Do not mend it. Sing theirs back, and put the star\'s own note in the gap.', other: { vask: 'They sing; it breaks at the star\'s part. Repeat what they sang. Where it breaks, give them the star as it is now.', lux: 'They are going to sing and then stop. Sing it back. In the stop, play them the real star. The new one.' }, solo: 'THEY WILL SING THE OLD HYMN, AND STOP WHERE THE STAR\'S NOTE WENT. SING IT BACK: 1, 2, 3 FOR THE BELLS, AND 4, THE STAR AS IT IS NOW, IN THE GAP.' },
+    { by: 'marrow', text: 'They\'ll sing you the old hymn. It\'ll stop where the star\'s note used to come in. Don\'t fix it. Sing theirs back, and put the star\'s new note in the gap.', other: { vask: 'They sing, and it breaks at the star\'s part. Repeat what they sang. Where it breaks, give them the star the way it sounds now.', lux: 'They\'re going to sing and then stop. Sing it back to them. In the gap, play them the real star. The new one.' }, solo: 'THEY WILL SING THE OLD HYMN, AND STOP WHERE THE STAR\'S NOTE WENT. SING IT BACK: 1, 2, 3 FOR THE BELLS, AND 4, THE STAR AS IT IS NOW, IN THE GAP.' },
   ],
   wrong: 'NOT THE HYMN. THEY SING IT AGAIN.',
   right: [
@@ -90,9 +90,9 @@ export const CHOIR = {
   ],
   chorus: [
     [1.5, { by: null, text: 'THE BELLS COME IN. ALL OF THEM.' }],
-    [8, { by: 'marrow', text: 'Hear it? The step is in the tune now. Where the star moved, the hymn moves. It was never a wrong note. It was the next one.', other: { vask: 'They have written the glitch into the count. The hour comes out even again. I checked it twice.', lux: 'They are singing the wrong note on purpose and it is the best part. How is it the best part?' }, solo: 'THE HYMN NOW STEPS WHERE THE STAR STEPPED. IT IS NOT A WRONG NOTE ANY MORE. IT IS THE NEXT ONE.' }],
+    [8, { by: 'marrow', text: 'Hear that? The step\'s in the tune now. Where the star moved, the hymn moves. It was never a wrong note. It was just the next one.', other: { vask: 'They\'ve written the glitch into their count. The hour comes out even again. I checked it twice.', lux: 'They\'re singing the wrong note on purpose and it\'s the best part. How is that the best part?' }, solo: 'THE HYMN NOW STEPS WHERE THE STAR STEPPED. IT IS NOT A WRONG NOTE ANY MORE. IT IS THE NEXT ONE.' }],
     [17, { by: null, text: 'EVERY RIB IN THE HALL IS RINGING WITH IT.' }],
-    [24, { by: 'marrow', text: 'I used to think seeing clearly meant knowing what came next. Look at them. They do not know when it will move again, and they are singing.', other: { vask: 'Nobody here can say when the next one comes. They have stopped needing to. I am writing that down.', lux: 'They still do not know when it will happen again. They are not even scared. I am taking notes.' }, solo: 'NOBODY HERE KNOWS WHEN THE STAR WILL MOVE AGAIN. THEY ARE SINGING ANYWAY.' }],
+    [24, { by: 'marrow', text: 'I used to think seeing clearly meant knowing what came next. Look at them. They have no idea when it\'ll move again, and they\'re singing.', other: { vask: 'Nobody here can say when the next glitch comes. They\'ve stopped needing to know. I\'m writing that down.', lux: 'They still don\'t know when it\'ll happen again, and they\'re not even scared. I\'m taking notes.' }, solo: 'NOBODY HERE KNOWS WHEN THE STAR WILL MOVE AGAIN. THEY ARE SINGING ANYWAY.' }],
   ],
 
   // --- the actuary, by the altar: courteous, and already sure ---
@@ -119,7 +119,7 @@ export const CHOIR = {
   },
   free: {
     lines: ['Then we listen. Every hour, as we always did, and when it moves we will move.', 'If you ever need a people who are not afraid of the next note: ring for us.'],
-    crew: { by: 'marrow', text: 'They chose not to know. On purpose. I have never seen anyone do that with their eyes open.', other: { vask: 'No table. They will count the star themselves and take what comes. It is slower. It is theirs.', lux: 'They turned down never being surprised. I could not have. I am glad I was here to watch someone do it.' }, solo: null },
+    crew: { by: 'marrow', text: 'They chose not to know. On purpose. I\'ve never seen anyone do that with their eyes open.', other: { vask: 'No table. They\'ll time the star themselves and take whatever comes. It\'s slower. But it\'s theirs.', lux: 'They turned down never being surprised again. I couldn\'t have. I\'m glad I got to watch someone do it.' }, solo: null },
     scene: [
       [1.5, { by: null, text: 'THE HALL RINGS THE HOUR. THE WHOLE HOUR.' }],
       [8, { by: null, text: 'THE ACTUARY CLOSES HIS CASE.' }],
@@ -127,7 +127,7 @@ export const CHOIR = {
   },
   forecast: {
     lines: ['Then we take the table. No child here will be frightened by the sky again.', 'The bells will be still until the hour it names. It is strange to hear them still.'],
-    crew: { by: 'marrow', text: 'They will never be wrong about the star again. They will never listen to it again either. I could see both, and I could not tell them which was the larger.', other: { vask: 'Every step for nine thousand years, on one sheet. And the hall signed over. I have the count of what it cost; they do not yet.', lux: 'I would have taken it. I want you to know I would have taken it, and I am not sure they were right.' }, solo: null },
+    crew: { by: 'marrow', text: 'They\'ll never be wrong about the star again. They\'ll never listen to it again, either. I could see both, and I couldn\'t tell them which mattered more.', other: { vask: 'Every step for nine thousand years, on one sheet. And the hall signed over to pay for it. I know what it cost. They don\'t, yet.', lux: 'I\'d have taken it. I want you to know that. I\'d have taken it, and I\'m not sure they were right.' }, solo: null },
     scene: [
       [1.5, { by: null, text: 'THE TABLE IS SET ON THE ALTAR. THE BELLS ARE TIED.' }],
       [8, { by: null, text: 'THE NEXT HOUR IS RUNG ON SCHEDULE. NOBODY LOOKS UP FOR IT.' }],
@@ -138,45 +138,45 @@ export const CHOIR = {
   // --- the captains in the hall (E), by where the chapter is ---
   ground: {
     marrow: {
-      early: ['I was a Cantor. I have rung a wrong hour. I know that silence in there; I have stood in it.'],
-      mid: ['They do not need a new star. They need someone to tell them the old one is allowed to move.'],
-      after: ['I came to teach them something. I think it was the other way about.'],
+      early: ['I was a Cantor. I\'ve rung a wrong hour. I know that silence in there. I\'ve stood in it.'],
+      mid: ['They don\'t need a new star. They need someone to tell them the old one is allowed to move.'],
+      after: ['I came here to teach them something. I think it went the other way.'],
     },
     lux: {
-      early: ['It is so quiet. Nobody is selling anything. I do not know where to stand.'],
-      mid: ['A table of every bad day in advance. Do you know what I would pay for that? Do not answer.'],
-      after: ['I keep humming it. The bit with the wrong note. It is stuck in my head.'],
+      early: ['It\'s so quiet. Nobody\'s selling anything. I don\'t know where to stand.'],
+      mid: ['A table of every bad day, in advance. Do you know what I\'d pay for that? Don\'t answer.'],
+      after: ['I keep humming it. The bit with the wrong note. It\'s stuck in my head.'],
     },
     vask: {
-      early: ['Three hundred and thirty-three ribs a side. I counted on the way in. It is the star\'s old number.'],
-      mid: ['The star slipped by one part in sixteen. For a pulsar that is enormous. I have never read of one that large.'],
-      after: ['Their hour is a different length now. They changed the length of an hour. I am still thinking about that.'],
+      early: ['Three hundred and thirty-three ribs a side. I counted on the way in. That\'s the star\'s old number.'],
+      mid: ['The star sped up by one part in sixteen. For a pulsar, that\'s huge. I\'ve never read about one that big.'],
+      after: ['Their hour is a different length now. They changed how long an hour is. I\'m still thinking about that.'],
     },
   },
   // ...and on the light ship's bridge, while it is here and before the end
   talk: {
-    marrow: ['There is a note coming from that star. I can nearly hear it from here. I would like to go and stand in it.'],
-    lux: ['A whole people who set their clocks by one thing. I hope it is a reliable thing. For their sake.'],
-    vask: ['A millisecond pulsar. Steadier than any clock we carry. If one of those is off, I want to see by how much.'],
+    marrow: ['There\'s a note coming from that star. I can nearly hear it from here. I\'d like to go and stand in it.'],
+    lux: ['A whole people who set their clocks by one thing. I hope it\'s a reliable thing. For their sake.'],
+    vask: ['A millisecond pulsar. Steadier than any clock we carry. If one of those is off, I want to know by how much.'],
   },
 
   // --- back aboard: the debrief on the bridge ---
   debrief: {
     title: 'CHAPTER 7 — THE PULSAR CHOIR',
-    open: ['marrow', 'Let me say this one. What happened in the hall, in plain words.'],
+    open: ['marrow', 'Let me tell this one. Here\'s what happened in the hall.'],
     body: [
-      ['marrow', 'The Choir set every hour, law and hymn by a pulsar that had not changed in nine thousand years. Forty days ago it sped up, all at once. A glitch. Their faith was breaking over it.'],
-      ['vask', 'You stood on the listening ring and heard the star was steady on its new note. Then you sang their hymn back with the new note in the gap, and the hall took it up.'],
+      ['marrow', 'The Choir set every hour, law and hymn by a pulsar that hadn\'t changed in nine thousand years. Forty days ago it sped up, all at once. A glitch. It was breaking their faith.'],
+      ['vask', 'You stood on the listening ring and heard that the star was steady on its new note. Then you sang their hymn back with the new note in the gap, and the hall picked it up.'],
     ],
     free: [
-      ['marrow', `The ${N.rival} offered a table of every glitch to come, for the hall and their word. You told them to keep their own time. They will listen for the next step and sing it.`],
-      ['lux', 'They said to ring for them if we ever need a people who are not afraid of the next note. I think they meant it.'],
+      ['marrow', `The ${N.rival} offered them a table of every glitch to come, in exchange for the hall and their word. You told them to keep their own time. They'll listen for the next step and sing it.`],
+      ['lux', 'They said to ring for them if we ever need a people who aren\'t afraid of the next note. I think they meant it.'],
     ],
     forecast: [
-      ['marrow', `The ${N.rival} offered a table of every glitch to come, for the hall and their word. You told them to take it. They will never be caught out again, and they have stopped listening.`],
-      ['lux', 'I would have chosen the same. I keep saying that. The hall belongs to somebody else now.'],
+      ['marrow', `The ${N.rival} offered them a table of every glitch to come, in exchange for the hall and their word. You told them to take it. They'll never be caught out again, and they've stopped listening.`],
+      ['lux', 'I\'d have chosen the same. I keep saying that. But the hall belongs to someone else now.'],
     ],
-    close: ['vask', 'For the log: the hymn is a different length than it was. I have both versions.'],
+    close: ['vask', 'For the log: the hymn\'s a different length now. I\'ve kept both versions.'],
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
     nextNone: 'NOTHING NEW IS CHARTED YET. THE NEXT CHAPTER IS STILL BEING WRITTEN.',

@@ -16,7 +16,7 @@ export const BREAKS = {
   where: {
     speaker: { name: 'The war', species: 'the offensive, and the hall', cityId: 'The light ship' },
     lines: [`THE OFFENSIVE INTO ${COL.toUpperCase()} SPACE GOES TODAY. IT IS WORKING. THE LIGHT SHIP IS WANTED AT ITS HEAD.`, `MARROW HAS GONE TO THE CHOIR HALL. SHE SAYS SOMETHING IS WRONG AT THE ${HOLE.toUpperCase()}. SHE CANNOT SAY WHAT.`],
-    eldestLines: [`THE OFFENSIVE INTO ${COL.toUpperCase()} SPACE GOES TODAY. IT IS WORKING. THE LIGHT SHIP IS WANTED AT ITS HEAD.`, `THE CHOIR'S ELDEST HAS CALLED FROM THE HALL. SHE SAYS SOMETHING IS WRONG AT THE ${HOLE.toUpperCase()}.`],
+    eldestLines: [`THE OFFENSIVE INTO ${COL.toUpperCase()} SPACE GOES TODAY. IT IS WORKING. THE LIGHT SHIP IS WANTED AT ITS HEAD.`, `THE CHOIR'S ELDEST HAS CALLED FROM THE HALL. HE SAYS SOMETHING IS WRONG AT THE ${HOLE.toUpperCase()}.`],
     prompt: 'WHERE WILL YOU BE?',
     front: 'AT THE HEAD OF THE OFFENSIVE',
     hall: `AT THE ${HOLE.toUpperCase()}, WITH HER`,
@@ -25,11 +25,11 @@ export const BREAKS = {
   front: {
     open: [
       [1, { by: null, text: `THE HEAD OF THE OFFENSIVE. ${COL.toUpperCase()} SPACE, LIT BY A PULSAR THEY TOOK.` }],
-      [6, { by: 'vask', text: 'It is working. Every count says so. I keep looking over my shoulder anyway.', other: { lux: 'We are winning. I do not trust how it feels.' }, solo: 'IT IS WORKING.' }],
+      [6, { by: 'vask', text: 'It\'s working. Every number says so. I keep looking over my shoulder anyway.', other: { lux: 'We\'re winning. I don\'t trust how it feels.' }, solo: 'IT IS WORKING.' }],
     ],
     won: [
       [1, { by: null, text: 'THE FRONT BREAKS. THE WAR TURNS, HERE, TODAY.' }],
-      [6, { by: null, text: `AND FAR AWAY, AT THE ${HOLE.toUpperCase()}, A GREY SHIP ARRIVES EXACTLY WHEN FORECAST.` }],
+      [6, { by: null, text: `AND FAR AWAY, AT THE ${HOLE.toUpperCase()}, A GREY REMNANT SHIP ARRIVES, EXACTLY WHEN FORECAST.` }],
       [12, { by: null, text: 'THE RING FREEZES OVER IN GLASS FROM THE RIM INWARD. THE BEAM SWEEPS THROUGH IT ONE LAST TIME. THEN ACROSS AN EMPTY RING.' }],
     ],
     last: {
@@ -47,28 +47,28 @@ export const BREAKS = {
       [13, { by: null, text: 'THE PULSAR\'S BEAM SWEEPS THROUGH IT ONE LAST TIME, AND THEN ACROSS AN EMPTY RING.' }],
       [19, { by: null, text: 'THE GLASS COMES IN THROUGH THE ROSE.' }],
     ],
-    seven: { by: null, text: 'HE FOUND HIS WAY HERE BY THE SEVENTH BAND. BY WHAT HE LEARNED FROM BREAKING ONE MAN IN A CELL.' },
+    seven: { by: null, text: 'HE FOUND THE WAY IN BY THE SEVENTH BAND: THE COLOUR YOU NAMED IN THRENN\'S CELL.' },
     death: ['Hold my hand. There. Now it is not quiet.', 'Tell Vask to count something for me. Anything. He will know what.'],
     eldestDeath: ['Hold on to the bells. Someone should. It cannot be me.'],
   },
   talk: {
-    marrow: [`Something is wrong at the ${HOLE}. I cannot say what. I can hear it.`],
-    lux: ['The offensive is working. I have never said that about anything and been right.'],
-    vask: ['The numbers are good. I have checked them twice. Check them again for me.'],
+    marrow: [`Something's wrong at the ${HOLE}. I can't say what. I can hear it.`],
+    lux: ['The offensive is working. I\'ve never said that about anything and been right.'],
+    vask: ['The numbers look good. I\'ve checked them twice. Check them again for me.'],
   },
   debrief: {
     title: `CHAPTER 8 — THE ${HOLE.toUpperCase()} BREAKS`,
     lines: {
-      open: ['vask', 'Plain words. I will say them. Somebody has to and it is going to be me.'],
+      open: ['vask', 'I\'ll say it. Somebody has to, and it\'s going to be me.'],
       body: [
-        ['lux', `The offensive worked. The war turned. And at the same moment the ${REM} reached the ${HOLE} with glass, and sealed its mouth. Those inside went silent. The faith of the Choir broke with it.`],
+        ['lux', `The offensive worked. The war turned. And at the same moment, the ${REM} reached the ${HOLE} with glass and sealed its mouth. Those inside went silent, and the Choir's faith broke with them.`],
       ],
-      marrow: ['vask', 'Marrow was in the choir hall. She is gone. She asked me to count something for her. I am counting everything. I will not stop.'],
-      eldest: ['vask', 'The Choir\'s eldest was in the hall. She is gone. The bells have stopped.'],
-      front: ['lux', 'He was at the head of the offensive. It won the war faster. He knows which he would trade.'],
-      hall: ['lux', 'He was there, at the end. She was not alone.'],
-      seven: ['lux', 'The envoy found the way by the seventh band. By what he learned in that cell.'],
-      close: ['vask', 'There is no wormhole now. There is a ring of glass, and a pulsar sweeping across nothing.'],
+      marrow: ['vask', 'Marrow was in the Choir hall. She\'s gone. She asked me to count something for her. I\'m counting everything. I won\'t stop.'],
+      eldest: ['vask', 'The Choir\'s eldest was in the hall. He\'s gone. The bells have stopped.'],
+      front: ['lux', 'You were at the head of the offensive. It turned the war. I know what you\'d trade it for.'],
+      hall: ['lux', 'You were there at the end. Nobody in that hall died alone.'],
+      seven: ['lux', 'The Remnant envoy found the way in by the seventh band. Your seventh band, from that cell.'],
+      close: ['vask', 'There\'s no wormhole anymore. Just a ring of glass, and a pulsar sweeping across nothing.'],
     },
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',

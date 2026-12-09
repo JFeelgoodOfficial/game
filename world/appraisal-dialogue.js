@@ -42,7 +42,7 @@ export const APPR = {
     `The figure is larger than the ${N.hub}. Not this ring. The port. The books do not have a column that wide; I had to rule one.`,
     'There have been eleven offers since noon. I am required to tell you that. I am not required to tell you who.',
   ],
-  valueCrew: { by: 'vask', text: 'They have put a number on three hundred and thirty peoples. I would like to see the working.', other: { marrow: 'They priced it. All of it. As if it were a thing you could carry out of a room.', lux: 'Bigger than the port. We are worth more than the port. Why does that feel like being followed?' }, solo: 'THE ARCHIVE HAS BEEN VALUED AT MORE THAN THE PORT ITSELF.' },
+  valueCrew: { by: 'vask', text: 'They\'ve put a price on three hundred and thirty peoples. I want to see how they got that number.', other: { marrow: 'They priced it. All of it. Like it\'s something you could carry out of a room.', lux: 'We\'re worth more than the port? The whole port? Why does that feel like being followed?' }, solo: 'THE ARCHIVE HAS BEEN VALUED AT MORE THAN THE PORT ITSELF.' },
   valueAgain: ['Eleven offers. Twelve now. I would keep someone aboard, if I were you. I am not, and you did not.'],
 
   // --- the alarm ---
@@ -54,27 +54,27 @@ export const APPR = {
       'SOMETHING HAS BEEN TAKEN. I CANNOT TELL WHAT. I AM NOT USED TO THINGS BEING MISSING.',
     ],
   },
-  alarmCrew: { by: 'vask', text: 'Then we count. Every room, every plinth. What is not there will tell us who.', other: { lux: 'We were ashore. All of us. They knew we would all be ashore.', marrow: 'Someone walked through all of that and took a piece. I want to see what they could not carry.' }, solo: 'SOMETHING IS MISSING FROM THE ARCHIVE. WALK THE ROOMS AND COUNT.' },
+  alarmCrew: { by: 'vask', text: 'Then we count. Every room, every plinth. Whatever\'s missing will tell us who took it.', other: { lux: 'We were all ashore. Every one of us. They knew we\'d all be ashore.', marrow: 'Someone walked through all of that and took a piece. I want to see what they couldn\'t carry.' }, solo: 'SOMETHING IS MISSING FROM THE ARCHIVE. WALK THE ROOMS AND COUNT.' },
 
   // --- the archive, walked ---
   enter: 'SIX ROOMS. FIVE PLINTHS IN EACH. FIND THE ONES THAT WERE TOUCHED.',
   // on walking into a room: all there, or one short
-  roomWhole: { by: 'vask', text: 'Five here. All five.', other: { marrow: 'Nothing has been moved in this one. It feels as it did.', lux: 'Five. Good. Five is good.' }, solo: 'FIVE PLINTHS. ALL FIVE AS THEY WERE.' },
-  roomShort: { by: 'vask', text: 'Five plinths. Four as I left them. One of these has been handled.', other: { marrow: 'Someone has been in here. One of these is not sitting right.', lux: 'One of them is wrong. One of them is definitely wrong.' }, solo: 'FIVE PLINTHS. ONE OF THEM HAS BEEN HANDLED.' },
+  roomWhole: { by: 'vask', text: 'Five here. All accounted for.', other: { marrow: 'Nothing\'s been moved in this one. It feels the way it did.', lux: 'Five. Good. Five is good.' }, solo: 'FIVE PLINTHS. ALL FIVE AS THEY WERE.' },
+  roomShort: { by: 'vask', text: 'Five plinths. Four are the way I left them. Somebody\'s handled this one.', other: { marrow: 'Someone\'s been in here. One of these isn\'t sitting right.', lux: 'One of them\'s wrong. One of them is definitely wrong.' }, solo: 'FIVE PLINTHS. ONE OF THEM HAS BEEN HANDLED.' },
   untouched: 'THIS ONE IS AS IT WAS.',
   // the three that were touched, in the order they are found: what each one says about who
   clues: [
-    { find: 'THE SEAL IS CUT. A CLEAN CUT, WITH A CABLE KNIFE.', line: { by: 'vask', text: 'A cable knife. Tender crew carry those. So does everyone who used to be tender crew.', other: { marrow: 'Cut by someone who cuts for a living.', lux: 'A work knife. Not a thief\'s tool. Somebody\'s actual job.' }, solo: 'CUT WITH A CABLE KNIFE: SOMEONE WHO HAS WORKED THE MINES.' } },
-    { find: 'A BERTH TAG ON THE FLOOR. THE NUMBER IS WORN: FOUR, AND SOMETHING.', line: { by: 'vask', text: 'A berth tag. Forty-something. Lower dock; the upper berths are all single figures and teens.', other: { marrow: 'They dropped where they sleep. Lower dock, by the number.', lux: 'A berth tag! They dropped their own address! Forty-what?' }, solo: 'A DROPPED BERTH TAG: FORTY-SOMETHING, ON THE LOWER DOCK.' } },
-    { find: 'THE COPY WAS TAKEN WITH A HAND RECORDER. IT HOLDS ONE WORLD\'S WORTH, NO MORE.', line: { by: 'vask', text: 'A hand recorder. One fragment each. Three plinths, three fragments. They took what two people could carry.', other: { marrow: 'They took copies. Small ones. They could not hold more than a piece each.', lux: 'They only took three. They could have taken thirty. Why only three?' }, solo: 'A HAND RECORDER: ONE FRAGMENT AT A TIME. THREE ARE GONE.' } },
+    { find: 'THE SEAL IS CUT. A CLEAN CUT, WITH A CABLE KNIFE.', line: { by: 'vask', text: 'A cable knife. Tender crews carry these. So does anyone who used to work a tender.', other: { marrow: 'Cut by someone who cuts for a living.', lux: 'That\'s a work knife, not a thief\'s tool. This is somebody\'s actual job.' }, solo: 'CUT WITH A CABLE KNIFE: SOMEONE WHO HAS WORKED THE MINES.' } },
+    { find: 'A BERTH TAG ON THE FLOOR. THE NUMBER IS WORN: FOUR, AND SOMETHING.', line: { by: 'vask', text: 'A berth tag. Forties. That\'s the lower dock. Upper berths only go up to the teens.', other: { marrow: 'They dropped it where they sleep. Lower dock, going by the number.', lux: 'A berth tag! They dropped their own address! Forty-what?' }, solo: 'A DROPPED BERTH TAG: FORTY-SOMETHING, ON THE LOWER DOCK.' } },
+    { find: 'THE COPY WAS TAKEN WITH A HAND RECORDER. IT HOLDS ONE WORLD\'S WORTH, NO MORE.', line: { by: 'vask', text: 'A hand recorder. One fragment per recorder. Three plinths, three fragments. That\'s what two people can carry.', other: { marrow: 'They took copies. Small ones. Each of them could only hold a piece.', lux: 'They only took three. They could\'ve taken thirty. Why only three?' }, solo: 'A HAND RECORDER: ONE FRAGMENT AT A TIME. THREE ARE GONE.' } },
   ],
-  tracked: { by: 'vask', text: 'Three fragments. Two people. A cutter small enough for a forty-berth. There is one on the lower dock: berth forty.', other: { marrow: 'Two of them, in a small boat, on the lower dock. I can see them from here.', lux: 'Lower dock. Berth forty. I know exactly the sort of boat. Let us go and get our things.' }, solo: 'THREE FRAGMENTS, TWO THIEVES, A SMALL CUTTER. LOWER DOCK, BERTH FORTY.' },
+  tracked: { by: 'vask', text: 'Three fragments, two people, and a cutter small enough to fit a forty berth. There\'s one on the lower dock. Berth forty.', other: { marrow: 'Two of them, in a small boat, on the lower dock. I can almost see them from here.', lux: 'Lower dock, berth forty. I know exactly what kind of boat that is. Let\'s go get our things.' }, solo: 'THREE FRAGMENTS, TWO THIEVES, A SMALL CUTTER. LOWER DOCK, BERTH FORTY.' },
 
   // --- the thieves' hold ---
   hold: [
     [1.5, { by: null, text: 'BERTH FORTY. THE WARDENS GOT HERE FIRST.' }],
-    [7, { by: 'vask', text: 'One. Two. Three. All three fragments, still in the recorders. Nothing was sold.', other: { marrow: 'They are all here. They had not even unpacked them.', lux: 'Ours. Ours. Ours. All three. Oh, thank everything.' }, solo: 'ALL THREE FRAGMENTS ARE HERE, STILL IN THE RECORDERS.' }],
-    [14, { by: 'marrow', text: 'There is something else in here. It is older than the boat.', other: { vask: 'One item not on any count of ours. A case. Sealed.', lux: 'What is that? That is not ours. Why is that in with our things?' }, solo: 'THERE IS A SEALED CASE IN WITH THEM. IT IS NOT YOURS.' }],
+    [7, { by: 'vask', text: 'One. Two. Three. All three fragments, still in the recorders. Nothing\'s been sold.', other: { marrow: 'They\'re all here. They hadn\'t even unpacked them.', lux: 'Ours. Ours. Ours. All three. Oh, thank everything.' }, solo: 'ALL THREE FRAGMENTS ARE HERE, STILL IN THE RECORDERS.' }],
+    [14, { by: 'marrow', text: 'There\'s something else in here. It\'s older than the boat.', other: { vask: 'One item that isn\'t on any of our lists. A case. Sealed.', lux: 'What is that? That isn\'t ours. Why is it in with our things?' }, solo: 'THERE IS A SEALED CASE IN WITH THEM. IT IS NOT YOURS.' }],
   ],
   // the sealed forecast: {crew} is whoever is aboard, by name; {n} how many
   sealed: {
@@ -90,7 +90,7 @@ export const APPR = {
     crewSome: 'ABOARD: {crew}. BY THOSE NAMES.',
     crewNone: 'ITS PILOT WILL COME ALONE. THE THREE WHO SAILED WITH HIM WILL NOT BE ABOARD.',
   },
-  sealedCrew: { by: 'marrow', text: 'Four hundred years. Before any of us were born. Before our worlds had the names it uses.', other: { vask: 'Four centuries old. It has the berth number right.', lux: 'It has my name in it. It has my NAME in it. I want to leave.' }, solo: 'SEALED FOUR HUNDRED YEARS AGO. IT HAS THE BERTH NUMBER RIGHT.' },
+  sealedCrew: { by: 'marrow', text: 'Four hundred years old. Older than any of us. Older than the names our worlds go by now.', other: { vask: 'Four centuries old, and it has the berth number right.', lux: 'It has my name in it. It has my NAME in it. I want to leave.' }, solo: 'SEALED FOUR HUNDRED YEARS AGO. IT HAS THE BERTH NUMBER RIGHT.' },
 
   // --- the two who did it ---
   thieves: [
@@ -106,23 +106,23 @@ export const APPR = {
   held: ['The warden takes them up. Debtors\' deck, outer ring, until it is paid.'],
   freed: ['...You mean it. We will not forget which ship. Nobody down here will.'],
   judgeCrew: {
-    hold: { by: 'vask', text: 'They took what was not theirs. The outer ring holds debtors. It is the rule here.', other: { lux: 'They robbed us. They did. ...The outer ring is cold, they say.', marrow: 'They will be on the outer ring a long time. I wanted you to know I had thought of that.' }, solo: null },
-    free: { by: 'vask', text: 'They were paid in a debt they could not carry. I count that against the buyer, not them.', other: { lux: 'You let them go! They robbed us! ...They looked so tired.', marrow: 'They did not know what they were holding. Now they know who let them walk.' }, solo: null },
+    hold: { by: 'vask', text: 'They took what wasn\'t theirs. Here, that means the outer ring with the debtors. That\'s the rule.', other: { lux: 'They robbed us. They did. ...They say the outer ring is cold.', marrow: 'They\'ll be on the outer ring a long time. I want you to know I thought about that.' }, solo: null },
+    free: { by: 'vask', text: 'Someone paid them with a debt they couldn\'t carry. I hold that against the buyer, not them.', other: { lux: 'You let them go! They robbed us! ...They did look so tired.', marrow: 'They didn\'t know what they were holding. Now they know who let them walk.' }, solo: null },
   },
   thiefAgain: ['We did not know. That is all there is of it.'],
 
   debrief: {
     title: 'CHAPTER 5 — APPRAISAL',
-    open: ['vask', 'Count it back, in plain words.'],
+    open: ['vask', 'Let\'s go over it, start to finish.'],
     body: [
-      ['vask', 'The port valued the archive above the port itself. While we were all ashore, two people from the lower dock went aboard and copied three fragments.'],
-      ['marrow', 'We found which ones by walking the rooms and seeing what had been handled. A cable knife, a berth tag, a hand recorder. It led to berth forty.'],
-      ['lux', `And in with our things was a forecast from the ${N.rival}. Sealed four hundred years ago. It had the ship, the berth and the theft. It had our names.`],
-      ['marrow', 'It did not have the pilot. Everything round him, and not him.'],
+      ['vask', 'The port valued our archive above the port itself. While we were all ashore, two people from the lower dock came aboard and copied three fragments.'],
+      ['marrow', 'We worked out which ones by walking the rooms and seeing what had been touched. A cable knife, a berth tag, a hand recorder. They led us to berth forty.'],
+      ['lux', `And in with our things was a forecast from the ${N.rival}, sealed four hundred years ago. It knew about the ship, the berth and the theft. It had our names.`],
+      ['marrow', 'It didn\'t have the pilot. Everything around him, and not him.'],
     ],
-    held: ['vask', 'You handed the two of them to the dockmaster. They are on the debtors\' deck of the outer ring.'],
-    freed: ['vask', 'You let the two of them go. The lower dock knows which ship did that.'],
-    close: ['lux', 'Somebody saw us coming before there was an us. I would like to go somewhere they have not thought of.'],
+    held: ['vask', 'You handed the two of them over to the dockmaster. They\'re on the debtors\' deck of the outer ring now.'],
+    freed: ['vask', 'You let them both go. The lower dock knows which ship did that.'],
+    close: ['lux', 'Somebody saw us coming before there even was an us. I\'d like to go somewhere they haven\'t thought of.'],
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
     nextNone: 'NOTHING NEW IS CHARTED YET. THE NEXT CHAPTER IS STILL BEING WRITTEN.',

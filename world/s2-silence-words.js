@@ -23,7 +23,7 @@ export const SILENCE = {
     battle: 'FIRE ON WHAT THE SWEEP SHOWS',
     broken: 'CROWNS BROKEN  ',
     sweeps: 'SWEEPS         ',
-    glass: 'INSIDE THE GLASS. WALK HIS MEMORIES',
+    glass: 'INSIDE THE CROWN. WALK YOUR OWN MEMORIES',
     known: 'KNOWN  ',
     imagine: 'SOMETHING IT CANNOT IMAGINE',
     count: 'VASK COUNTS ',
@@ -32,32 +32,32 @@ export const SILENCE = {
   marks: { memory: 'A MEMORY', middle: 'THE MIDDLE' },
   // the bridge, as she comes into the Choir's system
   bridgeOpen: [
-    [1, { by: 'lux', text: `There is the ${N.hub} fleet. Every ship it has, at the Choir. They came because we asked them to.`, other: { vask: 'Forty hulls at the Choir. Every one the port could put up. I counted them out of berth.', marrow: 'The whole fleet, at the Choir. I can hear the bells from here.' }, solo: null }],
-    [7, { by: 'lux', text: 'And there is the crown. Coming through them. It knows where every one of them will be.', other: { vask: 'And the crown. Steady, slow. It does not have to hurry. It knows the count.', marrow: 'And the crown. It is singing the fleet\'s own song back at it.' }, solo: null }],
+    [1, { by: 'lux', text: `There's the ${N.hub} fleet. Every ship it has, at the Choir. They came because we asked them to.`, other: { vask: 'Forty hulls at the Choir. Every one the port could spare. I counted them out of berth.', marrow: 'The whole fleet, at the Choir. I can hear the bells from here.' }, solo: null }],
+    [7, { by: 'lux', text: 'And there\'s the crown, coming through them. It has the pilot\'s mind. It knows what every one of those ships is going to do.', other: { vask: 'And the crown. Slow. It doesn\'t need to hurry. It has his memory of every ship in that fleet.', marrow: 'And the crown. It\'s singing the fleet\'s own song back at it.' }, solo: null }],
   ],
   battle: {
     open: [
       [1, { by: null, text: 'NO STAR HERE LIGHTS ANYTHING. ONLY THE PULSAR\'S BEAM, ONCE A SWEEP.' }],
-      [6, { by: 'lux', text: 'Every sweep, look. Fire on what it shows you. Between sweeps, we are all blind together.', other: { vask: 'Each sweep, a count. Fire on what it shows. Between, we wait.', marrow: 'Each sweep, look. Between sweeps, listen.' }, solo: null }],
+      [6, { by: 'lux', text: 'Every sweep, look. Fire at whatever it shows you. Between sweeps, we\'re all blind together.', other: { vask: 'Each sweep, take a count. Fire at what it shows. In between, we wait.', marrow: 'Each sweep, look. Between sweeps, listen.' }, solo: null }],
     ],
-    hit: ['A CROWN BREAKS. ITS COLOUR GOES OUT INTO THE DARK.', 'ANOTHER.', 'THE FLEET IS STILL FALLING. EVERY MOVE IT MAKES, HE MADE FIRST.'],
+    hit: ['A CROWN BREAKS. ITS COLOUR GOES OUT INTO THE DARK.', 'ANOTHER.', 'THE FLEET IS STILL LOSING. THE CROWN IS USING THE PILOT\'S MIND, AND IT KNOWS EVERY MOVE BEFORE IT IS MADE.'],
     miss: 'NOTHING LIT THERE. WAIT FOR THE SWEEP.',
     // what is seen between sweeps
     sweep: [
-      { by: 'vask', text: 'Six hulls gone in that dark. The crown went where they would be before they were there.', other: { lux: 'They are losing ships between the sweeps. The crown sees in the dark. He sees in the dark.', marrow: 'Six gone. It knew. He knew.' }, solo: 'SIX HULLS GONE IN THE DARK.' },
-      { by: 'lux', text: 'That is his move. I have seen him fly it. That is his move, against us.', other: { vask: 'That is the pilot\'s line. I know it. He is flying their fleet.', marrow: 'That is how he moves. I would know it anywhere.' }, solo: 'THE CROWN FLIES THE WAY HE FLIES.' },
+      { by: 'vask', text: 'Six hulls gone in that dark. The crown went where they\'d be before they got there.', other: { lux: 'They\'re losing ships between the sweeps. The crown can see in the dark. He can see in the dark.', marrow: 'Six gone. It knew. He knew.' }, solo: 'SIX HULLS GONE IN THE DARK.' },
+      { by: 'lux', text: 'That\'s his move. I\'ve seen him fly it. That\'s his move, and he\'s using it against us.', other: { vask: 'That\'s the pilot\'s flying. I know it. He\'s flying their fleet.', marrow: 'That\'s how he moves. I\'d know it anywhere.' }, solo: 'THE CROWN FLIES THE WAY THE PILOT FLIES.' },
     ],
   },
   fall: {
     ione: [
       [1, { by: null, text: 'THE CHOIR HALL, BELOW. ITS ROSE GOES DARK.' }],
-      [6, { by: null, text: `${N.envoy.toUpperCase()} WAS ON ITS STEPS, SENDING PEOPLE DOWN TO THE CELLARS.` }],
-      [12, { by: 'lux', text: 'She is still on the channel. She is still talking.', other: { vask: 'She is on the channel. Listen.', marrow: 'She is singing them down the stairs. Listen.' }, solo: 'SHE IS STILL ON THE CHANNEL.' }],
+      [6, { by: null, text: `${N.envoy.toUpperCase()}, THE FOREGONE ENVOY WHO STAYED WITH US, WAS ON ITS STEPS, SENDING PEOPLE DOWN TO THE CELLARS.` }],
+      [12, { by: 'lux', text: 'She\'s still on the channel. She\'s still talking.', other: { vask: 'She\'s on the channel. Listen.', marrow: 'She\'s singing them down the stairs. Listen.' }, solo: 'SHE IS STILL ON THE CHANNEL.' }],
     ],
     dockmaster: [
       [1, { by: null, text: 'THE CHOIR HALL, BELOW. ITS ROSE GOES DARK.' }],
-      [6, { by: null, text: `THE ${HUB}'S DOCKMASTER WAS THERE WITH THE LAST OF THE TENDERS, LOADING PEOPLE OUT.` }],
-      [12, { by: 'vask', text: 'Varn is still on the channel.', other: { lux: 'Varn is still on the channel. Of course.', marrow: 'Listen. Varn is still talking.' }, solo: 'THE DOCKMASTER IS STILL ON THE CHANNEL.' }],
+      [6, { by: null, text: `DOCKMASTER VARN WAS THERE WITH THE LAST OF THE ${HUB}'S TENDERS, LOADING PEOPLE OUT.` }],
+      [12, { by: 'vask', text: 'Varn\'s still on the channel.', other: { lux: 'Varn\'s still on the channel. Of course she is.', marrow: 'Listen. Varn\'s still talking.' }, solo: 'THE DOCKMASTER IS STILL ON THE CHANNEL.' }],
     ],
     lastIone: {
       speaker: { name: N.envoy, species: `envoy, who stayed`, cityId: 'The Choir Hall' },
@@ -74,15 +74,15 @@ export const SILENCE = {
       lines: [
         'Tender nine, full and away. That is the last of them I can load. Good price, too: nothing.',
         'The crown came round the rose like it knew the place. It does. He does.',
-        'Tell the boy the market was the best thing I taught anyone. Tell him the second best was when to stop haggling.',
+        'Tell the pilot the market was the best thing I taught anyone. Tell him the second best was when to stop haggling.',
       ],
     },
   },
   // inside the glass: his own memories, held, and the collective in all of them
   glass: {
     open: [
-      [1, { by: null, text: `INSIDE THE CROWN. THE ${COL} ARE USING WHAT HE KNOWS. HE CAN WALK WHAT THEY ARE USING.` }],
-      [7, { by: null, text: 'SOMEWHERE IN HIM IS ONE THING THEY CANNOT IMAGINE. THEY HAVE NOT FOUND IT. NEITHER HAS HE.' }],
+      [1, { by: null, text: `INSIDE THE CROWN. THE ${COL} ARE FLYING WITH YOUR MEMORIES. YOU CAN WALK THROUGH THEM TOO.` }],
+      [7, { by: null, text: 'THEY HAVE EVERYTHING YOU REMEMBER. WHAT THEY CANNOT HAVE IS SOMETHING YOU HAVE NOT THOUGHT OF YET.' }],
     ],
     voice: { name: `The ${N2.collective}`, species: 'all of them, at once', cityId: 'The glass crown' },
     rooms: [
@@ -96,7 +96,7 @@ export const SILENCE = {
     imagine: {
       start: 'IMAGINE A DOOR THAT IS NOT IN ANY OF THEM. KEEP IMAGINING IT. E, AGAIN AND AGAIN.',
       drain: 'THE GLASS IS IMAGINING IT AWAY AS FAST AS YOU MAKE IT.',
-      count: { by: 'vask', text: 'I can see his colour in the glass. It is doing something theirs is not. I am counting. Ten.', other: { lux: 'His colour is changing. Whatever he is doing, it is new. Count it, someone.', marrow: 'He is singing something they do not know. I can hear it.' }, solo: 'HIS COLOUR IN THE GLASS IS CHANGING.' },
+      count: { by: 'vask', text: 'His colour in the glass is doing something theirs isn\'t. I\'m counting it. Ten.', other: { lux: 'His colour\'s changing. Whatever he\'s doing, it\'s new. Somebody count it.', marrow: 'He\'s singing something they don\'t know. I can hear it.' }, solo: 'YOUR COLOUR IN THE GLASS IS CHANGING.' },
       done: [
         [1, { by: null, text: 'A DOOR. IN THE GLASS. OUT OF NOTHING THEY HAD.' }],
         [6, { by: null, text: 'THE CROWN DOES NOT KNOW WHAT IT IS LOOKING AT. FOR ONE SWEEP IT IS BLIND.' }],
@@ -108,9 +108,9 @@ export const SILENCE = {
     speaker: { name: 'The forward cells', species: 'armed', cityId: 'The prow' },
     lines: [
       'THE CROWN HAS STOPPED. FOR ONE SWEEP IT IS BLIND. THE CELLS HAVE IT.',
-      'HE IS ABOARD IT. THE GLASS AROUND HIM IS A DIFFERENT COLOUR FROM THE REST.',
+      'THE PILOT IS INSIDE IT. THE GLASS AROUND HIM IS A DIFFERENT COLOUR FROM THE REST.',
     ],
-    crew: { by: 'lux', text: 'If I fire, the crown breaks, and maybe he falls out of it, and maybe he does not. If I go over there, I can bring him back by the hand. Or not come back.', other: { vask: 'Fire and hope he falls clear. Or cross and carry him. I have the numbers on both. Neither is good.', marrow: 'Fire, and trust the glass to let him go. Or cross, and ask it to.' }, solo: null },
+    crew: { by: 'lux', text: 'If I fire, the crown breaks, and maybe he falls out of it, and maybe he doesn\'t. If I go over there, I can bring him back by the hand. Or not come back at all.', other: { vask: 'Fire and hope he falls clear. Or cross over and carry him out. I\'ve run the numbers on both. Neither is good.', marrow: 'Fire, and trust the glass to let him go. Or cross over, and ask it to.' }, solo: null },
     prompt: 'THE TRIGGER',
     fire: 'FIRE ON THE CROWN',
     board: 'GO ACROSS FOR HIM',
@@ -118,38 +118,38 @@ export const SILENCE = {
   fired: [
     [1, { by: 'lux', text: 'Fire.', other: { vask: 'Fire.', marrow: 'Fire.' }, solo: null }],
     [4, { by: null, text: 'THE CELLS EMPTY INTO THE CROWN. EVERY SHARD OF IT CRACKS AT ONCE.' }],
-    [10, { by: null, text: 'SOMETHING FALLS OUT OF IT, TUMBLING, AND THE BAY\'S DOORS ARE OPEN TO CATCH IT.' }],
-    [16, { by: 'lux', text: 'He is breathing. He is in the bay and he is breathing.', other: { vask: 'Pulse. In the bay. One of one.', marrow: 'He is here. He is humming. He is here.' }, solo: null }],
+    [10, { by: null, text: 'SOMETHING FALLS OUT OF IT, TUMBLING. IT IS THE PILOT. THE BAY DOORS ARE OPEN TO CATCH HIM.' }],
+    [16, { by: 'lux', text: 'He\'s breathing. He\'s in the bay and he\'s breathing.', other: { vask: 'Pulse. In the bay. One of one.', marrow: 'He\'s here. He\'s humming. He\'s here.' }, solo: null }],
   ],
   boarded: [
-    [1, { by: 'lux', text: 'Keep the cells on it. If I am not back in one sweep, fire anyway.', other: { vask: 'One sweep. Then fire, whatever I am doing.', marrow: 'One sweep. Then do what you have to.' }, solo: null }],
+    [1, { by: 'lux', text: 'Keep the cells on it. If I\'m not back in one sweep, fire anyway.', other: { vask: 'One sweep. Then fire, whatever I\'m doing.', marrow: 'One sweep. Then do what you have to.' }, solo: null }],
     [5, { by: null, text: 'ACROSS THE DARK BETWEEN SWEEPS, ON A LINE, TO A CROWN THAT CANNOT SEE.' }],
-    [11, { by: null, text: 'THE GLASS AROUND HIM OPENS WHEN SHE TAKES HIS HAND. IT DOES NOT KNOW HOW TO HOLD ON TO SOMETHING THAT IS HOLDING BACK.' }],
-    [17, { by: 'lux', text: 'I have him. I have him. Open the bay.', other: { vask: 'I have him. Bring us in.', marrow: 'I have him. He is warm. Open the bay.' }, solo: null }],
+    [11, { by: null, text: 'THE GLASS OPENS WHEN A HAND TAKES THE PILOT\'S. IT DOES NOT KNOW HOW TO HOLD ON TO SOMEONE WHO IS BEING HELD.' }],
+    [17, { by: 'lux', text: 'I\'ve got him. I\'ve got him. Open the bay.', other: { vask: 'I\'ve got him. Bring us in.', marrow: 'I\'ve got him. He\'s warm. Open the bay.' }, solo: null }],
   ],
   alone: [
     [1, { by: null, text: 'NOBODY ON THE LIGHT SHIP IS LEFT TO FIRE, OR TO CROSS.' }],
-    [6, { by: null, text: 'THE DOOR HE IMAGINED IS STILL THERE. HE WALKS THROUGH IT, AND FALLS, AND THE SHIP CATCHES HIM BECAUSE IT GOES WHERE HE IMAGINES.' }],
+    [6, { by: null, text: 'THE DOOR YOU IMAGINED IS STILL THERE. YOU WALK THROUGH IT AND FALL, AND THE SHIP CATCHES YOU, BECAUSE IT GOES WHERE YOU IMAGINE.' }],
   ],
   after: { by: null, text: 'A SHARD OF GLASS HAS GROWN FROM THE FREIGHTER\'S PILOT SEAT. IT DOES NOT COME OUT.' },
   talk: {
-    marrow: ['The bells at the Choir are still ringing. They do not know yet.'],
-    lux: ['I have the bridge. I keep saying it so I will believe it.'],
-    vask: ['Forty hulls. One crown. I have done this count four times and it comes out the same.'],
+    marrow: ['The bells at the Choir are still ringing. They don\'t know yet.'],
+    lux: ['I have the bridge. I keep saying it so I\'ll believe it.'],
+    vask: ['Forty hulls. One crown. I\'ve run this four times and it comes out the same.'],
   },
   debrief: {
     title: 'CHAPTER 2 — THE SILENCE AT THE CHOIR',
     lines: {
-      open: ['vask', 'Plain words. He is back. He is listening. So: plain words.'],
+      open: ['vask', 'You\'re back, and you\'re listening. So here\'s what happened.'],
       body: [
-        ['lux', `The ${N.hub} fleet met the crown at the Choir. It knew every move the fleet would make, because he knew. The fleet is gone. The Choir fell.`],
+        ['lux', `The ${N.hub} fleet met the crown at the Choir. The crown knew every move the fleet would make, because you knew them. The fleet's gone. The Choir fell.`],
       ],
-      ione: ['marrow', `${N.envoy} was on the hall's steps, sending people down to the cellars. She did not come up. She said to tell you it was not you.`],
-      dockmaster: ['vask', 'Varn was loading the last tender, and did not get on it. The message was for you: know when to stop haggling.'],
-      fire: ['lux', 'I fired on the crown with you in it. It broke. You fell out of it and the bay caught you. I would do it again and I hope I never have to.'],
-      board: ['lux', 'I went across for you, in the dark between sweeps. The glass let go when I took your hand. It did not know how to hold on to someone being held.'],
-      alone: ['vask', 'There was nobody left aboard to fire or to cross. You came out by a door you made up. The ship caught you.'],
-      close: ['marrow', 'There is a shard in the freighter\'s pilot seat now. It grew there while you were gone. It will not come out. I think it is meant to remind someone of something.'],
+      ione: ['marrow', `${N.envoy} was on the hall steps, sending people down to the cellars. She never came back up. She said to tell you it wasn't you.`],
+      dockmaster: ['vask', 'Varn was loading the last tender, and didn\'t get on it. The message was for you: know when to stop haggling.'],
+      fire: ['lux', 'I fired on the crown with you inside it. It broke. You fell out and the bay caught you. I\'d do it again, and I hope I never have to.'],
+      board: ['lux', 'I went across for you, in the dark between sweeps. The glass let go when I took your hand. It didn\'t know how to hold on to someone who was being held.'],
+      alone: ['vask', 'There was nobody left aboard to fire or to cross. You came out through a door you imagined. The ship caught you.'],
+      close: ['marrow', 'There\'s a shard in the freighter\'s pilot seat now. It grew there while you were gone and it won\'t come out. I think it\'s meant to remind someone of something.'],
     },
     complete: 'COMPLETE',
     nextCourse: 'SET A NEW COURSE FROM THE CHART AT THE HELM.',
