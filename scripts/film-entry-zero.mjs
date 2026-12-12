@@ -422,6 +422,8 @@ const SEGMENTS = {
 const ORDER = ['arrival', 'city', 'centre', 'ground', 'era', 'launch'];
 
 // --- assembly: the frames in order, the HUD as subtitles, the song ---
+const MUTE = { launch: 4.5 }; // s of a segment's HUD line to drop at its start
+const DIP = { launch: true }; // a white dip where the segment's cine bars come on
 function assemble() {
   const all = path.join(FILM, 'frames');
   fs.rmSync(all, { recursive: true, force: true });
@@ -432,6 +434,17 @@ function assemble() {
     const dir = path.join(FILM, `seg-${name}`);
     if (!fs.existsSync(path.join(dir, 'hud.json'))) throw new Error(`segment ${name} has not been shot`);
     const h = JSON.parse(fs.readFileSync(path.join(dir, 'hud.json'), 'utf8'));
+    // the launch is shot from the era city, whose last line is still up when the
+    // segment starts: mute it; and the door's white is cut past by the hard cut
+    // to the bridge, so a dip is put back where the cine bars come on
+    if (MUTE[name]) for (let i = 0; i < Math.min(h.length, MUTE[name] * FPS); i++) { h[i].line = null; h[i].who = null; }
+    if (DIP[name]) {
+      const k = h.findIndex((x) => x.cine);
+      if (k > 0) for (let i = 0; i < h.length; i++) {
+        const d = (i - k) / FPS, w = d < 0 ? 1 + d / 0.35 : 1 - d / 0.6;
+        if (w > 0) h[i].white = Math.max(h[i].white, w);
+      }
+    }
     for (let i = 0; i < h.length; i++) {
       fs.symlinkSync(path.join(dir, `${String(i).padStart(6, '0')}.jpg`), path.join(all, `${String(n++).padStart(6, '0')}.jpg`));
       hud.push(h[i]);
