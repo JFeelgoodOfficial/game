@@ -1,0 +1,436 @@
+#!/usr/bin/env node
+// A film of Entry Zero's end (GDD 5.7.5), shot from the game itself.
+//
+//   node scripts/film-entry-zero.mjs <segment>     shoot one segment's frames
+//   node scripts/film-entry-zero.mjs assemble      cut them together with the song
+//   node scripts/film-entry-zero.mjs all           every segment in turn, then assemble
+//
+// Needs the dev server on http://localhost:5173 (npm run dev), the pre-installed
+// Playwright chromium, and ffmpeg. Under SwiftShader a frame takes about a
+// second at 1280x720, so the whole film (24 fps, 3:38) is an hour or so.
+//
+// How it works: the page's performance.now and requestAnimationFrame are
+// replaced before the game loads, so the game's frame loop runs only when
+// __film.tick(dt) is called, exactly one frame at a time. Each film frame is
+// one tick and one read of the canvas in the same task (the canvas keeps no
+// drawing buffer, as src/capture.js says). The chapter HUD is DOM, so the
+// line, the clocks, the bars and the white are read with each frame and put
+// back as subtitles (ASS) at assembly: the words are the game's own, timed as
+// it said them.
+//
+// Segments, in order (film seconds):
+//   centre    0–30     the fall to the first world, the lamp band by band, then every band
+//   ground   30–147    the cavern, the three relics, the hologram, back up the tether
+//   emerge  147–170    the emergence into rain, a million years on
+//   city    170–186    the City of Light now, and what the light ship made
+//   launch  186–218    the light ship out from the megaworld and into the hole
+//
+// Output: film/entry-zero-jagged-dreamer.mp4 (film/ is ignored by git).
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const FILM = path.join(ROOT, 'film');
+const SONG = path.join(ROOT, 'music', 'wave-collector-jagged-dreamer.mp3');
+const FPS = +(process.env.FILM_FPS || 24), W = 1280, H = 720; // (FILM_FPS=2 for a quick dry run)
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function playwright() {
+  for (const p of ['playwright', '/opt/node-tools/node_modules/playwright/index.js']) {
+    try {
+      const m = await import(p);
+      return m.chromium || m.default.chromium;
+    } catch {}
+  }
+  throw new Error('playwright is not installed');
+}
+
+// --- the game, with a clock the script owns ---
+async function openGame(seed) {
+  const chromium = await playwright();
+  const browser = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--use-gl=angle', '--use-angle=swiftshader', '--no-sandbox'] });
+  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  page.setDefaultTimeout(300000);
+  page.on('pageerror', (e) => console.log('  page error:', e.message));
+  await page.addInitScript(() => {
+    const realNow = performance.now.bind(performance), realRaf = window.requestAnimationFrame.bind(window);
+    let manual = false, now = 0, queue = [];
+    performance.now = () => (manual ? now : realNow());
+    window.requestAnimationFrame = (cb) => {
+      if (!manual) return realRaf((t) => (manual ? queue.push(cb) : cb(t)));
+      queue.push(cb);
+      return queue.length;
+    };
+    window.__film = {
+      start() { now = realNow(); manual = true; },
+      // true on the one frame nearest `b` seconds (frame i at fps)
+      cue: (i, b, fps) => i === Math.round(b * fps),
+      tick(dt) {
+        now += dt * 1000;
+        const q = queue;
+        queue = [];
+        for (const cb of q) cb(now);
+      },
+    };
+  });
+  await page.addInitScript((seed) => {
+    for (const [k, v] of Object.entries(seed)) localStorage[k] = typeof v === 'string' ? v : JSON.stringify(v);
+  }, seed);
+  await page.goto('http://localhost:5173/');
+  await page.waitForFunction(() => window.__debug && window.__debug.walk !== undefined && window.__debug.walkSite !== undefined);
+  const t0 = Date.now();
+  const until = async (fn, label, arg, tries = 600) => {
+    for (let i = 0; i < tries; i++) {
+      const v = await page.evaluate(fn, arg);
+      if (v) {
+        console.log(`  ${label} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+        return v;
+      }
+      await sleep(500);
+    }
+    throw new Error('timed out waiting for ' + label);
+  };
+  return { browser, page, until };
+}
+
+// a save on the far side, at a stage of Entry Zero
+const seed = (stage, ez, ch = {}) => ({
+  'nova7.coach': '6',
+  'sf-walk-view': 'tp',
+  'fgsf.journal': { codex: [], outcomes: [], quests: { tenretni: 'ship' } },
+  'fgsf.inventory': { upgrades: ['patio', 'holodeck'] },
+  'fgsf.tenretni': { city: [0.956, 0.174, -0.236], bore: [-0.18, -0.17, -0.97], rotY: 0.046, at: 'terra', end: 'far', eaten: ['wyattmattoe', 'neptunia'], size: 2.25, ch: { stage, epilogue: true, ez, ...ch } },
+});
+const EZ = { log: 63, frags: 7, stay: 'vask', node: 5, clock: 600 };
+
+// into the City of Light on foot, from a cold start (the verify skill's route)
+async function intoCity(page, until) {
+  await page.evaluate(() => {
+    __debug.quality.set('medium');
+    __debug.hideCockpit = true;
+    __debug.launch();
+  });
+  await until(() => !!(__debug.tenretni.chapter && __debug.tenretni.chapter()), 'the chapter');
+  await until(() => __debug.farLanding.dock(), 'the dock');
+  await until(() => __debug.farLanding.stepOut(), 'stepping out');
+  await until(() => __debug.farLanding.door('city'), 'the city door');
+  await until(() => __debug.tenretni.far() && __debug.tenretni.far().state().inCity, 'the city');
+}
+// through a door of the chapter's, and wait for the place
+async function through(page, until, door, there) {
+  await until((d) => __debug.farLanding.door(d), `the ${door} door`, door);
+  await until(there, `arriving through ${door}`);
+}
+
+// --- shooting ---
+class Shoot {
+  constructor(name) {
+    this.dir = path.join(FILM, `seg-${name}`);
+    fs.rmSync(this.dir, { recursive: true, force: true });
+    fs.mkdirSync(this.dir, { recursive: true });
+    this.n = 0;
+    this.hud = [];
+    this.t0 = Date.now();
+  }
+  // record `seconds` of the game; `each(i, t)` runs in the page before frame i (optional)
+  async run(page, seconds, each) {
+    const frames = Math.round(seconds * FPS);
+    for (let i = 0; i < frames; i++) {
+      const t = i / FPS;
+      if (each) await page.evaluate(each, { i, t, fps: FPS });
+      const r = await page.evaluate((dt) => {
+        __film.tick(dt);
+        const hud = document.querySelector('#chHud');
+        const q = (s) => hud && hud.querySelector(s);
+        const line = q('.line.show'), who = line && line.querySelector('.who');
+        return {
+          img: __debug.renderer.domElement.toDataURL('image/jpeg', 0.9),
+          line: line ? line.textContent : null,
+          who: who ? who.textContent : null,
+          clocks: q('.clocks.show') ? q('.clocks.show').textContent : null,
+          panel: q('.panel.show') ? q('.panel.show').textContent : null,
+          white: q('.white') ? +q('.white').style.opacity || 0 : 0,
+          cine: !!(hud && hud.classList.contains('on')),
+        };
+      }, 1 / FPS);
+      fs.writeFileSync(path.join(this.dir, `${String(this.n).padStart(6, '0')}.jpg`), Buffer.from(r.img.slice(r.img.indexOf(',') + 1), 'base64'));
+      delete r.img;
+      this.hud.push(r);
+      this.n++;
+      if (this.n % 120 === 0) console.log(`  ${this.n} frames, ${((Date.now() - this.t0) / 1000 / this.n).toFixed(2)} s each`);
+    }
+  }
+  // let the game run without recording
+  async skip(page, seconds) {
+    for (let i = 0; i < Math.round(seconds * FPS); i++) await page.evaluate((dt) => __film.tick(dt), 1 / FPS);
+  }
+  done() {
+    fs.writeFileSync(path.join(this.dir, 'hud.json'), JSON.stringify(this.hud));
+    console.log(`  ${this.n} frames in ${((Date.now() - this.t0) / 60000).toFixed(1)} min`);
+  }
+}
+
+const SEGMENTS = {
+  // The fall to the first world (world/zeroplanet.js): the lattice ends; the vessel
+  // is pushed down with the lamp on one band after another; then every band at
+  // once, and the world is there.
+  async centre() {
+    const { browser, page, until } = await openGame(seed('ez_deep', { ...EZ, frags: 0 }));
+    await intoCity(page, until);
+    await through(page, until, 'well', () => __debug.tenretni.far().state().inSub);
+    await page.evaluate(() => __debug.tenretni.far().state().subSet({ at: [0, -720, 0], lamp: { on: true, band: 0, energy: 1, dose: 0 } }));
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('centre');
+    await s.run(page, 30, ({ i, t, fps }) => {
+      const st = __debug.tenretni.far().state();
+      if (st.sub.zone === 5 && st.sub.ride < 0 && !window.__filmDown) {
+        window.__filmDown = true;
+        st.subSet({ pitch: -1.3, lamp: { on: true, band: 0, energy: 1 } });
+      }
+      // (sink: the way down is faster than the fall; level off over the ground)
+      if (window.__filmDown && !window.__filmLevel && st.sub.hollow && st.sub.hollow.alt < 320) {
+        window.__filmLevel = true;
+        st.subSet({ pitch: -0.4 });
+      }
+      __debug.input.sprint = !!window.__filmDown && !window.__filmLevel;
+      if ([7.5, 10.5, 13.5, 16.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
+      __debug.input.allBands = t >= 19.5;
+    });
+    s.done();
+    await browser.close();
+  },
+  // On the ground (world/zeroground.js): the cavern, the three relics read in turn,
+  // the hologram, and the tether back up.
+  async ground() {
+    const { browser, page, until } = await openGame(seed('ez_relics', { ...EZ, frags: 0 }));
+    await intoCity(page, until);
+    await through(page, until, 'ground', () => __debug.tenretni.far().state().onGround);
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('ground');
+    const relics = (await page.evaluate(() => __debug.tenretni.far().state().ground.relics)).map((r) => ({ id: r.id, x: r.at[0], z: r.at[2] }));
+    // arriving: a look round, then toward the first stone
+    await page.evaluate(([x, z]) => { window.__filmFirst = Math.atan2(x, z - 2); }, [relics[0].x, relics[0].z]);
+    await s.run(page, 8, ({ t }) => {
+      const c = __debug.walkSite().capital;
+      c.cWalk.camDist = 9;
+      c.cWalk.yaw = t < 3.5 ? -0.5 + 0.9 * Math.sin(t * 0.6) : window.__filmFirst;
+      c.cWalk.pitch = 0.08;
+      __debug.input.forward = t >= 3.5;
+    });
+    // each relic: walked up to with the lamp on its band, and read
+    // Q on the ground steps the band forward (world/zeroground.js): from blue-green,
+    // one to UV for the writing, one more to IR for the hearth, two more to X-ray for what is buried
+    const BAND = { writing: 1, hearth: 1, buried: 2 };
+    for (const r of relics) {
+      await page.evaluate(([x, z, steps]) => {
+        const c = __debug.walkSite().capital;
+        const d = Math.hypot(x, z), k = (d - 15) / d;
+        c.place(x * k, 0, z * k);
+        c.cWalk.yaw = Math.atan2(x * (1 - k), z * (1 - k));
+        c.cWalk.pitch = 0.05;
+        c.cWalk.camDist = 7;
+        __debug.input.forward = false;
+        window.__filmSteps = steps;
+      }, [r.x, r.z, BAND[r.id]]);
+      await s.run(page, r.id === 'buried' ? 7 : 7.5, ({ i, fps }) => {
+        __debug.input.forward = i < 1.2 * fps;
+        // (one band step a frame, half a second in, so the click is heard as a change)
+        if (window.__filmSteps > 0 && i >= 0.5 * fps) {
+          window.__filmSteps--;
+          __debug.input.bandPrev = true;
+        }
+        if (i > 1.3 * fps && !__debug.tenretni.far().state().ground.lamp.on) __debug.input.lampToggle = true;
+      });
+    }
+    // the hologram: it begins by itself four seconds after the last fragment; it is 78 s
+    await s.run(page, 86);
+    // back under the hatch, and up
+    await page.evaluate(() => {
+      const c = __debug.walkSite().capital;
+      c.place(0, 0, 7);
+      c.cWalk.yaw = Math.PI;
+      c.cWalk.pitch = 0.1;
+      c.cWalk.camDist = 8;
+    });
+    await s.run(page, 5, ({ i, fps }) => {
+      __debug.input.forward = i < 1.5 * fps;
+      if (__film.cue(i, 3.2, fps)) __debug.input.interact = true;
+    });
+    s.done();
+    await browser.close();
+  },
+  // The emergence (world/submersible.js): rain on the glass, the sky, the open cage.
+  // Entering the vessel at ez_ascent starts it.
+  async emerge() {
+    const { browser, page, until } = await openGame(seed('ez_ascent', EZ));
+    await intoCity(page, until);
+    await through(page, until, 'well', () => __debug.tenretni.far().state().inSub);
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('emerge');
+    await s.skip(page, 7);
+    await s.run(page, 23);
+    s.done();
+    await browser.close();
+  },
+  // The City of Light a million years on (world/lightcity.js, world/eramade.js):
+  // walking out onto the gallery, where the ship shows what it made.
+  async city() {
+    // (home: the ship is back, or the city skips its era set-up and the gallery shows nothing)
+    const { browser, page, until } = await openGame(seed('ez_era', EZ, { home: true }));
+    await intoCity(page, until);
+    await page.evaluate(() => {
+      const c = __debug.walkSite().capital;
+      c.place(-80, 0, -77);
+      c.cWalk.yaw = -Math.PI / 2;
+      c.cWalk.pitch = 0.12;
+      c.cWalk.camDist = 11;
+    });
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('city');
+    await s.run(page, 16, ({ t }) => {
+      __debug.input.forward = t < 3; // (the show begins by itself within the gallery's reach, and holds the walker)
+    });
+    s.done();
+    await browser.close();
+  },
+  // The launch (world/launch.js), from the archive aboard to the dark.
+  async launch() {
+    const { browser, page, until } = await openGame(seed('ez_era', { ...EZ, made: true }));
+    await intoCity(page, until);
+    await through(page, until, 'launch', () => __debug.tenretni.far().state().onLaunch);
+    await page.evaluate(() => __debug.tenretni.far().state().launchSeek(42));
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('launch');
+    await s.run(page, 32);
+    s.done();
+    await browser.close();
+  },
+};
+const ORDER = ['centre', 'ground', 'emerge', 'city', 'launch'];
+// where a segment is cut, in seconds, short of what was shot: the ground's
+// last frames are the hop back aboard, the launch's its own end
+const CUT = { ground: 119.6, launch: 31.6 };
+
+// --- assembly: the frames in order, the HUD as subtitles, the song ---
+function assemble() {
+  const all = path.join(FILM, 'frames');
+  fs.rmSync(all, { recursive: true, force: true });
+  fs.mkdirSync(all, { recursive: true });
+  let n = 0;
+  const hud = [];
+  for (const name of ORDER) {
+    const dir = path.join(FILM, `seg-${name}`);
+    if (!fs.existsSync(path.join(dir, 'hud.json'))) throw new Error(`segment ${name} has not been shot`);
+    const h = JSON.parse(fs.readFileSync(path.join(dir, 'hud.json'), 'utf8'));
+    const end = CUT[name] ? Math.min(h.length, Math.round(CUT[name] * FPS)) : h.length;
+    for (let i = 0; i < end; i++) {
+      fs.symlinkSync(path.join(dir, `${String(i).padStart(6, '0')}.jpg`), path.join(all, `${String(n++).padStart(6, '0')}.jpg`));
+      hud.push(h[i]);
+    }
+  }
+  const total = n / FPS;
+  // (the film ends with the song, if the song is the shorter)
+  const song = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SONG]).toString();
+  const end = Math.min(total, song);
+  console.log(`${n} frames, ${total.toFixed(1)} s; the song ${song.toFixed(1)} s; the film ${end.toFixed(1)} s`);
+  fs.writeFileSync(path.join(FILM, 'subs.ass'), subtitles(hud));
+  const out = path.join(FILM, 'entry-zero-jagged-dreamer.mp4');
+  const fadeOut = Math.max(0, end - 1.6);
+  execFileSync('ffmpeg', [
+    '-y', '-loglevel', 'error', '-stats',
+    '-framerate', String(FPS), '-i', path.join(all, '%06d.jpg'),
+    '-i', SONG,
+    '-vf', `fade=t=in:st=0:d=1.2,ass=${path.join(FILM, 'subs.ass')},fade=t=out:st=${fadeOut.toFixed(2)}:d=1.6`,
+    '-af', `afade=t=out:st=${fadeOut.toFixed(2)}:d=1.6`,
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
+    '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart',
+    out,
+  ], { stdio: 'inherit' });
+  console.log('wrote', out);
+}
+
+// The chapter HUD (src/chapterHud.js), as ASS: the bars of a scene, the line
+// under it with the speaker in gold, the clocks or panel top left, the white.
+function subtitles(hud) {
+  const ts = (f) => {
+    const s = f / FPS;
+    return `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`;
+  };
+  const esc = (t) => t.replace(/\\/g, '\\\\').replace(/\{/g, '(').replace(/\}/g, ')').replace(/\n/g, '\\N');
+  const runs = (key) => {
+    const out = [];
+    let cur = null;
+    hud.forEach((h, i) => {
+      const v = key(h);
+      if (cur && cur.v === v) cur.end = i + 1;
+      else {
+        if (cur) out.push(cur);
+        cur = { v, start: i, end: i + 1 };
+      }
+    });
+    if (cur) out.push(cur);
+    return out;
+  };
+  const ev = [];
+  const BAR = Math.round(H * 0.12);
+  // the bars: in over 0.9 s, out the same
+  for (const r of runs((h) => h.cine)) {
+    if (!r.v) continue;
+    const a = ts(r.start), b = ts(r.end);
+    ev.push(`Dialogue: 0,${a},${b},Bar,,0,0,0,,{\\an7\\pos(0,0)\\move(0,${-BAR},0,0,0,900)\\p1\\c&H000000&}m 0 0 l ${W} 0 ${W} ${BAR} 0 ${BAR}{\\p0}`);
+    ev.push(`Dialogue: 0,${a},${b},Bar,,0,0,0,,{\\an7\\move(0,${H},0,${H - BAR},0,900)\\p1\\c&H000000&}m 0 0 l ${W} 0 ${W} ${BAR} 0 ${BAR}{\\p0}`);
+  }
+  // the line: speaker in gold, the words after; under the bar in a scene, up top outside one
+  for (const r of runs((h) => (h.line ? `${h.cine ? 1 : 0}|${h.who || ''}|${h.line}` : null))) {
+    if (!r.v) continue;
+    const [cine, who, line] = r.v.split('|');
+    const words = who ? line.slice(who.length).replace(/^\s*—?\s*/, '') : line;
+    const text = (who ? `{\\c&H7AD2FF&}${esc(who.toUpperCase())}{\\c&HFFFEF2&}  ` : '') + esc(words.toUpperCase());
+    ev.push(`Dialogue: 2,${ts(r.start)},${ts(r.end)},${cine === '1' ? 'Line' : 'LineTop'},,0,0,0,,{\\fad(300,300)}${text}`);
+  }
+  for (const r of runs((h) => h.clocks || h.panel || null)) {
+    if (!r.v) continue;
+    ev.push(`Dialogue: 2,${ts(r.start)},${ts(r.end)},Panel,,0,0,0,,${esc(r.v.toUpperCase())}`);
+  }
+  // the white: one event per level, full frame
+  for (const r of runs((h) => Math.round(h.white * 40) / 40)) {
+    if (!r.v) continue;
+    const alpha = Math.round(255 * (1 - r.v)).toString(16).padStart(2, '0').toUpperCase();
+    ev.push(`Dialogue: 3,${ts(r.start)},${ts(r.end)},Bar,,0,0,0,,{\\an7\\pos(0,0)\\p1\\c&HFFFFFF&\\1a&H${alpha}&}m 0 0 l ${W} 0 ${W} ${H} 0 ${H}{\\p0}`);
+  }
+  return `[Script Info]
+ScriptType: v4.00+
+PlayResX: ${W}
+PlayResY: ${H}
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Line,Liberation Mono,22,&H00FFFEF2,&H00FFFFFF,&H2E0E0803,&H2E0E0803,0,0,0,0,100,100,4.5,0,3,10,0,2,80,80,${Math.round(H * 0.145)},1
+Style: LineTop,Liberation Mono,22,&H00FFFEF2,&H00FFFFFF,&H2E0E0803,&H2E0E0803,0,0,0,0,100,100,4.5,0,3,10,0,8,80,80,${Math.round(H * 0.17)},1
+Style: Panel,Liberation Mono,16,&H00FFF7A9,&H00FFFFFF,&H00000000,&H00000000,0,0,0,0,100,100,2.5,0,1,1,0,7,28,0,22,1
+Style: Bar,Liberation Mono,20,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+${ev.join('\n')}
+`;
+}
+
+const what = process.argv[2];
+if (what === 'assemble') assemble();
+else if (what === 'all') {
+  for (const name of ORDER) {
+    console.log(`shooting ${name}`);
+    await SEGMENTS[name]();
+  }
+  assemble();
+} else if (SEGMENTS[what]) {
+  console.log(`shooting ${what}`);
+  await SEGMENTS[what]();
+} else {
+  console.log(`usage: node scripts/film-entry-zero.mjs <${ORDER.join('|')}|assemble|all>`);
+  process.exit(1);
+}

@@ -273,6 +273,12 @@ export const GROUND = {
     [9, 'keeper', 'The lamp will not last. Find what is buried here, and keep the other two inside the light.'],
   ],
   found: 'FOUND — {name}',
+  // All three read: the relics project one picture between them
+  // (world/zeroholo.js), the length of a song, with no words over it: a child
+  // on a crossing and a transport that does not stop; a parent who builds a
+  // child again out of parts and holds it; that child making more; what they
+  // became. Said by whoever stayed at the lamp as it begins, and after.
+  holo: ['keeper', 'All three are lit. They are showing you something. Stand where you are.'],
   all: ['keeper', 'That is three. Come up, all of you, while there is ground to stand on.'],
   // the lamp overhead, wearing down
   warn: ['keeper', 'They are on the beam again. The edge is coming in.'],

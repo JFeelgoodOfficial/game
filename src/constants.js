@@ -654,6 +654,9 @@ export const C = {
   EZ_RELIC_KEPT: 0.6, // how lit a relic stays once it has been read (of fully awake)
   EZ_CAV_HAZE: 0.0038, // the cavern's air: how much of a thing it takes per unit of distance (world/zerocavern.js)
   EZ_CAV_RUIN: 380.0, // how far ahead of the hatch the lit ruin stands, under the opening
+  EZ_HOLO_TIME: 78.0, // seconds the relics' hologram plays, once all three are read (world/zeroholo.js)
+  EZ_HOLO_STAGE: 7.0, // how wide the hologram's stage is
+  EZ_HOLO_AWAY: 7.0, // how far in front of the pilot it stands
   EZ_CREW_SPEED: 6.5, // u/s the captains walk at: a pilot who runs leaves them behind
   // The reveal (world/zeroplanet.js): the first world as it was, shown once.
   EZ_REVEAL_HOLD: 2.0, // seconds every band is held on it, with the story whole, to begin

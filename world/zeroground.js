@@ -13,6 +13,11 @@
 //                from near by it gives up one fragment of the story. Any order.
 //   the look     a cavern lit by what lives in it (world/zerocavern.js). The
 //                ground is still only the pool: past it is water.
+//   all three    read, the relics project one picture between them, in front
+//                of the pilot, for EZ_HOLO_TIME (world/zeroholo.js): what made
+//                the machine. Everyone stands and watches; the lamp overhead
+//                is not worn while it plays; the radio starts the song it is
+//                set to (JAGGED_DREAMER) and plays it through.
 //   the clock    the lamp overhead. Light eaters wear it down, faster the
 //                longer it burns, and as it goes the pool comes in. With none
 //                left everyone still on it is hauled up; the pilot can go down
@@ -28,7 +33,7 @@
 // A site for the platform walker (src/capitalWalk.js), reached from the
 // submersible through its hatch and left up the tether (FAR_HOPS).
 
-import { setMusicArea } from '../src/music.js';
+import { setMusicArea, playTrackAt, pinMusic, JAGGED_DREAMER } from '../src/music.js';
 import * as THREE from 'three';
 import { C } from '../src/constants.js';
 import { sun } from '../src/sun.js';
@@ -45,10 +50,15 @@ import { logChime, bandClick, hush } from './entryzero-audio.js';
 import { CAPTAINS } from './chapter-dialogue.js';
 import { BANDS, RELICS, STAY, GROUND } from './entryzero-dialogue.js';
 import { createZeroCavern, HAZE_GLSL } from './zerocavern.js';
+import { createZeroHolo } from './zeroholo.js';
 import { CH_TIER } from '../src/constants.js';
 
 const ZERO = new THREE.Vector3();
 const UP = new THREE.Vector3(0, 1, 0);
+const ease = (a, b, x) => {
+  const f = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return f * f * (3 - 2 * f);
+};
 const SHIP_Y = 85; // the vessel, overhead
 // where the relics are, from under the hatch: [angle, distance]
 const RELIC_AT = { writing: [0.6, 62], hearth: [2.9, 46], buried: [4.6, 74] };
@@ -212,6 +222,9 @@ export function createZeroGround(ctx) {
     return { def: r, i, at, look: at.clone().setY(body.lookY), band, body, hold: 0, wake: 0 };
   });
   cavern.grow();
+  // --- what the three show together ---
+  const holo = createZeroHolo({ time });
+  group.add(holo.group);
 
   // --- the lamp in the pilot's hand ---
   const hand = new THREE.Group();
@@ -238,6 +251,8 @@ export function createZeroGround(ctx) {
   let light = 1; // the lamp overhead, 1..0
   let clock = 0, said = -1, warned = 0, edgeT = 0, hauling = -1, saidAll = false, lostSay = -1;
   let allAt = -1;
+  let holoAt = -1, holoT = -1; // when the hologram is due (after the last fragment is read), and its clock
+  const holoStage = new THREE.Vector3(), holoDir = new THREE.Vector3(), holoEye = new THREE.Vector3();
   let lastChanged = -1, lastBand = -1;
   let inside = false, prev = null;
   let walker = null;
@@ -248,6 +263,33 @@ export function createZeroGround(ctx) {
     chapterHud.say(`${by ? by.short + ' — ' : ''}${pair[1].replace(/\{who\}/g, who)}`, sec);
   };
   const poolR = () => C.EZ_POOL_MIN + (C.EZ_POOL_R - C.EZ_POOL_MIN) * Math.pow(Math.max(0, light), 0.8);
+  // The hologram: in front of the pilot, toward the middle of the pool (so it
+  // is on ground whatever the lamp has left), facing them. The pilot is turned
+  // to it; the captains come to the pilot's sides by themselves.
+  function startHolo() {
+    holoAt = -1;
+    holoT = 0;
+    const px = cWalk.pos.x, pz = cWalk.pos.z;
+    const pr = Math.hypot(px, pz);
+    if (pr > 1) holoDir.set(-px / pr, 0, -pz / pr);
+    else holoDir.set(0, 0, -1);
+    holoStage.set(px, 0, pz).addScaledVector(holoDir, C.EZ_HOLO_AWAY);
+    holoEye.set(px, 0, pz);
+    holo.place(holoStage, holoEye, relics.map((r) => r.look));
+    cWalk.yaw = Math.atan2(holoDir.x, holoDir.z);
+    cWalk.pitch = 0.04;
+    if (lamp.on) toggleLamp(); // (the lamp in the hand goes off: the picture is the light now)
+    chapterHud.cine(true);
+    speak(GROUND.holo, 6);
+    playTrackAt(JAGGED_DREAMER);
+    pinMusic(true);
+  }
+  function endHolo() {
+    holoT = -1;
+    holo.set(-1);
+    chapterHud.cine(false);
+    allAt = clock + 2; // (and then: come up)
+  }
 
   const site = {
     group,
@@ -267,10 +309,25 @@ export function createZeroGround(ctx) {
     npcs: [],
     consoles: [{
       x: 0, y: 0, z: 0, r: 3.2, prompt: GROUND.up,
-      off: () => hauling >= 0,
+      off: () => hauling >= 0 || holoT >= 0,
       use: () => (site.leave(), null),
     }],
     onChoice: () => null,
+    held: () => holoT >= 0, // (the hologram: everyone stands and watches)
+    heldPrompt: () => null,
+    // Over the pilot's shoulder, the captains either side, at the picture; closing on it a little.
+    camera(pos, target) {
+      if (holoT < 0) return false;
+      const k = ease(0, C.EZ_HOLO_TIME, holoT);
+      // (a step to the right of the pilot, so they are in the frame and not across it)
+      pos.copy(holoEye).addScaledVector(holoDir, -(5.8 - 1.6 * k));
+      pos.x += -holoDir.z * 3.4;
+      pos.z += holoDir.x * 3.4;
+      pos.y = 3.0 - 0.5 * k;
+      target.copy(holoStage);
+      target.y = 1.9;
+      return true;
+    },
     portal: null, // 'groundup': back up the tether
     // up the tether, to a vessel put back over the ground
     leave() {
@@ -311,6 +368,8 @@ export function createZeroGround(ctx) {
       lostSay = -1;
       allAt = chapter.ez.foundAll() ? 3 : -1;
       saidAll = false;
+      holoAt = holoT = -1;
+      holo.set(-1);
       resetLamp(true);
       lamp.medium = 'fog';
       lamp.power = C.EZ_HAND_POWER;
@@ -345,6 +404,9 @@ export function createZeroGround(ctx) {
       if (!inside) return;
       inside = false;
       group.visible = false;
+      if (holoT >= 0) chapterHud.cine(false);
+      holoAt = holoT = -1;
+      holo.set(-1);
       lampHud.show(false);
       hush();
       chapterHud.clear();
@@ -369,7 +431,8 @@ export function createZeroGround(ctx) {
 
       // --- the lamp overhead: worn down, faster the longer it has burned ---
       const rate = (stay.pool / C.EZ_POOL_TIME) * (1 + clock / C.EZ_POOL_EATERS);
-      if (hauling < 0) light = Math.max(0, light - rate * d);
+      const showing = holoAt >= 0 || holoT >= 0; // (from the last fragment to the end of the hologram, the lamp is left alone)
+      if (hauling < 0 && !showing) light = Math.max(0, light - rate * d);
       const R = poolR();
       pool.value = R;
       shaft.scale.set(R, 1, R);
@@ -426,7 +489,18 @@ export function createZeroGround(ctx) {
           r.body.uniforms.uFound.value = 1;
           logChime();
           chapterHud.say(`${GROUND.found.replace('{name}', r.def.name)}. ${r.def.fragment}`, 10);
+          if (chapter.ez.foundAll()) {
+            holoAt = clock + 4; // (once the fragment has been read)
+            allAt = Infinity; // (the keeper's "come up" waits for the picture)
+          }
         }
+      }
+      // --- the hologram: one clock ---
+      if (holoAt >= 0 && clock >= holoAt && hauling < 0) startHolo();
+      if (holoT >= 0) {
+        holoT += d;
+        if (holoT >= C.EZ_HOLO_TIME) endHolo();
+        else holo.set(holoT);
       }
       // (said a while after the last fragment, so that can be read)
       if (!saidAll && chapter.ez.foundAll() && hauling < 0) {
@@ -509,15 +583,20 @@ export function createZeroGround(ctx) {
     inside: () => inside,
     places: { hatch: [0, 0, 2] },
     info: () => ({
-      cavern: cavern.counts(), wake: relics.map((r) => +r.wake.toFixed(2)),
+      cavern: cavern.counts(), wake: relics.map((r) => +r.wake.toFixed(2)), holo: +holoT.toFixed(1),
       light: +light.toFixed(3), pool: +pool.value.toFixed(1), clock: +clock.toFixed(1), hauling: +hauling.toFixed(1),
       relics: relics.map((r) => ({ id: r.def.id, band: r.def.band, at: r.at.toArray().map((v) => +v.toFixed(1)), found: chapter.ez.found(r.i) })),
       crew: crew.filter((m) => m.on).map((m) => ({ id: m.c.id, at: [+m.rig.group.position.x.toFixed(1), +m.rig.group.position.z.toFixed(1)], dying: m.dying >= 0 })),
       lamp: lampState(), stay: chapter.ez.stay(), lost: crew.filter((m) => chapter.ez.isLost(m.c.id)).map((m) => m.c.id),
     }),
-    // dev: the lamp overhead, and a captain's place (far().state().groundSet)
+    // dev: the lamp overhead, a captain's place, the hologram's clock (far().state().groundSet)
     set(o) {
       if (Number.isFinite(o.light)) light = o.light;
+      if (Number.isFinite(o.holo)) {
+        if (holoT < 0) startHolo();
+        holoT = o.holo;
+        allAt = Infinity;
+      }
       if (o.crew) {
         const m = crew.find((x) => x.c.id === o.crew.id);
         if (m) m.rig.group.position.set(o.crew.at[0], 0, o.crew.at[1]);

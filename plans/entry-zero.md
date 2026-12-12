@@ -122,6 +122,8 @@ Twelve steps, twelve pull requests (#107 to #118). GDD 5.7.5 describes the resul
 
 - **The ground's look** was redone after the owner's painting (`plans/entry-zero/ground-cavern-ref.jpg`): `world/zerocavern.js` draws a bioluminescent cavern round the pool and the three relics as carved, crystal-set stone (a standing rune stone, a ring of hearth stones, a half-buried wheel). The relics are no longer hidden outside their band: they stand dormant and wake in it. The rules of the place are unchanged. About 25 draw calls; not measured on real hardware.
 
+- **The relics' hologram** (`world/zeroholo.js`, added after the cavern): reading the third relic makes all three project the origin story, 78 s, on a stage in front of the pilot: the child and the vehicle, the parent and the robot child, the robots, the ring. It plays once, in the visit where the third relic is read, with Wave Collector's *Jagged Dreamer* on the radio, pinned past the megaworld's silence until it ends. Not in the plan: the owner asked for it with the song.
+
 Still placeholders, all in `world/entryzero-dialogue.js`: the three relic fragments, the four lines of the reveal, what each captain says when chosen, what is said when one is lost, and the `STAY` numbers.
 
 Not verified, and said so in the pull requests: frame rate anywhere (the test rig is a software rasteriser), the feel of the submersible and of every chase, a captain led past the edge on foot rather than placed there, and the saga played end to end in one sitting.
