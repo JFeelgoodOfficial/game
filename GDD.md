@@ -933,6 +933,20 @@ The centre, the relics and the reveal:
   (infrared) and what is buried (X-ray). What they say, and what the one who
   was afraid had lost, is not written. The theme is: curiosity is what stands
   up to fear.
+- The hologram (`world/zeroholo.js`). When the third relic is read, all three
+  project one picture on a stage of light in front of the pilot, 78 s
+  (`EZ_HOLO_TIME`), in four parts: a child crossing a street is hit by a
+  transport vehicle, and the parent runs out too late; the parent in a lab
+  builds a robot child, part by part, turns it on and holds it; the robot
+  child builds more robots; the robots grow out of their shapes and gather
+  into the Tenretni's ring. Nobody speaks over it; the keeper says one line
+  as it begins (`GROUND.holo`) and `GROUND.all` after. The lamp overhead does
+  not wear while it plays; the captains come to the pilot's sides; the camera
+  is taken. It plays only in the visit where the third relic is read (dev:
+  `groundSet({ holo: 0 })`). With it the radio gets an eleventh track, Wave
+  Collector's *Jagged Dreamer*: it starts as the hologram starts and is pinned
+  (`pinMusic`) so the "no radio in the megaworld" rule does not cut it until
+  it ends.
 
 A million years on (`ez_era`):
 

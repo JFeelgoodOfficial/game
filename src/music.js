@@ -29,10 +29,18 @@ const TRACKS = [
   { url: `${MUSIC_BASE}wave-collector-the-mouse-shaman-acoustic.mp3`, title: 'WAVE COLLECTOR — THE MOUSE SHAMAN (ACOUSTIC)' },
   { url: `${MUSIC_BASE}wave-collector-bright-pearl-comes-out-from-the-sea.mp3`, title: 'WAVE COLLECTOR — BRIGHT PEARL COMES OUT FROM THE SEA' },
   { url: `${MUSIC_BASE}wave-collector-life-cycle.mp3`, title: 'WAVE COLLECTOR — LIFE CYCLE' },
+  // The eleventh: the relics' hologram on the first world (world/zeroground.js)
+  // starts it, and it plays through whatever the signal rules say (pinMusic).
+  { url: `${MUSIC_BASE}wave-collector-jagged-dreamer.mp3`, title: 'WAVE COLLECTOR — JAGGED DREAMER' },
 ];
+export const JAGGED_DREAMER = TRACKS.length - 1;
 
 let audio = null;
 let currentIndex = 0;
+// A track the story started where the radio does not reach: while it plays,
+// setMusicArea's 0 is ignored. Cleared when it ends, when another track is
+// chosen, or when the pilot pauses the radio themselves.
+let pinned = false;
 let errorSkips = 0; // consecutive failed track loads (see the 'error' handler)
 let wantPlaying = false; // last intent — an error only skips ahead if we were trying to play
 const listeners = [];
@@ -92,7 +100,9 @@ function play() {
 }
 
 function setTrack(index) {
-  currentIndex = ((index % TRACKS.length) + TRACKS.length) % TRACKS.length;
+  const next = ((index % TRACKS.length) + TRACKS.length) % TRACKS.length;
+  if (next !== currentIndex) pinned = false; // (a track chosen over the pinned one ends the pin)
+  currentIndex = next;
   audio.src = TRACKS[currentIndex].url;
   audio.currentTime = 0;
   emit();
@@ -121,7 +131,7 @@ export function setMusicDuck(k) {
 // knows where the pilot is; the fade (about 2 s) runs on its own timer so it
 // does not need a frame loop of its own.
 export function setMusicArea(k) {
-  areaTo = k > 0.5 ? 1 : 0;
+  areaTo = k > 0.5 || pinned ? 1 : 0;
   if (areaTo === area || areaTimer) return;
   areaTimer = setInterval(() => {
     area += Math.sign(areaTo - area) * 0.05;
@@ -133,7 +143,11 @@ export function setMusicArea(k) {
     applyVolume();
   }, 100);
 }
-export const musicArea = () => ({ area, to: areaTo });
+export const musicArea = () => ({ area, to: areaTo, pinned });
+export function pinMusic(on) {
+  pinned = !!on;
+  if (pinned) setMusicArea(1);
+}
 onSettingsChange(applyVolume);
 
 function ensureAudio() {
@@ -142,6 +156,7 @@ function ensureAudio() {
   applyVolume();
   // sequential playlist: when a track ends, the next one starts
   audio.addEventListener('ended', () => {
+    pinned = false;
     setTrack(currentIndex + 1);
     play();
   });
@@ -197,6 +212,7 @@ export function toggleMusicPlayback() {
   if (audio.paused) play();
   else {
     wantPlaying = false;
+    pinned = false;
     audio.pause();
   }
 }

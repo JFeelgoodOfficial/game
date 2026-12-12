@@ -593,9 +593,20 @@ strength, `rustia:w1` is destroyed and a comm scene from Vask opens
 on in two seconds; `warLoss()` reads `{in, done}`. On any save where the war is
 over that ship is already gone, so the fleets number eight warships.
 
-The radio is silent inside the megaworld: `__debug.radio.area()` → `{area, to}`
-reads `to: 0` while `far().state().inSub` or `onGround`, 1 otherwise, and the
-radio popup says NO SIGNAL DOWN HERE.
+The radio is silent inside the megaworld: `__debug.radio.area()` → `{area, to,
+pinned}` reads `to: 0` while `far().state().inSub` or `onGround`, 1 otherwise,
+and the radio popup says NO SIGNAL DOWN HERE. The one exception is the
+hologram's song (the eleventh track, `JAGGED_DREAMER` in `src/music.js`): the
+ground pins it (`pinned: true`, `to: 1`) until it ends, is skipped or paused.
+
+The relics' hologram (`world/zeroholo.js`): on the ground, reading the third
+relic sets `far().state().ground.holo` going 4 s later (it is -1 off, else the
+scene's clock to `EZ_HOLO_TIME`, 78); `groundSet({ holo: t })` starts it, or
+seeks it, on any save. While it plays `ground.light` does not fall, the walker
+is held, `#chHud` is in cine, and `__debug.radio.currentTitle()` reads
+`WAVE COLLECTOR — JAGGED DREAMER`. `GROUND.all` follows it by 2 s.
+`scripts/film-entry-zero.mjs` shoots the chapter's end from the game with a
+clock it owns (see its header).
 
 The CODEX has an objective at every stage past the wormhole
 (`codex.data().next[0]`): seed a stage and check it is not empty.
