@@ -189,7 +189,12 @@ const SEGMENTS = {
         window.__filmDown = true;
         st.subSet({ pitch: -1.3, lamp: { on: true, band: 0, energy: 1 } });
       }
-      __debug.input.sprint = !!window.__filmDown; // (sink: the way down is faster than the fall)
+      // (sink: the way down is faster than the fall; level off over the ground)
+      if (window.__filmDown && !window.__filmLevel && st.sub.hollow && st.sub.hollow.alt < 320) {
+        window.__filmLevel = true;
+        st.subSet({ pitch: -0.4 });
+      }
+      __debug.input.sprint = !!window.__filmDown && !window.__filmLevel;
       if ([7.5, 10.5, 13.5, 16.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
       __debug.input.allBands = t >= 19.5;
     });
