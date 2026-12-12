@@ -46,7 +46,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FLIGHT = {
   wideFrom: { pos: [0, 160, 400], target: [0, -300, -1200] },
   wideTo: { pos: [60, 90, 220], target: [0, -200, -900] },
-  land: { pos: [90, 50, 160], target: [0, -60, 0] },
+  landFrom: { pos: [260, 180, 360], target: [0, -80, 0] },
+  landTo: { pos: [120, 70, 180], target: [0, -20, 0] },
 };
 // On the ground: the hologram's close-ups, [holo second, seconds, { off, at }] in the
 // stage's frame (x to the watchers' right, y up, z toward them), or null for the scene's own camera.
@@ -241,8 +242,8 @@ const SEGMENTS = {
         window.__filmCam = null;
         return;
       }
-      const k = t < 12 ? Math.min(1, (t - 6) / 6) : 1;
-      const c = t < 12 ? __film.lerp(F.wideFrom, F.wideTo, k * k * (3 - 2 * k)) : F.land;
+      const k = t < 12 ? (t - 6) / 6 : (t - 12) / 12;
+      const c = t < 12 ? __film.lerp(F.wideFrom, F.wideTo, k * k * (3 - 2 * k)) : __film.lerp(F.landFrom, F.landTo, k * k * (3 - 2 * k));
       window.__filmCam = { pos: [p.x + c.pos[0], p.y + c.pos[1], p.z + c.pos[2]], target: [p.x + c.target[0], p.y + c.target[1], p.z + c.target[2]] };
     });
     s.done();
