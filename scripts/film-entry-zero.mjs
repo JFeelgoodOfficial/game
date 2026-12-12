@@ -6,8 +6,8 @@
 //   node scripts/film-entry-zero.mjs all           every segment in turn, then assemble
 //
 // Needs the dev server on http://localhost:5173 (npm run dev), the pre-installed
-// Playwright chromium, and ffmpeg. Under SwiftShader a frame takes about a
-// second at 1280x720, so the whole film (24 fps, 3:38) is an hour or so.
+// Playwright chromium, and ffmpeg. Under SwiftShader a frame takes about half a
+// second at 1280x720, so the whole film (24 fps, 3:36) is most of an hour.
 //
 // How it works: the page's performance.now and requestAnimationFrame are
 // replaced before the game loads, so the game's frame loop runs only when
@@ -16,14 +16,18 @@
 // drawing buffer, as src/capture.js says). The chapter HUD is DOM, so the
 // line, the clocks, the bars and the white are read with each frame and put
 // back as subtitles (ASS) at assembly: the words are the game's own, timed as
-// it said them.
+// it said them. A free camera (window.__filmCam) is set from a wrapper on the
+// camera's updateMatrixWorld, so it wins over whatever the game set that
+// frame; on the ground the hologram's close-ups go through the scene's own
+// dev hook instead (groundSet({ cam }), in the stage's frame).
 //
 // Segments, in order (film seconds):
-//   centre    0–30     the fall to the first world, the lamp band by band, then every band
-//   ground   30–147    the cavern, the three relics, the hologram, back up the tether
-//   emerge  147–170    the emergence into rain, a million years on
-//   city    170–186    the City of Light now, and what the light ship made
-//   launch  186–218    the light ship out from the megaworld and into the hole
+//   arrival   0–24    the ship over the megaworld, and down to the pad
+//   city     24–36    out of the door and along the City of Light
+//   centre   36–56    the fall to the first world, the lamp band by band, then every band
+//   ground   56–138   the cavern, the three relics, the hologram wide and close
+//   era     138–160   the City a million years on: the skyline, the terrace, the gallery's show
+//   launch  160–214   aboard: the deck of the bridge, the crew, the megaworld astern, the hole
 //
 // Output: film/entry-zero-jagged-dreamer.mp4 (film/ is ignored by git).
 
@@ -34,8 +38,31 @@ import { execFileSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const FILM = path.join(ROOT, 'film');
 const SONG = path.join(ROOT, 'music', 'wave-collector-jagged-dreamer.mp3');
-const FPS = +(process.env.FILM_FPS || 24), W = 1280, H = 720; // (FILM_FPS=2 for a quick dry run)
+const FPS = +(process.env.FILM_FPS || 24), W = 1280, H = 720; // (FILM_FPS=2 for a quick dry run of a route; the loop clamps a step to 0.1 s, so beats run slow)
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// --- the cameras, where the film has its own ---
+// In flight: offsets from the ship, in the world's frame (the plane is y-down from the ship).
+const FLIGHT = {
+  wideFrom: { pos: [0, 160, 400], target: [0, -300, -1200] },
+  wideTo: { pos: [60, 90, 220], target: [0, -200, -900] },
+  land: { pos: [90, 50, 160], target: [0, -60, 0] },
+};
+// On the ground: the hologram's close-ups, [holo second, seconds, { off, at }] in the
+// stage's frame (x to the watchers' right, y up, z toward them), or null for the scene's own camera.
+const HOLO_SHOTS = [
+  [0, 4, null], // the beams rise, the three watch
+  [4, 5.5, { off: [3.4, 1.5, 4.6], at: [0, 0.6, -0.8] }], // the street, the child crossing
+  [9.5, 6.5, { off: [-3.0, 0.8, 2.6], at: [-1.2, 0.4, 0.2] }], // the vehicle, the child down, the parent
+  [17, 13, { off: [2.8, 1.7, 3.0], at: [0.3, 0.9, -0.4] }], // the lab, the parts on the bench
+  [30, 3, { off: [-2.2, 1.3, 2.4], at: [0.3, 0.8, -0.6] }], // the eyes
+  [33, 4, { off: [-2.4, 1.1, 3.2], at: [1.0, 0.7, 1.0] }], // up, and held
+  [41, 13, { off: [3.4, 2.0, 3.8], at: [0.2, 0.9, 0] }], // the robot child at the bench, the three it makes, the crowd behind
+  [57, 3, null], // the watchers
+  [60, 12, { off: [0, 2.6, 8.0], at: [0, 2.4, 0] }], // the change: the dust lifts, the ring forms and turns
+];
+// On the bridge: a sweep over the command deck, in the site's frame ([x, y, z] from the helm).
+const DECK = { from: { pos: [0, 3.0, 9], target: [0, 1.2, 0] }, to: { pos: [-6, 2.2, 5], target: [0, 1.4, -4] } };
 
 async function playwright() {
   for (const p of ['playwright', '/opt/node-tools/node_modules/playwright/index.js']) {
@@ -65,14 +92,16 @@ async function openGame(seed) {
     };
     window.__film = {
       start() { now = realNow(); manual = true; },
-      // true on the one frame nearest `b` seconds (frame i at fps)
-      cue: (i, b, fps) => i === Math.round(b * fps),
       tick(dt) {
         now += dt * 1000;
         const q = queue;
         queue = [];
         for (const cb of q) cb(now);
       },
+      // true on the one frame nearest `b` seconds (frame i at fps)
+      cue: (i, b, fps) => i === Math.round(b * fps),
+      // a lerp between two camera poses, k 0..1
+      lerp: (a, b, k) => ({ pos: a.pos.map((v, i) => v + (b.pos[i] - v) * k), target: a.target.map((v, i) => v + (b.target[i] - v) * k) }),
     };
   });
   await page.addInitScript((seed) => {
@@ -80,6 +109,20 @@ async function openGame(seed) {
   }, seed);
   await page.goto('http://localhost:5173/');
   await page.waitForFunction(() => window.__debug && window.__debug.walk !== undefined && window.__debug.walkSite !== undefined);
+  // the free camera: set each render, over whatever the game set
+  await page.evaluate(() => {
+    const cam = __debug.camera, orig = cam.updateMatrixWorld.bind(cam);
+    window.__filmCam = null;
+    cam.updateMatrixWorld = function (f) {
+      const c = window.__filmCam;
+      if (c) {
+        cam.position.set(c.pos[0], c.pos[1], c.pos[2]);
+        cam.up.set(0, 1, 0);
+        cam.lookAt(c.target[0], c.target[1], c.target[2]);
+      }
+      return orig(f);
+    };
+  });
   const t0 = Date.now();
   const until = async (fn, label, arg, tries = 600) => {
     for (let i = 0; i < tries; i++) {
@@ -105,14 +148,19 @@ const seed = (stage, ez, ch = {}) => ({
 });
 const EZ = { log: 63, frags: 7, stay: 'vask', node: 5, clock: 600 };
 
-// into the City of Light on foot, from a cold start (the verify skill's route)
-async function intoCity(page, until) {
+// the far side, in flight, from a cold start
+async function inFlight(page, until) {
   await page.evaluate(() => {
     __debug.quality.set('medium');
     __debug.hideCockpit = true;
     __debug.launch();
   });
   await until(() => !!(__debug.tenretni.chapter && __debug.tenretni.chapter()), 'the chapter');
+  await until(() => __debug.tenretni.far() && __debug.tenretni.far().state().active, 'the far side');
+}
+// into the City of Light on foot (the verify skill's route)
+async function intoCity(page, until) {
+  await inFlight(page, until);
   await until(() => __debug.farLanding.dock(), 'the dock');
   await until(() => __debug.farLanding.stepOut(), 'stepping out');
   await until(() => __debug.farLanding.door('city'), 'the city door');
@@ -134,8 +182,9 @@ class Shoot {
     this.hud = [];
     this.t0 = Date.now();
   }
-  // record `seconds` of the game; `each(i, t)` runs in the page before frame i (optional)
-  async run(page, seconds, each) {
+  // record `seconds` of the game; `each({ i, t, fps })` runs in the page before frame i (optional);
+  // `done` (optional, in the page) ends the shot early when it returns true
+  async run(page, seconds, each, done) {
     const frames = Math.round(seconds * FPS);
     for (let i = 0; i < frames; i++) {
       const t = i / FPS;
@@ -160,6 +209,7 @@ class Shoot {
       this.hud.push(r);
       this.n++;
       if (this.n % 120 === 0) console.log(`  ${this.n} frames, ${((Date.now() - this.t0) / 1000 / this.n).toFixed(2)} s each`);
+      if (done && await page.evaluate(done)) return;
     }
   }
   // let the game run without recording
@@ -173,9 +223,57 @@ class Shoot {
 }
 
 const SEGMENTS = {
-  // The fall to the first world (world/zeroplanet.js): the lattice ends; the vessel
-  // is pushed down with the lamp on one band after another; then every band at
-  // once, and the world is there.
+  // The ship small over the megaworld, towers and cages to the horizon; then
+  // down to the pad (src/game.js farLanding.approach: 700 up, falling, and the
+  // dock flies it the rest of the way).
+  async arrival() {
+    const { browser, page, until } = await openGame(seed('ez_relics', { ...EZ, frags: 0 }));
+    await inFlight(page, until);
+    await page.evaluate((F) => { window.__filmFlight = F; }, FLIGHT);
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('arrival');
+    // the game's own view ahead first (the white hole, the cages, the city), then
+    // the plane from high and behind, then the approach at 12 and the pad by 21
+    await s.run(page, 24, ({ i, t, fps }) => {
+      const F = window.__filmFlight, p = __debug.ship.position;
+      if (__film.cue(i, 12, fps)) __debug.farLanding.approach();
+      if (t < 6) {
+        window.__filmCam = null;
+        return;
+      }
+      const k = t < 12 ? Math.min(1, (t - 6) / 6) : 1;
+      const c = t < 12 ? __film.lerp(F.wideFrom, F.wideTo, k * k * (3 - 2 * k)) : F.land;
+      window.__filmCam = { pos: [p.x + c.pos[0], p.y + c.pos[1], p.z + c.pos[2]], target: [p.x + c.target[0], p.y + c.target[1], p.z + c.target[2]] };
+    });
+    s.done();
+    await browser.close();
+  },
+  // Out of the landing's door and along the balcony; then the skyline from it.
+  async city() {
+    const { browser, page, until } = await openGame(seed('ez_relics', { ...EZ, frags: 0 }));
+    await intoCity(page, until);
+    await page.evaluate(() => {
+      const c = __debug.walkSite().capital;
+      // (the door's plane is at z 10 behind: the camera must stay inside it)
+      c.place(0, 0, 0);
+      c.cWalk.yaw = Math.PI;
+      c.cWalk.pitch = 0.1;
+      c.cWalk.camDist = 6;
+      window.__filmSky = { pos: c.toWorld(0, 2.4, -15), target: c.toWorld(0, 2.0, -70) };
+      window.__filmSky2 = { pos: c.toWorld(0, 2.6, -23), target: c.toWorld(0, 2.0, -70) };
+    });
+    await page.evaluate(() => __film.start());
+    const s = new Shoot('city');
+    await s.run(page, 12, ({ t }) => {
+      __debug.input.forward = t < 6;
+      window.__filmCam = t < 8 ? null : __film.lerp(window.__filmSky, window.__filmSky2, (t - 8) / 4);
+    });
+    s.done();
+    await browser.close();
+  },
+  // The fall to the first world (world/zeroplanet.js): the vessel is pushed down
+  // with the lamp on one band after another; then every band at once, and the
+  // world is there. The lattice ride (6 s, dark) is skipped.
   async centre() {
     const { browser, page, until } = await openGame(seed('ez_deep', { ...EZ, frags: 0 }));
     await intoCity(page, until);
@@ -183,7 +281,7 @@ const SEGMENTS = {
     await page.evaluate(() => __debug.tenretni.far().state().subSet({ at: [0, -720, 0], lamp: { on: true, band: 0, energy: 1, dose: 0 } }));
     await page.evaluate(() => __film.start());
     const s = new Shoot('centre');
-    await s.run(page, 30, ({ i, t, fps }) => {
+    const drive = ({ i, t, fps }) => {
       const st = __debug.tenretni.far().state();
       if (st.sub.zone === 5 && st.sub.ride < 0 && !window.__filmDown) {
         window.__filmDown = true;
@@ -195,14 +293,19 @@ const SEGMENTS = {
         st.subSet({ pitch: -0.4 });
       }
       __debug.input.sprint = !!window.__filmDown && !window.__filmLevel;
-      if ([7.5, 10.5, 13.5, 16.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
-      __debug.input.allBands = t >= 19.5;
-    });
+      if ([2.5, 5.5, 8.5, 11.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
+      __debug.input.allBands = t >= 14.5;
+    };
+    // (the ride: run, not recorded, and the way down begun)
+    await s.run(page, 0, drive);
+    for (let i = 0; i < 5 * FPS; i++) await page.evaluate((dt) => { __film.tick(dt); const st = __debug.tenretni.far().state(); if (st.sub.zone === 5 && st.sub.ride < 0 && !window.__filmDown) { window.__filmDown = true; st.subSet({ pitch: -1.3, lamp: { on: true, band: 0, energy: 1 } }); } __debug.input.sprint = !!window.__filmDown; }, 1 / FPS);
+    await s.run(page, 20, drive);
     s.done();
     await browser.close();
   },
-  // On the ground (world/zeroground.js): the cavern, the three relics read in turn,
-  // the hologram, and the tether back up.
+  // On the ground (world/zeroground.js): the cavern, the three relics read in
+  // turn, the hologram wide and in close-ups (HOLO_SHOTS, the clock seeked
+  // between them).
   async ground() {
     const { browser, page, until } = await openGame(seed('ez_relics', { ...EZ, frags: 0 }));
     await intoCity(page, until);
@@ -212,21 +315,21 @@ const SEGMENTS = {
     const relics = (await page.evaluate(() => __debug.tenretni.far().state().ground.relics)).map((r) => ({ id: r.id, x: r.at[0], z: r.at[2] }));
     // arriving: a look round, then toward the first stone
     await page.evaluate(([x, z]) => { window.__filmFirst = Math.atan2(x, z - 2); }, [relics[0].x, relics[0].z]);
-    await s.run(page, 8, ({ t }) => {
+    await s.run(page, 4, ({ t }) => {
       const c = __debug.walkSite().capital;
       c.cWalk.camDist = 9;
-      c.cWalk.yaw = t < 3.5 ? -0.5 + 0.9 * Math.sin(t * 0.6) : window.__filmFirst;
+      c.cWalk.yaw = t < 2 ? -0.4 + 0.5 * Math.sin(t * 0.9) : window.__filmFirst;
       c.cWalk.pitch = 0.08;
-      __debug.input.forward = t >= 3.5;
+      __debug.input.forward = t >= 2;
     });
-    // each relic: walked up to with the lamp on its band, and read
-    // Q on the ground steps the band forward (world/zeroground.js): from blue-green,
-    // one to UV for the writing, one more to IR for the hearth, two more to X-ray for what is buried
+    // each relic: walked up to with the lamp on its band, and read. Q on the ground
+    // steps the band forward: from blue-green, one to UV for the writing, one more
+    // to IR for the hearth, two more to X-ray for what is buried
     const BAND = { writing: 1, hearth: 1, buried: 2 };
     for (const r of relics) {
       await page.evaluate(([x, z, steps]) => {
         const c = __debug.walkSite().capital;
-        const d = Math.hypot(x, z), k = (d - 15) / d;
+        const d = Math.hypot(x, z), k = (d - 14) / d;
         c.place(x * k, 0, z * k);
         c.cWalk.yaw = Math.atan2(x * (1 - k), z * (1 - k));
         c.cWalk.pitch = 0.05;
@@ -234,9 +337,8 @@ const SEGMENTS = {
         __debug.input.forward = false;
         window.__filmSteps = steps;
       }, [r.x, r.z, BAND[r.id]]);
-      await s.run(page, r.id === 'buried' ? 7 : 7.5, ({ i, fps }) => {
-        __debug.input.forward = i < 1.2 * fps;
-        // (one band step a frame, half a second in, so the click is heard as a change)
+      await s.run(page, 4.5, ({ i, fps }) => {
+        __debug.input.forward = i < 1.0 * fps;
         if (window.__filmSteps > 0 && i >= 0.5 * fps) {
           window.__filmSteps--;
           __debug.input.bandPrev = true;
@@ -244,74 +346,78 @@ const SEGMENTS = {
         if (i > 1.3 * fps && !__debug.tenretni.far().state().ground.lamp.on) __debug.input.lampToggle = true;
       });
     }
-    // the hologram: it begins by itself four seconds after the last fragment; it is 78 s
-    await s.run(page, 86);
-    // back under the hatch, and up
-    await page.evaluate(() => {
-      const c = __debug.walkSite().capital;
-      c.place(0, 0, 7);
-      c.cWalk.yaw = Math.PI;
-      c.cWalk.pitch = 0.1;
-      c.cWalk.camDist = 8;
-    });
-    await s.run(page, 5, ({ i, fps }) => {
-      __debug.input.forward = i < 1.5 * fps;
-      if (__film.cue(i, 3.2, fps)) __debug.input.interact = true;
-    });
+    // the hologram, shot by shot
+    for (const [at, seconds, cam] of HOLO_SHOTS) {
+      await page.evaluate(([at, cam]) => __debug.tenretni.far().state().groundSet({ holo: at, cam }), [at, cam]);
+      await s.run(page, seconds);
+    }
     s.done();
     await browser.close();
   },
-  // The emergence (world/submersible.js): rain on the glass, the sky, the open cage.
-  // Entering the vessel at ez_ascent starts it.
-  async emerge() {
-    const { browser, page, until } = await openGame(seed('ez_ascent', EZ));
-    await intoCity(page, until);
-    await through(page, until, 'well', () => __debug.tenretni.far().state().inSub);
-    await page.evaluate(() => __film.start());
-    const s = new Shoot('emerge');
-    await s.skip(page, 7);
-    await s.run(page, 23);
-    s.done();
-    await browser.close();
-  },
-  // The City of Light a million years on (world/lightcity.js, world/eramade.js):
-  // walking out onto the gallery, where the ship shows what it made.
-  async city() {
+  // The City of Light a million years on (world/lightcity.js, world/eracity.js,
+  // world/eramade.js): the skyline from the balcony, the terrace floor, then the
+  // gallery, where the ship shows what it made.
+  async era() {
     // (home: the ship is back, or the city skips its era set-up and the gallery shows nothing)
     const { browser, page, until } = await openGame(seed('ez_era', EZ, { home: true }));
     await intoCity(page, until);
-    await page.evaluate(() => {
+    const put = (p, yaw, pitch, dist) => page.evaluate(([p, yaw, pitch, dist]) => {
       const c = __debug.walkSite().capital;
-      c.place(-80, 0, -77);
-      c.cWalk.yaw = -Math.PI / 2;
-      c.cWalk.pitch = 0.12;
-      c.cWalk.camDist = 11;
-    });
+      c.place(...p);
+      c.cWalk.yaw = yaw;
+      c.cWalk.pitch = pitch;
+      c.cWalk.camDist = dist;
+      __debug.input.forward = false;
+    }, [p, yaw, pitch, dist]);
+    await put([0, 0, -2], Math.PI, 0.1, 10);
     await page.evaluate(() => __film.start());
-    const s = new Shoot('city');
-    await s.run(page, 16, ({ t }) => {
-      __debug.input.forward = t < 3; // (the show begins by itself within the gallery's reach, and holds the walker)
-    });
+    const s = new Shoot('era');
+    await s.run(page, 4.5, ({ t }) => { __debug.walkSite().capital.cWalk.yaw = Math.PI + 0.12 * Math.sin(t * 0.5); });
+    await put([0, 0, -70], Math.PI, -0.45, 10);
+    await s.run(page, 4.5, ({ t }) => { __debug.walkSite().capital.cWalk.pitch = -0.45 + 0.05 * t; });
+    await put([-80, 0, -77], -Math.PI / 2, 0.12, 11);
+    await s.run(page, 12, ({ t }) => { __debug.input.forward = t < 3; }); // (the show begins by itself within the gallery's reach)
     s.done();
     await browser.close();
   },
-  // The launch (world/launch.js), from the archive aboard to the dark.
+  // Aboard (world/launch.js): along the gallery to the light ship's door, the
+  // door's white, a sweep over the bridge's command deck, then the launch's own
+  // camera: the crew and the megaworld astern, and from 38 the turn to the hole,
+  // the crossing, the last line.
   async launch() {
-    const { browser, page, until } = await openGame(seed('ez_era', { ...EZ, made: true }));
+    const { browser, page, until } = await openGame(seed('ez_era', { ...EZ, made: true }, { home: true }));
     await intoCity(page, until);
-    await through(page, until, 'launch', () => __debug.tenretni.far().state().onLaunch);
-    await page.evaluate(() => __debug.tenretni.far().state().launchSeek(42));
+    await page.evaluate(() => {
+      const c = __debug.walkSite().capital;
+      c.place(-106, 0, -77);
+      c.cWalk.yaw = -Math.PI / 2;
+      c.cWalk.pitch = 0.1;
+      c.cWalk.camDist = 9;
+    });
     await page.evaluate(() => __film.start());
     const s = new Shoot('launch');
-    await s.run(page, 32);
+    await s.run(page, 4, ({ t }) => { __debug.input.forward = t < 1.6; });
+    await page.evaluate(() => __debug.farLanding.door('launch'));
+    await s.run(page, 6, null, () => __debug.tenretni.far().state().onLaunch);
+    // the deck, from the helm's frame
+    await page.evaluate((D) => {
+      const c = __debug.walkSite().capital, [hx, hz] = __debug.tenretni.far().state().launch.bridge.helm;
+      const w = (p) => c.toWorld(hx + p[0], p[1], hz + p[2]);
+      window.__filmDeck = { from: { pos: w(D.from.pos), target: w(D.from.target) }, to: { pos: w(D.to.pos), target: w(D.to.target) } };
+    }, DECK);
+    await s.run(page, 6, ({ t }) => {
+      const k = Math.min(1, t / 6);
+      window.__filmCam = __film.lerp(window.__filmDeck.from, window.__filmDeck.to, k * k * (3 - 2 * k));
+    });
+    await page.evaluate(() => { window.__filmCam = null; });
+    await s.run(page, 8);
+    await page.evaluate(() => __debug.tenretni.far().state().launchSeek(38));
+    await s.run(page, 34);
     s.done();
     await browser.close();
   },
 };
-const ORDER = ['centre', 'ground', 'emerge', 'city', 'launch'];
-// where a segment is cut, in seconds, short of what was shot: the ground's
-// last frames are the hop back aboard, the launch's its own end
-const CUT = { ground: 119.6, launch: 31.6 };
+const ORDER = ['arrival', 'city', 'centre', 'ground', 'era', 'launch'];
 
 // --- assembly: the frames in order, the HUD as subtitles, the song ---
 function assemble() {
@@ -324,8 +430,7 @@ function assemble() {
     const dir = path.join(FILM, `seg-${name}`);
     if (!fs.existsSync(path.join(dir, 'hud.json'))) throw new Error(`segment ${name} has not been shot`);
     const h = JSON.parse(fs.readFileSync(path.join(dir, 'hud.json'), 'utf8'));
-    const end = CUT[name] ? Math.min(h.length, Math.round(CUT[name] * FPS)) : h.length;
-    for (let i = 0; i < end; i++) {
+    for (let i = 0; i < h.length; i++) {
       fs.symlinkSync(path.join(dir, `${String(i).padStart(6, '0')}.jpg`), path.join(all, `${String(n++).padStart(6, '0')}.jpg`));
       hud.push(h[i]);
     }

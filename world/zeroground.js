@@ -253,6 +253,7 @@ export function createZeroGround(ctx) {
   let allAt = -1;
   let holoAt = -1, holoT = -1; // when the hologram is due (after the last fragment is read), and its clock
   const holoStage = new THREE.Vector3(), holoDir = new THREE.Vector3(), holoEye = new THREE.Vector3();
+  let holoCam = null; // dev: a camera of the caller's own on the hologram, in the stage's frame (groundSet({ cam }))
   let lastChanged = -1, lastBand = -1;
   let inside = false, prev = null;
   let walker = null;
@@ -318,6 +319,13 @@ export function createZeroGround(ctx) {
     // Over the pilot's shoulder, the captains either side, at the picture; closing on it a little.
     camera(pos, target) {
       if (holoT < 0) return false;
+      if (holoCam) {
+        // (x to the right of the watchers, y up, z toward them; 1 is one of the picture's units)
+        const rx = -holoDir.z, rz = holoDir.x, o = holoCam.off, a = holoCam.at;
+        pos.set(holoStage.x + rx * o[0] - holoDir.x * o[2], o[1], holoStage.z + rz * o[0] - holoDir.z * o[2]);
+        target.set(holoStage.x + rx * a[0] - holoDir.x * a[2], a[1], holoStage.z + rz * a[0] - holoDir.z * a[2]);
+        return true;
+      }
       const k = ease(0, C.EZ_HOLO_TIME, holoT);
       // (a step to the right of the pilot, so they are in the frame and not across it)
       pos.copy(holoEye).addScaledVector(holoDir, -(5.8 - 1.6 * k));
@@ -369,6 +377,7 @@ export function createZeroGround(ctx) {
       allAt = chapter.ez.foundAll() ? 3 : -1;
       saidAll = false;
       holoAt = holoT = -1;
+      holoCam = null;
       holo.set(-1);
       resetLamp(true);
       lamp.medium = 'fog';
@@ -406,6 +415,7 @@ export function createZeroGround(ctx) {
       group.visible = false;
       if (holoT >= 0) chapterHud.cine(false);
       holoAt = holoT = -1;
+      holoCam = null;
       holo.set(-1);
       lampHud.show(false);
       hush();
@@ -584,12 +594,15 @@ export function createZeroGround(ctx) {
     places: { hatch: [0, 0, 2] },
     info: () => ({
       cavern: cavern.counts(), wake: relics.map((r) => +r.wake.toFixed(2)), holo: +holoT.toFixed(1),
+      holoStage: holoT >= 0 ? holoStage.toArray().map((v) => +v.toFixed(2)) : null, holoDir: holoT >= 0 ? holoDir.toArray().map((v) => +v.toFixed(3)) : null,
       light: +light.toFixed(3), pool: +pool.value.toFixed(1), clock: +clock.toFixed(1), hauling: +hauling.toFixed(1),
       relics: relics.map((r) => ({ id: r.def.id, band: r.def.band, at: r.at.toArray().map((v) => +v.toFixed(1)), found: chapter.ez.found(r.i) })),
       crew: crew.filter((m) => m.on).map((m) => ({ id: m.c.id, at: [+m.rig.group.position.x.toFixed(1), +m.rig.group.position.z.toFixed(1)], dying: m.dying >= 0 })),
       lamp: lampState(), stay: chapter.ez.stay(), lost: crew.filter((m) => chapter.ez.isLost(m.c.id)).map((m) => m.c.id),
     }),
-    // dev: the lamp overhead, a captain's place, the hologram's clock (far().state().groundSet)
+    // dev: the lamp overhead, a captain's place, the hologram's clock, a camera on
+    // the hologram (far().state().groundSet). `cam`: { off: [x, y, z], at: [x, y, z] }
+    // in the stage's frame, or null for the scene's own camera.
     set(o) {
       if (Number.isFinite(o.light)) light = o.light;
       if (Number.isFinite(o.holo)) {
@@ -597,6 +610,7 @@ export function createZeroGround(ctx) {
         holoT = o.holo;
         allAt = Infinity;
       }
+      if (o.cam !== undefined) holoCam = o.cam && o.cam.off && o.cam.at ? { off: o.cam.off.slice(0, 3), at: o.cam.at.slice(0, 3) } : null;
       if (o.crew) {
         const m = crew.find((x) => x.c.id === o.crew.id);
         if (m) m.rig.group.position.set(o.crew.at[0], 0, o.crew.at[1]);

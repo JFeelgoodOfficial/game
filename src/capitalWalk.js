@@ -551,6 +551,7 @@ function roomAt(x, z, y, m) {
 }
 
 // dev/verification handle (__debug via walk.js walkSite)
+const _tw = new THREE.Vector3();
 export function capitalSite() {
   if (!cWalk.active || !site) return null;
   const f = focus();
@@ -570,6 +571,8 @@ export function capitalSite() {
       cWalk.vUp = 0;
       camSnap = true;
     },
+    // dev: a point of the site's in the world's frame (for a camera put there from outside)
+    toWorld: (x, y, z) => toWorld(_tw.set(x, y, z), _tw).toArray(),
     interact: capitalInteract,
     gun,
     prompt: capitalPromptText,

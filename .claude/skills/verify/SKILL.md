@@ -605,6 +605,11 @@ scene's clock to `EZ_HOLO_TIME`, 78); `groundSet({ holo: t })` starts it, or
 seeks it, on any save. While it plays `ground.light` does not fall, the walker
 is held, `#chHud` is in cine, and `__debug.radio.currentTitle()` reads
 `WAVE COLLECTOR — JAGGED DREAMER`. `GROUND.all` follows it by 2 s.
+`groundSet({ cam: { off: [x, y, z], at: [x, y, z] } })` puts the camera on the
+picture in the stage's frame (x right, y up, z toward the watchers; `cam: null`
+gives the scene its camera back), and `ground.holoStage` / `holoDir` read where
+the stage is. On foot anywhere, `walkSite().capital.toWorld(x, y, z)` turns a
+site point into the world's frame, for a camera set from outside.
 `scripts/film-entry-zero.mjs` shoots the chapter's end from the game with a
 clock it owns (see its header).
 
