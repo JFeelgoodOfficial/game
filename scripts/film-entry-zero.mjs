@@ -46,8 +46,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const FLIGHT = {
   wideFrom: { pos: [0, 160, 400], target: [0, -300, -1200] },
   wideTo: { pos: [60, 90, 220], target: [0, -200, -900] },
-  landFrom: { pos: [260, 180, 360], target: [0, -80, 0] },
-  landTo: { pos: [120, 70, 180], target: [0, -20, 0] },
+  // (from the side and low, so the pad's glow is under the frame and the sky over it)
+  landFrom: { pos: [360, 90, 260], target: [0, 40, -200] },
+  landTo: { pos: [170, 40, 120], target: [0, 10, -80] },
 };
 // On the ground: the hologram's close-ups, [holo second, seconds, { off, at }] in the
 // stage's frame (x to the watchers' right, y up, z toward them), or null for the scene's own camera.
