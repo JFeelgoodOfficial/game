@@ -96,12 +96,12 @@ async function openGame(seed) {
 }
 
 // a save on the far side, at a stage of Entry Zero
-const seed = (stage, ez, extra = {}) => ({
+const seed = (stage, ez, ch = {}) => ({
   'nova7.coach': '6',
   'sf-walk-view': 'tp',
   'fgsf.journal': { codex: [], outcomes: [], quests: { tenretni: 'ship' } },
   'fgsf.inventory': { upgrades: ['patio', 'holodeck'] },
-  'fgsf.tenretni': { city: [0.956, 0.174, -0.236], bore: [-0.18, -0.17, -0.97], rotY: 0.046, at: 'terra', end: 'far', eaten: ['wyattmattoe', 'neptunia'], size: 2.25, ch: { stage, epilogue: true, ez }, ...extra },
+  'fgsf.tenretni': { city: [0.956, 0.174, -0.236], bore: [-0.18, -0.17, -0.97], rotY: 0.046, at: 'terra', end: 'far', eaten: ['wyattmattoe', 'neptunia'], size: 2.25, ch: { stage, epilogue: true, ez, ...ch } },
 });
 const EZ = { log: 63, frags: 7, stay: 'vask', node: 5, clock: 600 };
 
@@ -277,11 +277,12 @@ const SEGMENTS = {
   // The City of Light a million years on (world/lightcity.js, world/eramade.js):
   // walking out onto the gallery, where the ship shows what it made.
   async city() {
-    const { browser, page, until } = await openGame(seed('ez_era', EZ));
+    // (home: the ship is back, or the city skips its era set-up and the gallery shows nothing)
+    const { browser, page, until } = await openGame(seed('ez_era', EZ, { home: true }));
     await intoCity(page, until);
     await page.evaluate(() => {
       const c = __debug.walkSite().capital;
-      c.place(-91, 0, -77);
+      c.place(-80, 0, -77);
       c.cWalk.yaw = -Math.PI / 2;
       c.cWalk.pitch = 0.12;
       c.cWalk.camDist = 11;
@@ -289,7 +290,7 @@ const SEGMENTS = {
     await page.evaluate(() => __film.start());
     const s = new Shoot('city');
     await s.run(page, 16, ({ t }) => {
-      __debug.input.forward = t < 3.5; // (the show begins by itself within the gallery's reach)
+      __debug.input.forward = t < 3; // (the show begins by itself within the gallery's reach, and holds the walker)
     });
     s.done();
     await browser.close();
@@ -308,6 +309,9 @@ const SEGMENTS = {
   },
 };
 const ORDER = ['centre', 'ground', 'emerge', 'city', 'launch'];
+// where a segment is cut, in seconds, short of what was shot: the ground's
+// last frames are the hop back aboard, the launch's its own end
+const CUT = { ground: 119.6, launch: 31.6 };
 
 // --- assembly: the frames in order, the HUD as subtitles, the song ---
 function assemble() {
@@ -320,16 +324,20 @@ function assemble() {
     const dir = path.join(FILM, `seg-${name}`);
     if (!fs.existsSync(path.join(dir, 'hud.json'))) throw new Error(`segment ${name} has not been shot`);
     const h = JSON.parse(fs.readFileSync(path.join(dir, 'hud.json'), 'utf8'));
-    for (let i = 0; i < h.length; i++) {
+    const end = CUT[name] ? Math.min(h.length, Math.round(CUT[name] * FPS)) : h.length;
+    for (let i = 0; i < end; i++) {
       fs.symlinkSync(path.join(dir, `${String(i).padStart(6, '0')}.jpg`), path.join(all, `${String(n++).padStart(6, '0')}.jpg`));
       hud.push(h[i]);
     }
   }
   const total = n / FPS;
-  console.log(`${n} frames, ${total.toFixed(1)} s`);
+  // (the film ends with the song, if the song is the shorter)
+  const song = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', SONG]).toString();
+  const end = Math.min(total, song);
+  console.log(`${n} frames, ${total.toFixed(1)} s; the song ${song.toFixed(1)} s; the film ${end.toFixed(1)} s`);
   fs.writeFileSync(path.join(FILM, 'subs.ass'), subtitles(hud));
   const out = path.join(FILM, 'entry-zero-jagged-dreamer.mp4');
-  const fadeOut = Math.max(0, total - 1.6);
+  const fadeOut = Math.max(0, end - 1.6);
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-stats',
     '-framerate', String(FPS), '-i', path.join(all, '%06d.jpg'),
