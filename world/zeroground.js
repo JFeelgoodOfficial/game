@@ -15,7 +15,8 @@
 //                ground is still only the pool: past it is water.
 //   all three    read, the relics project one picture between them, in front
 //                of the pilot, for EZ_HOLO_TIME (world/zeroholo.js): what made
-//                the machine. Everyone stands and watches; the lamp overhead
+//                the machine. Everyone stands and watches, the captains at
+//                the pilot's sides and facing it; the lamp overhead
 //                is not worn while it plays; the radio starts the song it is
 //                set to (JAGGED_DREAMER) and plays it through.
 //   the clock    the lamp overhead. Light eaters wear it down, faster the
@@ -538,8 +539,11 @@ export function createZeroGround(ctx) {
           }
           continue;
         }
+        // (while the hologram plays the slots are laid out from the picture, not
+        // from the way the pilot last walked, so nobody stands in front of it)
         const s = SLOTS[m.slot];
-        const sy = Math.sin(cWalk.facingYaw), cy = Math.cos(cWalk.facingYaw);
+        const slotYaw = holoT >= 0 ? Math.atan2(holoDir.x, holoDir.z) : cWalk.facingYaw;
+        const sy = Math.sin(slotYaw), cy = Math.cos(slotYaw);
         const tx = cWalk.pos.x + -cy * s[0] + sy * s[1], tz = cWalk.pos.z + sy * s[0] + cy * s[1];
         const dx = tx - g.x, dz = tz - g.z, dd = Math.hypot(dx, dz);
         m.moving = dd > 0.9;
@@ -550,7 +554,8 @@ export function createZeroGround(ctx) {
           g.z += (dz / dd) * step;
           m.pace = Math.min(step / Math.max(d, 1e-4) / 9, 1);
           m.yaw = Math.atan2(dx, dz);
-        } else m.yaw = Math.atan2(cWalk.pos.x - g.x, cWalk.pos.z - g.z);
+        } else if (holoT >= 0) m.yaw = Math.atan2(holoStage.x - g.x, holoStage.z - g.z); // (at the picture)
+        else m.yaw = Math.atan2(cWalk.pos.x - g.x, cWalk.pos.z - g.z);
         m.rig.group.rotation.y = m.yaw;
         poseRig(m.rig, d, t, m.moving ? 'walk' : 'idle', m.pace);
         standRig(m.rig, 0);

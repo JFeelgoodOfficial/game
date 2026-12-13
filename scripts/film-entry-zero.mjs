@@ -56,15 +56,28 @@ const HOLO_SHOTS = [
   [0, 4, null], // the beams rise, the three watch
   [4, 5.5, { off: [3.4, 1.5, 4.6], at: [0, 0.6, -0.8] }], // the street, the child crossing
   [9.5, 6.5, { off: [-3.0, 0.8, 2.6], at: [-1.2, 0.4, 0.2] }], // the vehicle, the child down, the parent
-  [17, 13, { off: [2.8, 1.7, 3.0], at: [0.3, 0.9, -0.4] }], // the lab, the parts on the bench
+  [17, 12, { off: [2.8, 1.7, 3.0], at: [0.3, 0.9, -0.4] }], // the lab, the parts on the bench
   [30, 3, { off: [-2.2, 1.3, 2.4], at: [0.3, 0.8, -0.6] }], // the eyes
   [33, 4, { off: [-2.4, 1.1, 3.2], at: [1.0, 0.7, 1.0] }], // up, and held
-  [41, 13, { off: [3.4, 2.0, 3.8], at: [0.2, 0.9, 0] }], // the robot child at the bench, the three it makes, the crowd behind
+  [41, 12, { off: [3.4, 2.0, 3.8], at: [0.2, 0.9, 0] }], // the robot child at the bench, the three it makes, the crowd behind
   [57, 3, null], // the watchers
   [60, 12, { off: [0, 2.6, 8.0], at: [0, 2.4, 0] }], // the change: the dust lifts, the ring forms and turns
 ];
 // On the bridge: a sweep over the command deck, in the site's frame ([x, y, z] from the helm).
 const DECK = { from: { pos: [0, 3.0, 9], target: [0, 1.2, 0] }, to: { pos: [-6, 2.2, 5], target: [0, 1.4, -4] } };
+// At the gallery's rim before boarding, the four of them looking at the finished ship: the walker's
+// own camera (place, yaw, pitch, camDist) in the city's frame.
+const RIM = { at: [-118, 0, -77], yaw: -Math.PI / 2, pitch: 0.22, dist: 8, seconds: 5 };
+// The launch from outside, in the launch's frame: the bridge's middle is the origin, the bow
+// faces -z, the hole is ahead at (0, 0.12, -1), the megaworld off the starboard quarter.
+const OUTSIDE = {
+  // off the port quarter: the ship and its strands pulling away, the megaworld beyond
+  a: { from: { pos: [-170, 35, 80], target: [0, 10, 120] }, to: { pos: [-150, 25, 160], target: [0, 10, 120] } },
+  // across the bow at the hole: its ring of light sweeps the frame as it opens, the dark takes the rest
+  b: { from: { pos: [-140, 20, 150], target: [600, 150, -900] }, to: { pos: [-140, 20, 150], target: [1100, 200, -750] } },
+  // from ahead, looking back: the ship coming on, and behind it everything, closing to a circle and going out
+  c: { from: { pos: [30, 25, -220], target: [0, 8, 120] }, to: { pos: [40, 20, -200], target: [0, 8, 120] } },
+};
 
 async function playwright() {
   for (const p of ['playwright', '/opt/node-tools/node_modules/playwright/index.js']) {
@@ -295,13 +308,13 @@ const SEGMENTS = {
         st.subSet({ pitch: -0.4 });
       }
       __debug.input.sprint = !!window.__filmDown && !window.__filmLevel;
-      if ([2.5, 5.5, 8.5, 11.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
-      __debug.input.allBands = t >= 14.5;
+      if ([2, 4.5, 7, 9.5].some((b) => __film.cue(i, b, fps))) __debug.input.bandPrev = true;
+      __debug.input.allBands = t >= 12;
     };
     // (the ride: run, not recorded, and the way down begun)
     await s.run(page, 0, drive);
     for (let i = 0; i < 5 * FPS; i++) await page.evaluate((dt) => { __film.tick(dt); const st = __debug.tenretni.far().state(); if (st.sub.zone === 5 && st.sub.ride < 0 && !window.__filmDown) { window.__filmDown = true; st.subSet({ pitch: -1.3, lamp: { on: true, band: 0, energy: 1 } }); } __debug.input.sprint = !!window.__filmDown; }, 1 / FPS);
-    await s.run(page, 20, drive);
+    await s.run(page, 16, drive);
     s.done();
     await browser.close();
   },
@@ -339,7 +352,7 @@ const SEGMENTS = {
         __debug.input.forward = false;
         window.__filmSteps = steps;
       }, [r.x, r.z, BAND[r.id]]);
-      await s.run(page, 4.5, ({ i, fps }) => {
+      await s.run(page, 4, ({ i, fps }) => {
         __debug.input.forward = i < 1.0 * fps;
         if (window.__filmSteps > 0 && i >= 0.5 * fps) {
           window.__filmSteps--;
@@ -356,10 +369,26 @@ const SEGMENTS = {
     s.done();
     await browser.close();
   },
-  // The City of Light a million years on (world/lightcity.js, world/eracity.js,
-  // world/eramade.js): the skyline from the balcony, the terrace floor, then the
-  // gallery, where the ship shows what it made.
+  // A million years on: the megaworld from the air (src/era.js, world/megaworld.js:
+  // the same view as the arrival, so the difference shows), then the City of
+  // Light (world/lightcity.js, world/eracity.js) in the rain (laid on at
+  // assembly), the four of them at the gallery's rim over the yard, and the
+  // ship showing what it made (world/eramade.js).
   async era() {
+    const s = new Shoot('era');
+    {
+      // (no `home`: the ship is in flight, and the far side has the era on)
+      const { browser, page, until } = await openGame(seed('ez_era', EZ));
+      await inFlight(page, until);
+      await page.evaluate((F) => { window.__filmFlight = F; }, FLIGHT);
+      await page.evaluate(() => __film.start());
+      await s.run(page, 8, ({ t }) => {
+        const F = window.__filmFlight, p = __debug.ship.position, k = t / 8;
+        const c = __film.lerp(F.wideFrom, F.wideTo, k * k * (3 - 2 * k));
+        window.__filmCam = { pos: [p.x + c.pos[0], p.y + c.pos[1], p.z + c.pos[2]], target: [p.x + c.target[0], p.y + c.target[1], p.z + c.target[2]] };
+      });
+      await browser.close();
+    }
     // (home: the ship is back, or the city skips its era set-up and the gallery shows nothing)
     const { browser, page, until } = await openGame(seed('ez_era', EZ, { home: true }));
     await intoCity(page, until);
@@ -373,64 +402,128 @@ const SEGMENTS = {
     }, [p, yaw, pitch, dist]);
     await put([0, 0, -2], Math.PI, 0.1, 10);
     await page.evaluate(() => __film.start());
-    const s = new Shoot('era');
-    await s.run(page, 4.5, ({ t }) => { __debug.walkSite().capital.cWalk.yaw = Math.PI + 0.12 * Math.sin(t * 0.5); });
+    // the rain (RAIN.at .. +RAIN.seconds of this segment): the skyline, then the terrace floor
+    await s.run(page, 5, ({ t }) => { __debug.walkSite().capital.cWalk.yaw = Math.PI + 0.12 * Math.sin(t * 0.5); });
     await put([0, 0, -70], Math.PI, -0.45, 10);
-    await s.run(page, 4.5, ({ t }) => { __debug.walkSite().capital.cWalk.pitch = -0.45 + 0.05 * t; });
+    await s.run(page, 5, ({ t }) => { __debug.walkSite().capital.cWalk.pitch = -0.45 + 0.05 * t; });
+    // the gallery: the ship shows what it made (the show begins by itself within the gallery's reach)
     await put([-80, 0, -77], -Math.PI / 2, 0.12, 11);
-    await s.run(page, 12, ({ t }) => { __debug.input.forward = t < 3; }); // (the show begins by itself within the gallery's reach)
+    await s.run(page, 12, ({ t }) => { __debug.input.forward = t < 3; });
     s.done();
     await browser.close();
   },
-  // Aboard (world/launch.js): along the gallery to the light ship's door, the
-  // door's white, a sweep over the bridge's command deck, then the launch's own
-  // camera: the crew and the megaworld astern, and from 38 the turn to the hole,
-  // the crossing, the last line.
+  // Aboard (world/launch.js): the four of them at the gallery's rim with the
+  // finished ship (RIM), the walk to its door, the door's white, a sweep over
+  // the bridge's command deck; then the launch from
+  // outside (OUTSIDE): the ship pulling away from the megaworld, the hole
+  // opening across the bow, and from ahead the crossing, everything astern
+  // closing to a circle and going out, the last line.
   async launch() {
     const { browser, page, until } = await openGame(seed('ez_era', { ...EZ, made: true }, { home: true }));
     await intoCity(page, until);
-    await page.evaluate(() => {
+    await page.evaluate((R) => {
       const c = __debug.walkSite().capital;
-      c.place(-106, 0, -77);
-      c.cWalk.yaw = -Math.PI / 2;
-      c.cWalk.pitch = 0.1;
-      c.cWalk.camDist = 9;
-    });
+      c.place(...R.at);
+      c.cWalk.yaw = R.yaw;
+      c.cWalk.pitch = R.pitch;
+      c.cWalk.camDist = R.dist;
+      window.__filmRimYaw = R.yaw;
+    }, RIM);
     await page.evaluate(() => __film.start());
     const s = new Shoot('launch');
-    await s.run(page, 4, ({ t }) => { __debug.input.forward = t < 1.6; });
-    await page.evaluate(() => __debug.farLanding.door('launch'));
+    await s.skip(page, 2.5); // (the captains come to the pilot)
+    await s.run(page, RIM.seconds, ({ t }) => { __debug.walkSite().capital.cWalk.yaw = window.__filmRimYaw + 0.06 * Math.sin(t * 0.7); });
+    await s.run(page, 1.5, () => { __debug.input.forward = true; });
+    await page.evaluate(() => { __debug.input.forward = false; __debug.farLanding.door('launch'); });
     await s.run(page, 6, null, () => __debug.tenretni.far().state().onLaunch);
     // the deck, from the helm's frame
     await page.evaluate((D) => {
       const c = __debug.walkSite().capital, [hx, hz] = __debug.tenretni.far().state().launch.bridge.helm;
       const w = (p) => c.toWorld(hx + p[0], p[1], hz + p[2]);
       window.__filmDeck = { from: { pos: w(D.from.pos), target: w(D.from.target) }, to: { pos: w(D.to.pos), target: w(D.to.target) } };
+      window.__filmOut = null;
     }, DECK);
     await s.run(page, 6, ({ t }) => {
       const k = Math.min(1, t / 6);
       window.__filmCam = __film.lerp(window.__filmDeck.from, window.__filmDeck.to, k * k * (3 - 2 * k));
     });
-    await page.evaluate(() => { window.__filmCam = null; });
-    await s.run(page, 8);
-    await page.evaluate(() => __debug.tenretni.far().state().launchSeek(38));
-    await s.run(page, 34);
+    // outside: each shot a drift between two poses over its seconds, from the launch's clock
+    const outside = async (shot, from, to) => {
+      await page.evaluate(([shot, from]) => { window.__filmOut = shot; __debug.tenretni.far().state().launchSeek(from); }, [shot, from]);
+      await s.run(page, to - from, ({ t }) => {
+        const o = window.__filmOut, k = Math.min(1, t / (window.__filmOutSec || 1));
+        window.__filmCam = __film.lerp(o.from, o.to, k);
+      });
+    };
+    await page.evaluate((sec) => { window.__filmOutSec = sec; }, 12);
+    await outside(OUTSIDE.a, 6, 18);
+    await page.evaluate((sec) => { window.__filmOutSec = sec; }, 20);
+    await outside(OUTSIDE.b, 40, 60);
+    await page.evaluate((sec) => { window.__filmOutSec = sec; }, 10);
+    await outside(OUTSIDE.c, 60, 70);
     s.done();
     await browser.close();
   },
 };
 const ORDER = ['arrival', 'city', 'centre', 'ground', 'era', 'launch'];
 
+// --- the rain: film only (the game has none in the city). Streaks on a 2D
+// canvas, two depths, one PNG a frame for RAIN.seconds, laid over the era
+// city's shots at assembly (RAIN.at: seconds into the era segment). ---
+const RAIN = { at: 8, seconds: 10 };
+async function rain() {
+  const dir = path.join(FILM, 'rain');
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const chromium = await playwright();
+  const browser = await chromium.launch({ executablePath: fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined, args: ['--no-sandbox'] });
+  const page = await browser.newPage({ viewport: { width: W, height: H } });
+  await page.setContent(`<canvas id="c" width="${W}" height="${H}" style="display:block;background:transparent"></canvas>`);
+  await page.evaluate(([W, H]) => {
+    let seed = 0x5eed;
+    const r = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const drops = [];
+    for (let i = 0; i < 900; i++) {
+      const near = i < 260;
+      drops.push({ x: r() * (W + 200) - 100, y: r() * (H + 80) - 40, len: near ? 22 + 20 * r() : 12 + 10 * r(), v: near ? 820 + 260 * r() : 420 + 160 * r(), w: near ? 1.4 : 0.8, a: near ? 0.22 + 0.2 * r() : 0.12 + 0.12 * r() });
+    }
+    const ctx = document.getElementById('c').getContext('2d');
+    const SLANT = 0.12;
+    window.__rainFrame = (t) => {
+      ctx.clearRect(0, 0, W, H);
+      ctx.lineCap = 'round';
+      for (const d of drops) {
+        const y = (((d.y + d.v * t) % (H + 80)) + (H + 80)) % (H + 80) - 40;
+        const x = ((((d.x + d.v * t * SLANT) % (W + 200)) + (W + 200)) % (W + 200)) - 100;
+        ctx.strokeStyle = `rgba(205, 225, 245, ${d.a})`;
+        ctx.lineWidth = d.w;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x - d.len * SLANT, y - d.len);
+        ctx.stroke();
+      }
+    };
+  }, [W, H]);
+  const n = Math.round(RAIN.seconds * FPS);
+  for (let i = 0; i < n; i++) {
+    const png = await page.evaluate((t) => { __rainFrame(t); return document.getElementById('c').toDataURL('image/png'); }, i / FPS);
+    fs.writeFileSync(path.join(dir, `${String(i).padStart(4, '0')}.png`), Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'));
+  }
+  await browser.close();
+  console.log(`${n} rain frames`);
+}
+
 // --- assembly: the frames in order, the HUD as subtitles, the song ---
-const MUTE = { launch: 4.5 }; // s of a segment's HUD line to drop at its start
+const MUTE = { launch: 9.5 }; // s of a segment's HUD line to drop at its start (the era line is still up before the door)
 const DIP = { launch: true }; // a white dip where the segment's cine bars come on
 function assemble() {
   const all = path.join(FILM, 'frames');
   fs.rmSync(all, { recursive: true, force: true });
   fs.mkdirSync(all, { recursive: true });
-  let n = 0;
+  let n = 0, eraAt = -1;
   const hud = [];
   for (const name of ORDER) {
+    if (name === 'era') eraAt = n / FPS;
     const dir = path.join(FILM, `seg-${name}`);
     if (!fs.existsSync(path.join(dir, 'hud.json'))) throw new Error(`segment ${name} has not been shot`);
     const h = JSON.parse(fs.readFileSync(path.join(dir, 'hud.json'), 'utf8'));
@@ -458,11 +551,20 @@ function assemble() {
   fs.writeFileSync(path.join(FILM, 'subs.ass'), subtitles(hud));
   const out = path.join(FILM, 'entry-zero-jagged-dreamer.mp4');
   const fadeOut = Math.max(0, end - 1.6);
+  // the rain over the era city (dimmed a little under it, so the day reads as overcast)
+  const rainDir = path.join(FILM, 'rain');
+  const rained = eraAt >= 0 && fs.existsSync(path.join(rainDir, '0000.png'));
+  if (!rained) console.log('(no rain: run `rain` first to lay it over the era city)');
+  const a = (eraAt + RAIN.at).toFixed(2), b = (eraAt + RAIN.at + RAIN.seconds).toFixed(2);
+  const graph = rained
+    ? `[0:v]fade=t=in:st=0:d=1.2,eq=brightness=-0.05:saturation=0.85:enable='between(t,${a},${b})'[base];[2:v]setpts=PTS+${a}/TB[rain];[base][rain]overlay=eof_action=pass:enable='between(t,${a},${b})',ass=${path.join(FILM, 'subs.ass')},fade=t=out:st=${fadeOut.toFixed(2)}:d=1.6[v]`
+    : `[0:v]fade=t=in:st=0:d=1.2,ass=${path.join(FILM, 'subs.ass')},fade=t=out:st=${fadeOut.toFixed(2)}:d=1.6[v]`;
   execFileSync('ffmpeg', [
     '-y', '-loglevel', 'error', '-stats',
     '-framerate', String(FPS), '-i', path.join(all, '%06d.jpg'),
     '-i', SONG,
-    '-vf', `fade=t=in:st=0:d=1.2,ass=${path.join(FILM, 'subs.ass')},fade=t=out:st=${fadeOut.toFixed(2)}:d=1.6`,
+    ...(rained ? ['-framerate', String(FPS), '-i', path.join(rainDir, '%04d.png')] : []),
+    '-filter_complex', graph, '-map', '[v]', '-map', '1:a',
     '-af', `afade=t=out:st=${fadeOut.toFixed(2)}:d=1.6`,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart',
@@ -541,6 +643,7 @@ ${ev.join('\n')}
 
 const what = process.argv[2];
 if (what === 'assemble') assemble();
+else if (what === 'rain') await rain();
 else if (what === 'all') {
   for (const name of ORDER) {
     console.log(`shooting ${name}`);
@@ -551,6 +654,6 @@ else if (what === 'all') {
   console.log(`shooting ${what}`);
   await SEGMENTS[what]();
 } else {
-  console.log(`usage: node scripts/film-entry-zero.mjs <${ORDER.join('|')}|assemble|all>`);
+  console.log(`usage: node scripts/film-entry-zero.mjs <${ORDER.join('|')}|rain|assemble|all>`);
   process.exit(1);
 }
