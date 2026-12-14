@@ -112,7 +112,7 @@ async function openGame(seed) {
     window.__fh = {
       planet: (name) => __debug.planets.find((p) => p.cfg.name === name),
       // the local up on foot (the free camera rolls with the world's up otherwise)
-      up: () => (window.__upFn ? window.__upFn() : __debug.walk.planet ? __debug.ship.position.clone().sub(__debug.walk.planet.body.position).normalize().toArray() : [0, 1, 0]),
+      up: () => ((window.__upFn && window.__upFn()) || (__debug.walk.planet ? __debug.ship.position.clone().sub(__debug.walk.planet.body.position).normalize().toArray() : [0, 1, 0])),
       // a city-local point to the world
       cityW: (x, y, z) => __debug.walkSite().city.group.localToWorld(new __THREE.Vector3(x, y, z)).toArray(),
       // teleport the walker to a city-local point
@@ -348,9 +348,8 @@ const WRECK = { distR: 3.4, az: { from: -0.2, to: 0.5 }, lift: 0.3, seat: 5 };
 // Rustia: the cage ride (first person), the ore, the nave and the chancel ([x, y, z] mine-local)
 const MINE = {
   ride: 6, up: 1.2,
-  ore: { from: { pos: [-2.5, 1.3, -3], target: [0, 0.5, 0] }, to: { pos: [-1.8, 1.0, -2.2], target: [0, 0.5, 0] } },
-  nave: { from: { pos: [0, 2.2, 44], target: [0, 8, 136] }, to: { pos: [-6, 3, 60], target: [0, 10, 136] } },
-  chancel: { from: { pos: [0, 3, 118], target: [0, 9, 140] }, to: { pos: [5, 2, 128], target: [0, 7, 140] } },
+  ore: { from: { pos: [-3.2, 1.6, -3.6], target: [0, 0.7, 0] }, to: { pos: [-2.4, 1.2, -2.6], target: [0, 0.6, 0] } },
+  chancel: { from: { pos: [0, 2.6, 116], target: [0, 9, 140] }, to: { pos: [4, 2.0, 126], target: [0, 7, 140] } },
 };
 // The war: the camera round the fleets' centre ([x, y, z] offsets), then a pass along a warship
 const WAR = {
@@ -358,7 +357,7 @@ const WAR = {
   wideCam: { from: [900, 350, 900], to: [-300, 150, 1200] },
 };
 // Tenretni: the camera at the stern looking aft ([right, up, back] in the ship's frame)
-const TEN = { glide: 3, open: 8, through: 8, cam: { pos: [16, 6, 14], target: [0, 2, 6000] } };
+const TEN = { glide: 3, open: 8, through: 8, glideCam: { from: [40, 14, -70], to: [26, 8, -40] }, cam: { from: { pos: [16, 6, 14], target: [0, 2, 6000] }, to: { pos: [10, 4, 22], target: [0, 1, 6000] } } };
 
 const SEGMENTS = {
   // Terra from the pilot's seat, then drifting in; then the landing: the air shell
@@ -724,6 +723,7 @@ const SEGMENTS = {
       __fh.put(mh.spot.x, mh.spot.y + 0.1, mh.spot.z);
       __debug.walkStep(2);
       window.__mineW = (x, y, z) => __debug.walkSite().mine.mine.group.localToWorld(new __THREE.Vector3(x, y, z)).toArray();
+      window.__upFn = () => { if (!__debug.walkSite().mine) return null; const a = __mineW(0, 0, 0), b = __mineW(0, 1, 0); return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; };
     }, MINE);
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
     await page.evaluate(() => __film.start());
@@ -742,8 +742,8 @@ const SEGMENTS = {
     // the stope: the ore in its ring of light; E
     await page.evaluate(() => {
       const m = __debug.walkSite().mine, P = m.places;
-      m.place(P.stope.x, P.stope.z);
-      m.mWalk.yaw = Math.atan2(P.ore.x - P.stope.x, P.ore.z - P.stope.z);
+      m.place(P.ore.x - 1.8, P.ore.z);
+      m.mWalk.yaw = Math.atan2(1.8, 0);
     });
     await s.skip(page, 0.3);
     console.log('  prompt:', await page.evaluate(() => __debug.walkSite().mine.promptText()));
@@ -754,12 +754,9 @@ const SEGMENTS = {
     });
     console.log('  cargo:', await page.evaluate(() => __debug.inventory().cargo));
     // the cathedral: down the nave, then the chancel
-    await page.evaluate(() => { const m = __debug.walkSite().mine, P = m.places; m.place(P.narthex.x, P.narthex.z); m.mWalk.yaw = 0; });
-    await s.run(page, 4, ({ t }) => {
-      const M = window.__Mn, k = __film.ease(t / 4), c = __film.lerp(M.nave.from, M.nave.to, k);
-      window.__filmCam = { pos: __mineW(c.pos[0], c.pos[1], c.pos[2]), target: __mineW(c.target[0], c.target[1], c.target[2]), up: __fh.up() };
-    });
-    await page.evaluate(() => { const m = __debug.walkSite().mine, P = m.places; m.place(P.naveMid.x, P.naveMid.z); });
+    await page.evaluate(() => { const m = __debug.walkSite().mine, P = m.places; m.place(P.narthex.x, P.narthex.z); m.mWalk.yaw = 0; m.mWalk.pitch = 0.08; window.__filmCam = null; });
+    await s.run(page, 4, () => { __debug.input.forward = true; });
+    await page.evaluate(() => { __debug.input.forward = false; const m = __debug.walkSite().mine, P = m.places; m.place(P.naveMid.x, P.naveMid.z); });
     await s.run(page, 4, ({ t }) => {
       const M = window.__Mn, k = __film.ease(t / 4), c = __film.lerp(M.chancel.from, M.chancel.to, k);
       window.__filmCam = { pos: __mineW(c.pos[0], c.pos[1], c.pos[2]), target: __mineW(c.target[0], c.target[1], c.target[2]), up: __fh.up() };
@@ -829,16 +826,19 @@ const SEGMENTS = {
     await page.evaluate(() => { __debug.tenretni.arrive(); });
     await page.evaluate(() => __film.start());
     const s = new Shoot('tenretni');
-    await s.run(page, TEN.glide, null);
+    await s.run(page, TEN.glide, ({ t }) => {
+      const T = window.__Tn, sh = __debug.ship, k = __film.ease(t / T.glide), o = T.glideCam.from.map((v, i) => v + (T.glideCam.to[i] - v) * k);
+      window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: sh.position.toArray() };
+    });
     await until(() => __debug.tenretni.state().state === 'wait', 'the hold');
-    await page.evaluate(() => { __debug.tenretni.start(); __debug.tenretni.seek(0.5); });
+    await page.evaluate(() => { __debug.tenretni.start(); __debug.tenretni.seek(0.5); window.__aftT = 0; });
     const aft = ({ t }) => {
-      const T = window.__Tn, sh = __debug.ship;
+      const T = window.__Tn, sh = __debug.ship, k = __film.ease((window.__aftT + t) / (T.open + T.through)), c = __film.lerp(T.cam.from, T.cam.to, k);
       const L = (x, y, z) => new __THREE.Vector3(x, y, z).applyQuaternion(sh.quaternion).add(sh.position).toArray();
-      window.__filmCam = { pos: L(T.cam.pos[0], T.cam.pos[1], T.cam.pos[2]), target: L(T.cam.target[0], T.cam.target[1], T.cam.target[2]) };
+      window.__filmCam = { pos: L(c.pos[0], c.pos[1], c.pos[2]), target: L(c.target[0], c.target[1], c.target[2]) };
     };
     await s.run(page, TEN.open, aft);
-    await page.evaluate(() => { __debug.tenretni.seek(14); });
+    await page.evaluate((o) => { __debug.tenretni.seek(14); window.__aftT = o; }, TEN.open);
     await s.run(page, TEN.through, aft);
     console.log('  story:', await page.evaluate(() => { const st = __debug.tenretni.state(); return [st.state, st.u]; }));
     s.done();
