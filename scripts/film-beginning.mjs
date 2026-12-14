@@ -310,7 +310,7 @@ class Shoot {
 // Terra from outside: a camera drifting beside the ship, the planet and its moon ahead
 // (offsets in the ship's frame [right, up, back]; the planet is the target).
 const TERRA = {
-  outFrom: [-60, 30, 40], outTo: [-20, 12, -40],
+  hover: { push: 700, side: 220, up: 90 }, // the camera's push toward Terra over the shot, and its drift
   // the approach: the ship falls in from this far out, this fast, this far (rad) from the pad
   fall: { height: 900, speed: 150, off: 0.5 }, // (toward the sun, so the pad is seen lit, not against the glare)
   // on the pad: a low orbit of the parked ship, the town beyond ([around, up, out] from the ship's centre)
@@ -387,9 +387,12 @@ const SEGMENTS = {
     await s.run(page, 8, ({ t }) => {
       const T = window.__T, sh = __debug.ship, p = __fh.planet('terra');
       __debug.hideCockpit = true;
-      const k = __film.ease(t / 8);
-      const o = T.outFrom.map((v, i) => v + (T.outTo[i] - v) * k);
-      window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: p.body.position.toArray() };
+      // (the hull is not drawn in flight: the shot is the planet, the camera pushing in toward it
+      // from the ship's station with a slow sideways drift)
+      const k = __film.ease(t / 8), d = p.body.position.clone().sub(sh.position), dist = d.length(); d.normalize();
+      const side = new __THREE.Vector3(0, 1, 0).cross(d).normalize(), up = d.clone().cross(side).normalize();
+      const pos = sh.position.clone().addScaledVector(d, T.hover.push * k).addScaledVector(side, T.hover.side * (1 - k)).addScaledVector(up, T.hover.up * (1 - k));
+      window.__filmCam = { pos: pos.toArray(), target: p.body.position.toArray(), up: up.toArray() };
     });
     // the approach, from the seat: the ship falls in, the air takes the helm, the arc to the pad
     await page.evaluate(() => {
