@@ -321,14 +321,12 @@ const TERRA = {
 // shaft, sideways, up] from the cab); the suite ([along the bed's side, sideways, up] from the tower's
 // centre at the suite's floor).
 const GOV = {
-  // the walk in: the walker starts this far out along the tower's bearing; the camera
-  // [along the way, sideways, up] from the walker, low and ahead, the tower beyond
-  // (ahead of the walker looking back: toward the tower the low sun glares off the plaza)
-  walk: { from: 85, cam: { from: { pos: [-6, 3.5, 1.4], target: [40, 0, 6] }, to: { pos: [-5, 2.5, 1.3], target: [40, 0, 5] } } },
-  // the suite (11 x 11, glass all round): the pilot at the glass on the bed's side; the camera
-  // [along the bed's side, sideways, up] from the tower's centre at the suite's floor, inside
-  // the glass, drifting down across the room to the pilot and the city below
-  suite: { stand: 4.2, from: { pos: [-2, 4.2, 2.2], target: [5.5, -0.5, 0.4] }, to: { pos: [-4.5, 1.8, 1.9], target: [5.5, 0, 0.6] } },
+  // the balcony of the pilot's suite ([along the tower's front, sideways, up] from the tower's
+  // centre at the suite's floor; the deck runs u 5.5–8.5): the pilot at the parapet seen from
+  // outside, the suite's glass behind him; then over his shoulder, the towers beyond the lip
+  balcony: { stand: 7.4, outside: 4, over: 5,
+    out: { from: { pos: [12, -3, 3.0], target: [7.2, 0, 1.0] }, to: { pos: [10.4, -2.3, 2.5], target: [7.2, 0, 1.1] } },
+    shoulder: { from: { pos: [5.9, 1.4, 2.2], target: [30, -0.5, -2] }, to: { pos: [6.2, 1.1, 2.0], target: [30, 0, -2.5] } } },
 };
 
 // The mall: the building from the air ([x, y, z] in the ground floor's frame: the pad at
@@ -385,12 +383,11 @@ const SEGMENTS = {
     }, TERRA);
     await page.evaluate(() => __film.start());
     const s = new Shoot('terra');
-    // 0–4 the cockpit; 4–9 outside, drifting in
+    // hovering above Terra: the ship from outside, the camera drifting round her toward the planet
     await s.run(page, 8, ({ t }) => {
       const T = window.__T, sh = __debug.ship, p = __fh.planet('terra');
-      if (t < 4) { __debug.hideCockpit = false; window.__filmCam = null; return; }
       __debug.hideCockpit = true;
-      const k = __film.ease((t - 4) / 4);
+      const k = __film.ease(t / 8);
       const o = T.outFrom.map((v, i) => v + (T.outTo[i] - v) * k);
       window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: p.body.position.toArray() };
     });
@@ -434,25 +431,26 @@ const SEGMENTS = {
   async governor() {
     const { browser, page, until } = await openGame(seed());
     await onFoot(page, until, 'terra');
+    // the balcony of the pilot's suite: on the deck at the parapet, facing out over the plaza
     await page.evaluate((G) => {
       window.__G = G;
-      const el = __debug.walkSite().city.elevator;
-      // the walk in: along the plaza toward the governor's tower, from the pad's side
-      const l = Math.hypot(el.x, el.z) || 1, u = [el.x / l, el.z / l];
-      __fh.put(u[0] * G.walk.from, el.baseY + 0.3, u[1] * G.walk.from);
-      __fh.face(el.x, el.baseY, el.z);
-      window.__walkU = u;
+      const ht = __debug.walkSite().city.homeTower, c = ht.cabSpot;
+      const ux = ht.x - c.x, uz = ht.z - c.z, l = Math.hypot(ux, uz) || 1, U = [ux / l, uz / l]; // (the shaft is at the back)
+      const y = ht.baseY + ht.topY + 0.3;
+      __fh.put(ht.x + U[0] * G.balcony.stand, y, ht.z + U[1] * G.balcony.stand);
+      __fh.face(ht.x + U[0] * 40, y, ht.z + U[1] * 40);
+      window.__deckW = (a, s, h) => __fh.cityW(ht.x + U[0] * a - U[1] * s, y + h, ht.z + U[1] * a + U[0] * s);
     }, GOV);
     await page.evaluate(() => __film.start());
     const s = new Shoot('governor');
-    await s.run(page, 6, ({ t }) => {
-      const G = window.__G, u = window.__walkU, r = [-u[1], u[0]], el = __debug.walkSite().city.elevator;
-      __debug.input.forward = true;
-      // the game's own camera at the walker's back: the lit towers ahead, the sun on the plaza
-      // (every free camera tried here either glared off the plaza or went through the old town's houses)
-      window.__filmCam = null;
+    await s.skip(page, 0.5);
+    await s.run(page, GOV.balcony.outside + GOV.balcony.over, ({ t }) => {
+      const B = window.__G.balcony, W = window.__deckW;
+      const sh = t < B.outside ? B.out : B.shoulder, k = __film.ease(t < B.outside ? t / B.outside : (t - B.outside) / B.over);
+      const c = __film.lerp(sh.from, sh.to, k);
+      window.__filmCam = { pos: W(c.pos[0], c.pos[1], c.pos[2]), target: W(c.target[0], c.target[1], c.target[2]), up: __fh.up() };
     });
-    await page.evaluate(() => { __debug.input.forward = false; });
+    await page.evaluate(() => { window.__filmCam = null; });
     // Axilo: stand in front of him, facing him, and E
     await page.evaluate(() => {
       const h = __debug.walkSite().city.homes.find((x) => x.penthouse), a = h.anchor;
@@ -465,21 +463,6 @@ const SEGMENTS = {
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
     await talk(s, page, 4, 4);
     console.log('  errand:', await page.evaluate(() => __debug.errand()), 'cine:', await page.evaluate(() => __debug.cine.active()));
-    // the suite: the top of the pilot's tower, the city below the glass
-    await page.evaluate(() => {
-      const G = window.__G, ht = __debug.walkSite().city.homeTower, b = ht.bedSpot;
-      const y = ht.baseY + ht.topY + 0.3;
-      const ux = b.x - ht.x, uz = b.z - ht.z, l = Math.hypot(ux, uz) || 1, u = [ux / l, uz / l];
-      // the pilot stands at the glass on the bed's side, the camera back across the room
-      __fh.put(ht.x + u[0] * G.suite.stand, y, ht.z + u[1] * G.suite.stand);
-      __fh.face(ht.x + u[0] * 20, y, ht.z + u[1] * 20);
-      window.__suite = { ht, y, u };
-    });
-    await s.run(page, 6, ({ t }) => {
-      const G = window.__G, { ht, y, u } = window.__suite, r = [-u[1], u[0]];
-      const k = __film.ease(t / 6), c = __film.lerp(G.suite.from, G.suite.to, k);
-      window.__filmCam = { up: __fh.up(), pos: __fh.cityW(ht.x + u[0] * c.pos[0] + r[0] * c.pos[1], y + c.pos[2], ht.z + u[1] * c.pos[0] + r[1] * c.pos[1]), target: __fh.cityW(ht.x + u[0] * c.target[0] + r[0] * c.target[1], y + c.target[2], ht.z + u[1] * c.target[0] + r[1] * c.target[1]) };
-    });
     s.done();
     await browser.close();
   },
