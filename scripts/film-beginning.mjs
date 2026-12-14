@@ -323,10 +323,12 @@ const TERRA = {
 const GOV = {
   // the walk in: the walker starts this far out along the tower's bearing; the camera
   // [along the way, sideways, up] from the walker, low and ahead, the tower beyond
-  walk: { from: 85, cam: { from: { pos: [7, 2.6, 2.4], target: [-25, 0, 1.4] }, to: { pos: [6, 2.0, 1.8], target: [-30, 0, 1.2] } } },
-  // the suite: the pilot at the glass; the camera [along the bed's side, sideways, up] from the
-  // tower's centre at the suite's floor, then the pilot's own view down over the city
-  suite: { stand: 6, from: { pos: [9.5, 2.6, 1.7], target: [3, -0.6, 1.0] }, to: { pos: [8.5, 1.6, 1.5], target: [4, -0.2, 1.0] } },
+  // (ahead of the walker looking back: toward the tower the low sun glares off the plaza)
+  walk: { from: 85, cam: { from: { pos: [-6, 3.5, 1.4], target: [40, 0, 6] }, to: { pos: [-5, 2.5, 1.3], target: [40, 0, 5] } } },
+  // the suite (11 x 11, glass all round): the pilot at the glass on the bed's side; the camera
+  // [along the bed's side, sideways, up] from the tower's centre at the suite's floor, inside
+  // the glass, drifting down across the room to the pilot and the city below
+  suite: { stand: 4.2, from: { pos: [-2, 4.2, 2.2], target: [5.5, -0.5, 0.4] }, to: { pos: [-4.5, 1.8, 1.9], target: [5.5, 0, 0.6] } },
 };
 
 // The mall: the building from the air ([x, y, z] in the ground floor's frame: the pad at
@@ -346,7 +348,7 @@ const SKY = {
 // Neptunia: the Reach from the seat, then from beside her (anchor frame: +z the bow,
 // y 0 the sea); the riser cab ([x, y, z] from the cab's centre at its height); the console.
 const REACH = {
-  skipIn: 2, seat: 5, side: 3,
+  skipIn: 2, seat: 4, side: 2.5,
   sideCam: { from: { pos: [70, 30, 90], target: [0, 12, 0] }, to: { pos: [45, 18, 60], target: [0, 10, 10] } },
   ossva: { x: 0, y: 20, z: -26 },
   cab: { y: 10.2, inside: { pos: [1.5, 1.6, 0], target: [40, -2, 10] }, outside: { pos: [16, 3, 8], target: [0, 1, 0] } },
@@ -643,7 +645,7 @@ const SEGMENTS = {
     });
     await tickUntil(page, () => __debug.reachState().landState === 'landed', 'landed on the Reach', 20);
     await page.evaluate(() => { __debug.reachStepOut(); window.__filmCam = null; });
-    await s.skip(page, 0.3);
+    await s.skip(page, 0.5);
     // Madame Ossva on the bridge: the offer (lines 1 and 2), the choice, the lift unsealed
     await page.evaluate(() => {
       const R = window.__R, o = R.ossva;
@@ -652,12 +654,18 @@ const SEGMENTS = {
       const d = sp.clone().sub(__debug.ship.position); d.addScaledVector(up, -d.dot(up)).normalize();
       __debug.walk.heading.copy(d);
       __debug.walkStep(2);
-      window.__talkHold = 2.5;
+      window.__talkHold = 2.2;
       window.__talkSpk = () => sp.toArray();
     });
+    // (the Reach heaves: her prompt can take a moment to come up; closer if it does not)
+    await tickUntil(page, () => /OSSVA|TALK/.test(__debug.promptText() || ''), 'Ossva', 2).catch(async () => {
+      await page.evaluate(() => { const o = window.__R.ossva; __debug.reachPlace(o.x, o.y, o.z + 1.7); __debug.walkStep(2); });
+      await tickUntil(page, () => /OSSVA|TALK/.test(__debug.promptText() || ''), 'Ossva', 3);
+    });
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
-    await talk(s, page, 4, 2.5, [2, 3]);
-    console.log('  charge:', await page.evaluate(() => __debug.reachCharge()));
+    await talk(s, page, 4, 2.2, [2, 3]);
+    // (read the journal: __debug.reachCharge() with no stage would CLEAR it)
+    console.log('  charge:', await page.evaluate(() => JSON.parse(localStorage.getItem('fgsf.journal') || '{}').quests?.['neptunia-charge']));
     // the riser: into the cab, E, and down through the glass
     await page.evaluate(() => {
       const R = window.__R, c = __debug.reachShip.tube.spots.cab;
@@ -669,9 +677,9 @@ const SEGMENTS = {
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
     await page.evaluate(() => { __debug.input.interact = true; });
     await s.skip(page, 1.5);
-    await s.run(page, 6, ({ t }) => {
+    await s.run(page, 5.5, ({ t }) => {
       const R = window.__R, tube = __debug.reachShip.tube, c = tube.spots.cab, y = tube.state.cabY;
-      const o = t < 3 ? R.cab.inside : R.cab.outside;
+      const o = t < 2.8 ? R.cab.inside : R.cab.outside;
       window.__filmCam = { pos: __reachW(c.x + o.pos[0], y + o.pos[1], c.z + o.pos[2]), target: __reachW(c.x + o.target[0], y + o.target[1], c.z + o.target[2]), up: __fh.up() };
     });
     console.log('  cab:', await page.evaluate(() => { const t = __debug.reachShip.tube; return [t.state.mode, Math.round(t.state.cabY), t.habY]; }));
@@ -684,13 +692,14 @@ const SEGMENTS = {
     });
     await s.skip(page, 0.3);
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
-    await s.run(page, 3, ({ t }) => {
-      const R = window.__R, tube = __debug.reachShip.tube, cs = tube.spots.console, y = tube.habY, k = __film.ease(t / 3), c = __film.lerp(R.console.from, R.console.to, k);
+    await s.run(page, 2.5, ({ t }) => {
+      const R = window.__R, tube = __debug.reachShip.tube, cs = tube.spots.console, y = tube.habY, k = __film.ease(t / 2.5), c = __film.lerp(R.console.from, R.console.to, k);
       window.__filmCam = { pos: __reachW(cs.x + c.pos[0], y + c.pos[1], cs.z + c.pos[2]), target: __reachW(cs.x + c.target[0], y + c.target[1], cs.z + c.target[2]), up: __fh.up() };
     });
     await page.evaluate(() => { __debug.input.interact = true; });
-    await s.run(page, 2.5);
-    console.log('  phase:', await page.evaluate(() => [__debug.phase, __debug.reachCharge(), __debug.flash]));
+    // the white comes up in 0.45 s and stays up: the cut to the wreck is from white
+    await s.run(page, 2.2, () => { if (__debug.flash >= 1 || __debug.phase === 'menu') window.__filmWhite = 1; });
+    console.log('  phase:', await page.evaluate(() => [__debug.phase, JSON.parse(localStorage.getItem('fgsf.journal') || '{}').quests?.['neptunia-charge'], __debug.flash]));
     s.done();
     await browser.close();
   },
@@ -840,7 +849,9 @@ const SEGMENTS = {
     const aft = ({ t }) => {
       const T = window.__Tn, sh = __debug.ship, k = __film.ease((window.__aftT + t) / (T.glide + T.open + T.through)), c = __film.lerp(T.cam.from, T.cam.to, k);
       const L = (x, y, z) => new __THREE.Vector3(x, y, z).applyQuaternion(sh.quaternion).add(sh.position).toArray();
-      window.__filmCam = { pos: L(c.pos[0], c.pos[1], c.pos[2]), target: L(c.target[0], c.target[1], c.target[2]) };
+      // on the glide the ship still points along her run: look at Terra herself until the hold
+      const terra = window.__aftT ? null : __fh.planet('terra').body.position.toArray();
+      window.__filmCam = { pos: L(c.pos[0], c.pos[1], c.pos[2]), target: terra || L(c.target[0], c.target[1], c.target[2]) };
     };
     await page.evaluate(() => { window.__aftT = 0; });
     await s.run(page, TEN.glide, aft);
