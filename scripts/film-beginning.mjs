@@ -334,6 +334,7 @@ const GOV = {
 // The mall: the building from the air ([x, y, z] in the ground floor's frame: the pad at
 // z 160, 13 below), and the sofa's ring ([x, y, z] from the sofa's spot).
 const MALL = {
+  airT: 3.5,
   air: { from: { pos: [60, 45, 260], target: [0, 40, 0] }, to: { pos: [28, 14, 202], target: [0, 30, 0] } },
   sofa: { from: { pos: [3.2, 1.4, 6.5], target: [0, 0.8, 0] }, to: { pos: [2.2, 1.0, 4.2], target: [0, 0.8, 0] } },
 };
@@ -342,7 +343,7 @@ const MALL = {
 const SKY = {
   skipIn: 3, seat: 8, over: 6,
   overCam: { from: { pos: [120, 70, 330], target: [0, 30, 120] }, to: { pos: [60, 40, 290], target: [0, 10, 160] } },
-  race: 8,
+  race: 7,
 };
 
 // Neptunia: the Reach from the seat, then from beside her (anchor frame: +z the bow,
@@ -385,11 +386,11 @@ const SEGMENTS = {
     await page.evaluate(() => __film.start());
     const s = new Shoot('terra');
     // 0–4 the cockpit; 4–9 outside, drifting in
-    await s.run(page, 9, ({ t }) => {
+    await s.run(page, 8, ({ t }) => {
       const T = window.__T, sh = __debug.ship, p = __fh.planet('terra');
       if (t < 4) { __debug.hideCockpit = false; window.__filmCam = null; return; }
       __debug.hideCockpit = true;
-      const k = __film.ease((t - 4) / 5);
+      const k = __film.ease((t - 4) / 4);
       const o = T.outFrom.map((v, i) => v + (T.outTo[i] - v) * k);
       window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: p.body.position.toArray() };
     });
@@ -414,12 +415,12 @@ const SEGMENTS = {
     await s.skip(page, 0.2);
     await until(() => __debug.phase === 'walk' && __debug.walkSite() && __debug.walkSite().parked, 'on foot');
     await page.evaluate(() => { __debug.hideCockpit = true; });
-    await s.run(page, 5, ({ t }) => {
+    await s.run(page, 4, ({ t }) => {
       const T = window.__T, p = __debug.walk.planet, g = __debug.walkSite().parked.group;
       const centre = p.surface.localToWorld(g.position.clone());
       const up = centre.clone().sub(p.body.position).normalize();
       const e = new __THREE.Vector3(0, 1, 0).cross(up).normalize(), n = up.clone().cross(e).normalize();
-      const k = __film.ease(t / 5), a = T.pad.from.a + (T.pad.to.a - T.pad.from.a) * k;
+      const k = __film.ease(t / 4), a = T.pad.from.a + (T.pad.to.a - T.pad.from.a) * k;
       const upK = T.pad.from.up + (T.pad.to.up - T.pad.from.up) * k, out = T.pad.from.out + (T.pad.to.out - T.pad.from.out) * k;
       const pos = centre.clone().addScaledVector(e, Math.cos(a) * out).addScaledVector(n, Math.sin(a) * out).addScaledVector(up, upK);
       window.__filmCam = { pos: pos.toArray(), target: centre.clone().addScaledVector(up, 6).toArray(), up: up.toArray() };
@@ -447,9 +448,9 @@ const SEGMENTS = {
     await s.run(page, 6, ({ t }) => {
       const G = window.__G, u = window.__walkU, r = [-u[1], u[0]], el = __debug.walkSite().city.elevator;
       __debug.input.forward = true;
-      const d = G.walk.from - t * 5.2; // (about the walker's pace)
-      const k = __film.ease(t / 6), c = __film.lerp(G.walk.cam.from, G.walk.cam.to, k);
-      window.__filmCam = { pos: __fh.cityW(u[0] * (d + c.pos[0]) + r[0] * c.pos[1], el.baseY + c.pos[2], u[1] * (d + c.pos[0]) + r[1] * c.pos[1]), target: __fh.cityW(u[0] * (d + c.target[0]) + r[0] * c.target[1], el.baseY + c.target[2], u[1] * (d + c.target[0]) + r[1] * c.target[1]), up: __fh.up() };
+      // the game's own camera at the walker's back: the lit towers ahead, the sun on the plaza
+      // (every free camera tried here either glared off the plaza or went through the old town's houses)
+      window.__filmCam = null;
     });
     await page.evaluate(() => { __debug.input.forward = false; });
     // Axilo: stand in front of him, facing him, and E
@@ -474,9 +475,9 @@ const SEGMENTS = {
       __fh.face(ht.x + u[0] * 20, y, ht.z + u[1] * 20);
       window.__suite = { ht, y, u };
     });
-    await s.run(page, 7, ({ t }) => {
+    await s.run(page, 6, ({ t }) => {
       const G = window.__G, { ht, y, u } = window.__suite, r = [-u[1], u[0]];
-      const k = __film.ease(t / 7), c = __film.lerp(G.suite.from, G.suite.to, k);
+      const k = __film.ease(t / 6), c = __film.lerp(G.suite.from, G.suite.to, k);
       window.__filmCam = { up: __fh.up(), pos: __fh.cityW(ht.x + u[0] * c.pos[0] + r[0] * c.pos[1], y + c.pos[2], ht.z + u[1] * c.pos[0] + r[1] * c.pos[1]), target: __fh.cityW(ht.x + u[0] * c.target[0] + r[0] * c.target[1], y + c.target[2], ht.z + u[1] * c.target[0] + r[1] * c.target[1]) };
     });
     s.done();
@@ -497,8 +498,8 @@ const SEGMENTS = {
     await page.evaluate(() => __film.start());
     const s = new Shoot('mall');
     // the building from outside, high over the pad, the camera coming down toward the doors
-    await s.run(page, 4, ({ t }) => {
-      const M = window.__M, k = __film.ease(t / 4), c = __film.lerp(M.air.from, M.air.to, k);
+    await s.run(page, MALL.airT, ({ t }) => {
+      const M = window.__M, k = __film.ease(t / M.airT), c = __film.lerp(M.air.from, M.air.to, k);
       window.__filmCam = { pos: __floorW(0, c.pos[0], c.pos[1], c.pos[2]), target: __floorW(0, c.target[0], c.target[1], c.target[2]), up: __upFn() };
     });
     // Maribel: on the ground floor; stand in front of her and E (lines 1, 2, 4, 6 of the tour)
@@ -789,13 +790,13 @@ const SEGMENTS = {
       __fh.put(a.x + Math.sin(a.face) * 2, a.y, a.z + Math.cos(a.face) * 2);
       __fh.face(a.x, a.y, a.z);
       __debug.walkStep(4);
-      window.__talkHold = 3.5;
+      window.__talkHold = 3.0;
       window.__talkSpk = () => __fh.cityW(a.x, a.y, a.z);
     });
     await s.skip(page, 0.3);
     console.log('  prompt:', await page.evaluate(() => __debug.promptText()));
     // the hand-over (lines 1 and 3), the secret (yes; lines 2 and 3)
-    await talk(s, page, 5, 3.5, [1, 3, 5]);
+    await talk(s, page, 5, 3.0, [1, 3, 5]);
     console.log('  upgrades:', await page.evaluate(() => __debug.inventory().upgrades), 'tenretni:', await page.evaluate(() => __debug.tenretni.state()));
     s.done();
     await browser.close();
