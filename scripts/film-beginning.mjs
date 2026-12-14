@@ -366,7 +366,7 @@ const WAR = {
   wideCam: { from: [520, 190, 520], to: [-200, 90, 680] },
 };
 // Tenretni: the camera at the stern looking aft ([right, up, back] in the ship's frame)
-const TEN = { glide: 3, open: 8, through: 8, glideCam: { from: [40, 14, -70], to: [26, 8, -40] }, cam: { from: { pos: [16, 6, 14], target: [0, 2, 6000] }, to: { pos: [10, 4, 22], target: [0, 1, 6000] } } };
+const TEN = { glide: 3, open: 7, through: 9, seek: 17, cam: { from: { pos: [16, 6, 14], target: [0, 2, 6000] }, to: { pos: [10, 4, 22], target: [0, 1, 6000] } } };
 
 const SEGMENTS = {
   // Terra from the pilot's seat, then drifting in; then the landing: the air shell
@@ -815,7 +815,8 @@ const SEGMENTS = {
       const pos = w.group.position.clone().addScaledVector(fwd, R * (2.5 - 5 * k)).addScaledVector(right, R * 1.4).addScaledVector(up, R * 0.5);
       window.__filmCam = { pos: pos.toArray(), target: w.group.position.toArray(), up: up.toArray() };
     });
-    await page.evaluate(() => { __debug.tenretni.warLoss(0.3); const f = __debug.tenretni.fleets(); window.__seam = f.ships.find((x) => x.id === 'rustia:w1'); });
+    // (the pilot up from the seat: a transmission is closed at once on anyone sitting in it)
+    await page.evaluate(() => { __debug.interior.stand(); __debug.tenretni.warLoss(0.3); const f = __debug.tenretni.fleets(); window.__seam = f.ships.find((x) => x.id === 'rustia:w1'); });
     await s.run(page, WAR.loss, ({ t }) => {
       const w = window.__seam, R = w.cls.radius;
       const pos = w.group.position.clone().add(new __THREE.Vector3(R * 3, R * 1.2, R * 3).applyQuaternion(w.group.quaternion));
@@ -835,19 +836,18 @@ const SEGMENTS = {
     await page.evaluate(() => { __debug.tenretni.arrive(); });
     await page.evaluate(() => __film.start());
     const s = new Shoot('tenretni');
-    await s.run(page, TEN.glide, ({ t }) => {
-      const T = window.__Tn, sh = __debug.ship, k = __film.ease(t / T.glide), o = T.glideCam.from.map((v, i) => v + (T.glideCam.to[i] - v) * k);
-      window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: sh.position.toArray() };
-    });
-    await tickUntil(page, () => __debug.tenretni.state().state === 'wait', 'the hold', 15);
-    await page.evaluate(() => { __debug.tenretni.start(); __debug.tenretni.seek(0.5); window.__aftT = 0; });
+    // the stern's view, the whole way: the glide swings Terra into it, then the wormhole opens there
     const aft = ({ t }) => {
-      const T = window.__Tn, sh = __debug.ship, k = __film.ease((window.__aftT + t) / (T.open + T.through)), c = __film.lerp(T.cam.from, T.cam.to, k);
+      const T = window.__Tn, sh = __debug.ship, k = __film.ease((window.__aftT + t) / (T.glide + T.open + T.through)), c = __film.lerp(T.cam.from, T.cam.to, k);
       const L = (x, y, z) => new __THREE.Vector3(x, y, z).applyQuaternion(sh.quaternion).add(sh.position).toArray();
       window.__filmCam = { pos: L(c.pos[0], c.pos[1], c.pos[2]), target: L(c.target[0], c.target[1], c.target[2]) };
     };
+    await page.evaluate(() => { window.__aftT = 0; });
+    await s.run(page, TEN.glide, aft);
+    await tickUntil(page, () => __debug.tenretni.state().state === 'wait', 'the hold', 15);
+    await page.evaluate((o) => { __debug.tenretni.start(); __debug.tenretni.seek(1); window.__aftT = o; }, TEN.glide);
     await s.run(page, TEN.open, aft);
-    await page.evaluate((o) => { __debug.tenretni.seek(14); window.__aftT = o; }, TEN.open);
+    await page.evaluate((o) => { __debug.tenretni.seek(window.__Tn.seek); window.__aftT = o; }, TEN.glide + TEN.open);
     await s.run(page, TEN.through, aft);
     console.log('  story:', await page.evaluate(() => { const st = __debug.tenretni.state(); return [st.state, st.u]; }));
     s.done();
