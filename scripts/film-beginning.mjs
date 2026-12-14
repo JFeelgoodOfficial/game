@@ -230,6 +230,15 @@ async function talk(s, page, lines, hold, skip = []) {
   });
 }
 
+// wait for a condition while the game runs (the fake clock ticks; nothing is recorded)
+async function tickUntil(page, cond, label, maxSeconds = 60) {
+  for (let i = 0; i < maxSeconds * FPS; i++) {
+    if (await page.evaluate(cond)) return;
+    await page.evaluate((dt) => __film.tick(dt), 1 / FPS);
+  }
+  throw new Error('timed out (game time) waiting for ' + label);
+}
+
 // --- shooting ---
 class Shoot {
   constructor(name) {
@@ -632,7 +641,7 @@ const SEGMENTS = {
       const R = window.__R, k = __film.ease(t / R.side), c = __film.lerp(R.sideCam.from, R.sideCam.to, k);
       window.__filmCam = { pos: __reachW(c.pos[0], c.pos[1], c.pos[2]), target: __reachW(c.target[0], c.target[1], c.target[2]), up: __fh.up() };
     });
-    await until(() => __debug.reachState().landState === 'landed', 'landed on the Reach');
+    await tickUntil(page, () => __debug.reachState().landState === 'landed', 'landed on the Reach', 20);
     await page.evaluate(() => { __debug.reachStepOut(); window.__filmCam = null; });
     await s.skip(page, 0.3);
     // Madame Ossva on the bridge: the offer (lines 1 and 2), the choice, the lift unsealed
@@ -765,7 +774,7 @@ const SEGMENTS = {
     await page.evaluate(() => { const m = __debug.walkSite().mine, P = m.places; m.place(P.cage.x, P.cage.z); window.__filmCam = null; });
     await s.skip(page, 0.3);
     await page.evaluate(() => { __debug.walkSite().mine.interact(); __film.tick(0.1); __debug.walkSite().mine.finishRide(); });
-    await until(() => !__debug.walkSite().mine && __debug.phase === 'walk', 'the surface');
+    await tickUntil(page, () => !__debug.walkSite().mine && __debug.phase === 'walk', 'the surface', 20);
     await page.evaluate(() => {
       const h = __debug.walkSite().city.homes.find((x) => x.penthouse), a = h.anchor;
       __fh.put(a.x + Math.sin(a.face) * 2, a.y, a.z + Math.cos(a.face) * 2);
@@ -830,7 +839,7 @@ const SEGMENTS = {
       const T = window.__Tn, sh = __debug.ship, k = __film.ease(t / T.glide), o = T.glideCam.from.map((v, i) => v + (T.glideCam.to[i] - v) * k);
       window.__filmCam = { pos: new __THREE.Vector3(o[0], o[1], o[2]).applyQuaternion(sh.quaternion).add(sh.position).toArray(), target: sh.position.toArray() };
     });
-    await until(() => __debug.tenretni.state().state === 'wait', 'the hold');
+    await tickUntil(page, () => __debug.tenretni.state().state === 'wait', 'the hold', 15);
     await page.evaluate(() => { __debug.tenretni.start(); __debug.tenretni.seek(0.5); window.__aftT = 0; });
     const aft = ({ t }) => {
       const T = window.__Tn, sh = __debug.ship, k = __film.ease((window.__aftT + t) / (T.open + T.through)), c = __film.lerp(T.cam.from, T.cam.to, k);
