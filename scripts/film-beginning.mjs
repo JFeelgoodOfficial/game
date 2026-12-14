@@ -354,7 +354,7 @@ const MINE = {
 // The war: the camera round the fleets' centre ([x, y, z] offsets), then a pass along a warship
 const WAR = {
   wide: 8, close: 6, loss: 6,
-  wideCam: { from: [700, 260, 700], to: [-250, 120, 950] },
+  wideCam: { from: [520, 190, 520], to: [-200, 90, 680] },
 };
 // Tenretni: the camera at the stern looking aft ([right, up, back] in the ship's frame)
 const TEN = { glide: 3, open: 8, through: 8, glideCam: { from: [40, 14, -70], to: [26, 8, -40] }, cam: { from: { pos: [16, 6, 14], target: [0, 2, 6000] }, to: { pos: [10, 4, 22], target: [0, 1, 6000] } } };
@@ -812,7 +812,7 @@ const SEGMENTS = {
       const pos = w.group.position.clone().add(new __THREE.Vector3(R * 3, R * 1.2, R * 3).applyQuaternion(w.group.quaternion));
       window.__filmCam = { pos: pos.toArray(), target: w.group.position.toArray() };
     });
-    console.log('  loss:', await page.evaluate(() => __debug.tenretni.warLoss()), 'cine:', await page.evaluate(() => __debug.cine.active()));
+    console.log('  loss:', await page.evaluate(() => __debug.tenretni.warLoss()), 'cine:', await page.evaluate(() => [__debug.cine.active(), document.querySelector('#cineTalk') && document.querySelector('#cineTalk').className, !!document.querySelector('#dlgPanel.open'), __debug.phase, __debug.paused]));
     s.done();
     await browser.close();
   },
