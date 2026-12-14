@@ -354,7 +354,7 @@ const MINE = {
 // The war: the camera round the fleets' centre ([x, y, z] offsets), then a pass along a warship
 const WAR = {
   wide: 8, close: 6, loss: 6,
-  wideCam: { from: [900, 350, 900], to: [-300, 150, 1200] },
+  wideCam: { from: [700, 260, 700], to: [-250, 120, 950] },
 };
 // Tenretni: the camera at the stern looking aft ([right, up, back] in the ship's frame)
 const TEN = { glide: 3, open: 8, through: 8, glideCam: { from: [40, 14, -70], to: [26, 8, -40] }, cam: { from: { pos: [16, 6, 14], target: [0, 2, 6000] }, to: { pos: [10, 4, 22], target: [0, 1, 6000] } } };
