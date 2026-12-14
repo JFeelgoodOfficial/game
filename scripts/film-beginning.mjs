@@ -602,7 +602,7 @@ const SEGMENTS = {
     await s.run(page, SKY.race, ({ t }) => {
       const r = __debug.walkSite().sky.race;
       __debug.input.forward = r.phase === 'go';
-      if (t >= window.__S.race - 1 && r.phase === 'go') { r.cars[0].done = true; r.cars[0].finishT = 1; }
+      if (t >= window.__S.race - 0.6 && r.phase === 'go') { r.cars[0].done = true; r.cars[0].finishT = 1; }
     });
     console.log('  race:', await page.evaluate(() => { const r = __debug.walkSite().sky.race; return [r.phase, r.place, r.message]; }), 'errand:', await page.evaluate(() => __debug.errand()));
     await page.evaluate(() => { __debug.input.forward = false; });
