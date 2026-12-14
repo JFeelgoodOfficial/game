@@ -453,7 +453,7 @@ const SEGMENTS = {
       const c = __film.lerp(sh.from, sh.to, k);
       window.__filmCam = { pos: W(c.pos[0], c.pos[1], c.pos[2]), target: W(c.target[0], c.target[1], c.target[2]), up: __fh.up() };
     });
-    await page.evaluate(() => { window.__filmCam = null; });
+    // (the balcony's camera stays up until Axilo's talk takes the game's own: no stray frame from the roof)
     // Axilo: stand in front of him, facing him, and E
     await page.evaluate(() => {
       const h = __debug.walkSite().city.homes.find((x) => x.penthouse), a = h.anchor;
